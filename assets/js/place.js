@@ -15,17 +15,19 @@
       el('div', { class: 'tour' }, [
         el('p', { class: 'display', text: '360° tour from Visit Oromia', style: { margin: 0, fontSize: '22px', fontWeight: 700, color: 'var(--text)' } }),
         p.tourStops ? el('p', { text: p.tourStops.join(' · '), style: { margin: 0, fontSize: '14px', color: 'var(--muted)' } }) : null,
-        el('a', { class: 'btn btn-paper', href: p.tour, target: '_blank', rel: 'noopener', text: 'Start the tour' })
+        el('div', { class: 'row' }, [el('button', { class: 'btn btn-red', type: 'button', onclick: ev => { const frame = el('iframe', { src: p.tour, title: '360° tour of ' + p.name, class: 'tour-frame', allow: 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer', loading: 'lazy' }); ev.currentTarget.closest('.tour').append(frame); ev.currentTarget.remove(); } }, ['Open the tour here']), el('a', { class: 'btn btn-paper', href: p.tour, target: '_blank', rel: 'noopener', text: 'Open full screen' })])
       ])
     ]) : null;
 
+    const heroBox = el('div', { class: 'place-hero' }, [el('p', { class: 'photo-wait', style: { margin: 0, fontSize: '13px' }, text: 'Photo to come from the Visit Oromia library' })]);
+    window.Oromia.heroPhoto(heroBox, p).then(ok => { if (ok) { const w = heroBox.querySelector('.photo-wait'); if (w) w.remove(); } });
     main.replaceChildren(
       el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [
         el('a', { href: 'map.html', text: 'Map' }), '/',
         zone ? el('a', { href: 'map.html#' + zone.id, text: zone.name }) : 'Oromia', '/',
         el('span', { text: p.name })
       ]),
-      el('div', { class: 'place-hero' }, [el('p', { style: { margin: 0, fontSize: '13px' }, text: 'Photo to come from the Visit Oromia library' })]),
+      heroBox,
       el('div', { class: 'place-title' }, [
         el('div', { style: { flex: '1 1 560px' } }, [
           el('p', { class: 'kicker', 'data-nobi': '', text: (zone ? zone.name + ' · ' : '') + (p.type || '') }),

@@ -288,10 +288,60 @@
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
 
+
+  /* ---------- Photos ----------
+   * An item can carry its own photo: { "photo": { "src": "...", "credit": "Visit Oromia", "licence": "", "link": "" } }.
+   * Otherwise, if it has a "wiki" title, we use that Wikipedia article's lead image, but only when the file is on
+   * Wikimedia Commons (freely licensed), and we show its author and licence from Commons. Cached for a week. */
+  const stripTags = html => { const d = document.createElement('div'); d.innerHTML = html || ''; return (d.textContent || '').trim(); };
+  async function photo(item) {
+    if (!item) return null;
+    if (item.photo && item.photo.src) return item.photo;
+    if (!item.wiki) return null;
+    const key = 'oromia.photo.' + item.wiki;
+    const hit = store.get(key, null);
+    if (hit && Date.now() - hit.at < 7 * 864e5) return hit.v;
+    try {
+      const sum = await (await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(item.wiki.replace(/ /g, '_')))).json();
+      const orig = sum.originalimage && sum.originalimage.source;
+      let v = null;
+      if (orig && orig.includes('/wikipedia/commons/')) {
+        const file = decodeURIComponent(orig.split('/').pop());
+        const api = 'https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=1600&format=json&origin=*&titles=File:' + encodeURIComponent(file);
+        const pages = (await (await fetch(api)).json()).query.pages;
+        const info = Object.values(pages)[0].imageinfo[0];
+        const m = info.extmetadata || {};
+        v = {
+          src: info.thumburl || orig,
+          credit: stripTags(m.Artist && m.Artist.value) || 'Wikimedia Commons',
+          licence: (m.LicenseShortName && m.LicenseShortName.value) || '',
+          link: info.descriptionurl || ''
+        };
+      }
+      store.set(key, { at: Date.now(), v });
+      return v;
+    } catch (e) { return null; }
+  }
+  /* Put a photo behind a hero box and add a small credit line. */
+  async function heroPhoto(box, item, shade) {
+    const ph = await photo(item);
+    if (!ph) return false;
+    const img = new Image();
+    img.onload = () => {
+      box.style.backgroundImage = 'linear-gradient(180deg, rgba(0,0,0,.08), ' + (shade || 'rgba(0,0,0,.62)') + '), url("' + ph.src.replace(/"/g, '%22') + '")';
+      box.style.backgroundSize = 'cover'; box.style.backgroundPosition = 'center';
+      box.classList.add('has-photo');
+      const credit = el('p', { class: 'photo-credit' }, ['Photo: ', ph.link ? el('a', { href: ph.link, target: '_blank', rel: 'noopener', text: ph.credit }) : ph.credit, ph.licence ? ' · ' + ph.licence : '']);
+      box.append(credit);
+    };
+    img.src = ph.src;
+    return true;
+  }
+
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto,
     onLang(fn) { listeners.push(fn); }
   };
 })();

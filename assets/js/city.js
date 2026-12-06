@@ -48,6 +48,7 @@
     ]);
     hero.insertAdjacentHTML('afterbegin', c.featured ? window.OromiaArt.skyline : window.OromiaArt.hills);
     hero.querySelector('.save-btn').style.cssText = 'color:#fff;border-color:rgba(255,255,255,.5)';
+    window.Oromia.heroPhoto(hero, c);
 
     // Neighbourhood picker
     let areaBox = null;

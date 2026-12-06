@@ -1,5 +1,5 @@
 {
-  "_howto": "One entry per address. Set 'checked' to the date (YYYY-MM-DD) an editor confirmed it by phone or visit; leave it empty until then. Leave phone or address empty rather than guessing.",
+  "_howto": "One entry per address. Set 'checked' to the date (YYYY-MM-DD) an editor confirmed it by phone or visit; leave it empty until then. Leave phone or address empty rather than guessing. Entries with an empty 'checked' are listed by name only: confirm the address, phone and website before filling them in.",
   "categories": {
     "emergency": {
       "en": "Emergency",
@@ -36,6 +36,18 @@
       "om": "Baankota",
       "am": "ባንኮች",
       "color": "#C9A2FF"
+    },
+    "edu": {
+      "en": "Universities",
+      "om": "Yuunivarsiitiiwwan",
+      "am": "ዩኒቨርሲቲዎች",
+      "color": "#7DD3FC"
+    },
+    "culture": {
+      "en": "Museums and culture",
+      "om": "Galmee fi aadaa",
+      "am": "ሙዚየሞችና ባህል",
+      "color": "#FDBA74"
     }
   },
   "entries": [
@@ -241,6 +253,330 @@
       "cat": "bank",
       "name": "Cooperative Bank of Oromia, head office",
       "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Addis Ababa University",
+      "city": "Finfinnee",
+      "address": "Sidist Kilo main campus",
+      "phone": "",
+      "web": "https://www.aau.edu.et/",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Adama Science and Technology University",
+      "city": "Adama",
+      "address": "",
+      "phone": "",
+      "web": "https://www.astu.edu.et/",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Jimma University",
+      "city": "Jimma",
+      "address": "",
+      "phone": "",
+      "web": "https://www.ju.edu.et/",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Haramaya University",
+      "city": "Haramaya",
+      "address": "",
+      "phone": "",
+      "web": "https://www.haramaya.edu.et/",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Ambo University",
+      "city": "Ambo",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Wallaga University",
+      "city": "Nekemte",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Madda Walabu University",
+      "city": "Robe",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Arsi University",
+      "city": "Asella",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Bule Hora University",
+      "city": "Bule Hora",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Mattu University",
+      "city": "Metu",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Salale University",
+      "city": "Fiche",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Oda Bultum University",
+      "city": "Chiro",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "edu",
+      "name": "Dambi Dollo University",
+      "city": "Dembi Dolo",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Nekemte Comprehensive Specialized Hospital",
+      "city": "Nekemte",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Ambo University Referral Hospital",
+      "city": "Ambo",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Bishoftu General Hospital",
+      "city": "Bishooftuu",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Shashemene Comprehensive Specialized Hospital",
+      "city": "Shashamane",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Goba Referral Hospital (near Robe)",
+      "city": "Robe",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "ALERT Comprehensive Specialized Hospital",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Yekatit 12 Hospital Medical College",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Menelik II Hospital",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Oromia Health Bureau",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Oromia Education Bureau",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Ethiopian Investment Commission",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Ethiopian Airlines, head office",
+      "city": "Finfinnee",
+      "address": "Bole",
+      "phone": "",
+      "web": "https://www.ethiopianairlines.com/",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Aba Segud Airport",
+      "city": "Jimma",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Robe Airport",
+      "city": "Robe",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Gudina Tumsa Airport",
+      "city": "Nekemte",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "Commercial Bank of Ethiopia, head office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "https://www.combanketh.et/",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "National Bank of Ethiopia",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "https://nbe.gov.et/",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "Awash Bank, head office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "Siinqee Bank, head office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "culture",
+      "name": "Oromo Cultural Center (Giddugala Aadaa Oromoo)",
+      "city": "Finfinnee",
+      "address": "Near Addis Ababa Stadium",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "culture",
+      "name": "National Museum of Ethiopia",
+      "city": "Finfinnee",
+      "address": "Arat Kilo area",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "culture",
+      "name": "Abba Jifar palace",
+      "city": "Jimma",
+      "address": "Jiren hill",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "culture",
+      "name": "Nekemte museum",
+      "city": "Nekemte",
       "address": "",
       "phone": "",
       "web": "",

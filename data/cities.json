@@ -76,7 +76,8 @@
         "menagesha",
         "bishoftu-lakes",
         "zuqualaa"
-      ]
+      ],
+      "wiki": "Addis Ababa"
     },
     {
       "id": "sheger",
@@ -99,7 +100,8 @@
       "areas": [],
       "places": [
         "menagesha"
-      ]
+      ],
+      "wiki": "Sheger City"
     },
     {
       "id": "bishoftu",
@@ -131,7 +133,8 @@
       "places": [
         "bishoftu-lakes",
         "zuqualaa"
-      ]
+      ],
+      "wiki": "Bishoftu"
     },
     {
       "id": "adama",
@@ -163,7 +166,8 @@
       "places": [
         "sodere",
         "awash"
-      ]
+      ],
+      "wiki": "Adama"
     },
     {
       "id": "jimma",
@@ -194,7 +198,8 @@
       "areas": [],
       "places": [
         "abba-jifar"
-      ]
+      ],
+      "wiki": "Jimma"
     },
     {
       "id": "shashamane",
@@ -222,7 +227,8 @@
       "places": [
         "langano",
         "abijata-shalla"
-      ]
+      ],
+      "wiki": "Shashamane"
     },
     {
       "id": "robe",
@@ -255,7 +261,8 @@
         "bale-mountains",
         "sof-umar",
         "dirree-sheek-huseen"
-      ]
+      ],
+      "wiki": "Robe, Ethiopia"
     },
     {
       "id": "nekemte",
@@ -282,7 +289,8 @@
       "areas": [],
       "places": [
         "nekemte-museum"
-      ]
+      ],
+      "wiki": "Nekemte"
     },
     {
       "id": "ambo",
@@ -315,7 +323,8 @@
         "wanchi-dandi",
         "dendi",
         "ambo"
-      ]
+      ],
+      "wiki": "Ambo, Ethiopia"
     }
   ]
 }

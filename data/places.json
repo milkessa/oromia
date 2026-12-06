@@ -1,5 +1,5 @@
 {
-  "_howto": "One entry per place. Leave a field as an empty string until the fact is confirmed; the page then shows 'to be confirmed'. 'source' links where the facts came from. lat/lon are approximate map pins; refine them with exact coordinates when known.",
+  "_howto": "One entry per place. Leave a field as an empty string until the fact is confirmed; the page then shows 'to be confirmed'. 'source' links where the facts came from. lat/lon are approximate map pins; refine them with exact coordinates when known. 'wiki' is an English Wikipedia article title: its lead photo is shown (only if freely licensed on Wikimedia Commons) with author and licence. To use a Visit Oromia photo instead, add \"photo\": {\"src\": \"assets/photos/name.jpg\", \"credit\": \"Visit Oromia\"}.",
   "places": [
     {
       "id": "wanchi-dandi",
@@ -28,7 +28,8 @@
       ],
       "source": "https://visitoromia.org/destinations/wanchi-dandi-eco-tourism-village",
       "lat": 8.79,
-      "lon": 37.89
+      "lon": 37.89,
+      "wiki": "Wonchi (volcano)"
     },
     {
       "id": "dendi",
@@ -42,7 +43,8 @@
       ],
       "source": "https://visitoromia.org/destinations/dendi-crater-lake",
       "lat": 8.83,
-      "lon": 38.03
+      "lon": 38.03,
+      "wiki": "Lake Dendi"
     },
     {
       "id": "ambo",
@@ -55,7 +57,8 @@
         "wanchi-dandi"
       ],
       "lat": 8.98,
-      "lon": 37.86
+      "lon": 37.86,
+      "wiki": "Ambo, Ethiopia"
     },
     {
       "id": "bishoftu-lakes",
@@ -68,7 +71,8 @@
         "zuqualaa"
       ],
       "lat": 8.75,
-      "lon": 38.98
+      "lon": 38.98,
+      "wiki": "Bishoftu"
     },
     {
       "id": "zuqualaa",
@@ -80,7 +84,8 @@
         "bishoftu-lakes"
       ],
       "lat": 8.54,
-      "lon": 38.85
+      "lon": 38.85,
+      "wiki": "Mount Zuqualaa"
     },
     {
       "id": "sodere",
@@ -92,7 +97,8 @@
         "awash"
       ],
       "lat": 8.4,
-      "lon": 39.39
+      "lon": 39.39,
+      "wiki": "Sodere"
     },
     {
       "id": "awash",
@@ -103,7 +109,8 @@
       "season": "Bona (Dec – Feb)",
       "source": "https://visitoromia.org/destinations/awash-national-park",
       "lat": 8.85,
-      "lon": 40.0
+      "lon": 40.0,
+      "wiki": "Awash National Park"
     },
     {
       "id": "abijata-shalla",
@@ -117,7 +124,8 @@
         "batu"
       ],
       "lat": 7.47,
-      "lon": 38.6
+      "lon": 38.6,
+      "wiki": "Abijatta-Shalla National Park"
     },
     {
       "id": "batu",
@@ -130,7 +138,8 @@
         "langano"
       ],
       "lat": 7.93,
-      "lon": 38.72
+      "lon": 38.72,
+      "wiki": "Lake Ziway"
     },
     {
       "id": "langano",
@@ -143,7 +152,8 @@
         "batu"
       ],
       "lat": 7.6,
-      "lon": 38.75
+      "lon": 38.75,
+      "wiki": "Lake Langano"
     },
     {
       "id": "menagesha",
@@ -162,7 +172,8 @@
       "summary": "",
       "source": "https://visitoromia.org/destinations/arsi-mountains-national-park",
       "lat": 7.93,
-      "lon": 39.27
+      "lon": 39.27,
+      "wiki": "Arsi Mountains National Park"
     },
     {
       "id": "bale-mountains",
@@ -180,7 +191,8 @@
       ],
       "source": "https://visitoromia.org/destinations/bale-national-park",
       "lat": 6.95,
-      "lon": 39.75
+      "lon": 39.75,
+      "wiki": "Bale Mountains National Park"
     },
     {
       "id": "sof-umar",
@@ -193,7 +205,8 @@
       ],
       "source": "https://visitoromia.org/destinations/sof-umar-cave",
       "lat": 6.91,
-      "lon": 40.85
+      "lon": 40.85,
+      "wiki": "Sof Omar Caves"
     },
     {
       "id": "dirree-sheek-huseen",
@@ -241,7 +254,8 @@
       "summary": "",
       "source": "https://visitoromia.org/destinations/babile-elephant-sanctuary",
       "lat": 8.7,
-      "lon": 42.5
+      "lon": 42.5,
+      "wiki": "Babille Elephant Sanctuary"
     },
     {
       "id": "haramaya",
@@ -250,7 +264,8 @@
       "type": "University town · Lake",
       "summary": "",
       "lat": 9.4,
-      "lon": 42.02
+      "lon": 42.02,
+      "wiki": "Lake Haramaya"
     }
   ]
 }
