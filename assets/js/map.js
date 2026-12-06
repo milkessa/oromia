@@ -1,6 +1,8 @@
-/* Map page: schematic grid of Oromia's zones, coloured by travel advisory, with a details panel. */
+/* Map page: a real OpenStreetMap map (Leaflet) with cities, places and zone pins and the zone outlines,
+ * plus the schematic grid of zones coloured by travel advisory, with a details panel. */
 (function () {
   const { el, loadJSON } = window.Oromia;
+  let cities = [];
   let data, places = {}, selected = 'south-west-shewa', filter = 'all';
 
   function formatDate(iso) {
@@ -60,17 +62,97 @@
     );
   }
 
+
+  /* ---------- Real map ---------- */
+  let map, groups = {};
+
+  async function drawBoundaries() {
+    try {
+      const geo = await loadJSON('data/oromia-zones.geojson');
+      const zones = geo.features.filter(f => !f.properties.outline);
+      const outline = geo.features.find(f => f.properties.outline);
+      L.geoJSON({ type: 'FeatureCollection', features: zones }, {
+        style: { color: '#0B7D43', weight: 1.2, fillColor: '#13A35A', fillOpacity: 0.08 },
+        onEachFeature: (f, layer) => layer.bindTooltip(f.properties.name, { sticky: true })
+      }).addTo(groups.outline);
+      const ol = L.geoJSON(outline, { style: { color: '#B91F16', weight: 3, fill: false }, interactive: false }).addTo(groups.outline);
+      map.fitBounds(ol.getBounds(), { padding: [12, 12] });
+    } catch (e) {
+      document.getElementById('map-note').prepend('Zone outlines could not load right now, so the map shows pins only. ');
+    }
+  }
+
+  function icon(cls, label) { return L.divIcon({ className: '', html: '<div class="pin-wrap"><div class="pin pin-' + cls.split(' ').join(' pin-') + '" aria-hidden="true"></div></div>', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -12] }); }
+  function popup(title, lines) {
+    const box = el('div', {}, [el('strong', { text: title })].concat(lines));
+    return box;
+  }
+
+  function buildMap() {
+    const box = document.getElementById('leaflet');
+    if (!window.L && !buildMap.tried) {
+      // The CDN copy didn't load: fall back to the copy kept on this site.
+      buildMap.tried = true;
+      const s = document.createElement('script'); s.type = 'module'; s.src = 'assets/vendor/leaflet/load.js';
+      const fail = setTimeout(() => buildMap(), 15000);
+      window.addEventListener('leaflet-ready', () => { clearTimeout(fail); buildMap(); }, { once: true });
+      s.onerror = () => { clearTimeout(fail); buildMap(); };
+      document.head.append(s);
+      return;
+    }
+    if (map) return;
+    if (!window.L) { box.replaceChildren(el('p', { class: 'count', text: 'The interactive map needs an internet connection. The zone list below works offline.' })); return; }
+    box.replaceChildren();
+    map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.5 }).setView([8.3, 38.6], 6);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Zones: <a href="https://www.geoboundaries.org">geoBoundaries</a>' }).addTo(map);
+    groups = { outline: L.layerGroup().addTo(map), cities: L.layerGroup().addTo(map), places: L.layerGroup().addTo(map), zones: L.layerGroup() };
+
+    cities.forEach(c => {
+      if (c.lat == null) return;
+      L.marker([c.lat, c.lon], { icon: icon(c.featured ? 'capital' : 'city'), title: c.name, alt: c.name, zIndexOffset: c.featured ? 1000 : 500 })
+        .bindPopup(popup(c.name, [el('div', { text: c.role || '' }), el('a', { href: 'city.html?c=' + c.id, text: 'Open city guide →' })])).addTo(groups.cities);
+    });
+    Object.values(places).forEach(p => {
+      if (p.lat == null) return;
+      L.marker([p.lat, p.lon], { icon: icon('place'), title: p.name, alt: p.name })
+        .bindPopup(popup(p.name, [el('div', { text: p.type || '' }), el('a', { href: 'place.html?p=' + p.id, text: 'See the place →' })])).addTo(groups.places);
+    });
+    data.zones.forEach(z => {
+      if (z.lat == null) return;
+      L.marker([z.lat, z.lon], { icon: icon('zone' + (z.advisory ? ' adv' : '')), title: z.name, alt: z.name })
+        .bindPopup(popup(z.name, [
+          el('div', { text: z.capital ? 'Capital: ' + z.capital : 'Capital: to be added' }),
+          el('div', { class: z.advisory ? 'pop-adv' : '', text: z.advisory ? '▲ On the do-not-travel list' : 'Not on the do-not-travel list' })
+        ]))
+        .on('click', () => { selected = z.id; renderGrid(); renderPanel(); })
+        .addTo(groups.zones);
+    });
+    renderLayers();
+    drawBoundaries();
+  }
+
+  const LAYERS = [['cities', 'Cities', 'city'], ['places', 'Places to visit', 'place'], ['zones', 'Zone capitals and safety', 'zone'], ['outline', 'Zone outlines', '']];
+  function renderLayers() {
+    document.getElementById('layers').replaceChildren(...LAYERS.map(([id, label, cls]) => {
+      const on = map.hasLayer(groups[id]);
+      return el('button', { class: 'pill', 'aria-pressed': String(on), onclick: () => { on ? map.removeLayer(groups[id]) : map.addLayer(groups[id]); renderLayers(); } },
+        [cls ? el('span', { class: 'pin pin-' + cls.split(' ').join(' pin-'), style: { display: 'inline-block', width: '14px', height: '14px', borderWidth: '2px', marginRight: '8px', verticalAlign: '-2px' } }) : null, label]);
+    }));
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      const [z, p] = await Promise.all([loadJSON('data/zones.json'), loadJSON('data/places.json')]);
+      const [z, p, c] = await Promise.all([loadJSON('data/zones.json'), loadJSON('data/places.json'), loadJSON('data/cities.json')]);
+      cities = c.cities || [];
       data = z;
       p.places.forEach(pl => { places[pl.id] = pl; });
       const fromHash = location.hash.slice(1);
       if (data.zones.some(x => x.id === fromHash)) selected = fromHash;
       document.getElementById('map-intro').textContent =
-        'Tap a zone to see its places and its safety status. Status comes from the ' + data.advisory.source +
+        'Explore Oromia on a real map: cities, places and every zone. Tap a pin for details. Safety status comes from the ' + data.advisory.source +
         ' issued ' + formatDate(data.advisory.issued) + ' and is re-checked weekly.';
       renderFilters(); buildGrid(); renderGrid(); renderPanel();
+      try { buildMap(); } catch (err) { document.getElementById('leaflet').replaceChildren(el('p', { class: 'count', text: 'The interactive map could not load.' })); }
     } catch (e) {
       document.getElementById('zone-grid').replaceChildren(el('p', { class: 'empty', text: 'The map could not load. ' + e.message }));
     }

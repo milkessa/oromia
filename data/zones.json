@@ -3,30 +3,281 @@
     "source": "US State Department travel advisory for Ethiopia",
     "url": "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html",
     "issued": "2026-08-27",
-    "note": "advisory = true means the zone is named on that advisory's do-not-travel list. Re-check weekly and also compare the UK FCDO advice."
+    "note": "advisory = true means the zone is named on that advisory's do-not-travel list. Re-check weekly and also compare the UK FCDO advice.",
+    "coords_note": "lat/lon mark the zone capital (approximate). East Borena's capital is still to be added; its point is a rough centre."
   },
   "zones": [
-    { "id": "horo-guduru", "name": "Horo Guduru Wollega", "col": 3, "row": 1, "advisory": true, "capital": "", "places": [] },
-    { "id": "north-shewa", "name": "North Shewa", "col": 4, "row": 1, "advisory": true, "capital": "", "places": [] },
-    { "id": "west-wollega", "name": "West Wollega", "col": 1, "row": 2, "advisory": true, "capital": "", "places": [] },
-    { "id": "east-wollega", "name": "East Wollega", "col": 2, "row": 2, "advisory": true, "capital": "", "places": ["nekemte-museum"] },
-    { "id": "west-shewa", "name": "West Shewa", "col": 3, "row": 2, "advisory": true, "capital": "", "places": ["dendi", "ambo"] },
-    { "id": "sheger", "name": "Sheger City (around Finfinnee)", "col": 4, "row": 2, "advisory": false, "capital": "", "places": ["menagesha"] },
-    { "id": "east-shewa", "name": "East Shewa", "col": 5, "row": 2, "advisory": true, "capital": "", "places": ["bishoftu-lakes", "zuqualaa", "sodere", "awash", "abijata-shalla", "batu", "langano"] },
-    { "id": "west-hararghe", "name": "West Hararghe", "col": 6, "row": 2, "advisory": true, "capital": "", "places": [] },
-    { "id": "east-hararghe", "name": "East Hararghe", "col": 7, "row": 2, "advisory": true, "capital": "", "places": ["babile", "haramaya"] },
-    { "id": "kelem-wollega", "name": "Kelem Wollega", "col": 1, "row": 3, "advisory": true, "capital": "", "places": [] },
-    { "id": "illubabor", "name": "Illubabor", "col": 2, "row": 3, "advisory": true, "capital": "", "places": [] },
-    { "id": "south-west-shewa", "name": "South West Shewa", "col": 3, "row": 3, "advisory": false, "capital": "", "places": ["wanchi-dandi"] },
-    { "id": "west-arsi", "name": "West Arsi", "col": 4, "row": 3, "advisory": true, "capital": "", "places": [] },
-    { "id": "arsi", "name": "Arsi", "col": 5, "row": 3, "advisory": true, "capital": "", "places": ["arsi-mountains"] },
-    { "id": "bale", "name": "Bale", "col": 6, "row": 3, "advisory": false, "capital": "", "places": ["bale-mountains", "sof-umar", "dirree-sheek-huseen"] },
-    { "id": "east-bale", "name": "East Bale", "col": 7, "row": 3, "advisory": false, "capital": "", "places": [] },
-    { "id": "buno-bedele", "name": "Buno Bedele", "col": 2, "row": 4, "advisory": true, "capital": "", "places": [] },
-    { "id": "jimma", "name": "Jimma", "col": 3, "row": 4, "advisory": false, "capital": "", "places": ["abba-jifar"] },
-    { "id": "west-guji", "name": "West Guji", "col": 4, "row": 4, "advisory": false, "capital": "", "places": [] },
-    { "id": "guji", "name": "Guji", "col": 5, "row": 4, "advisory": true, "capital": "", "places": [] },
-    { "id": "borena", "name": "Borena", "col": 4, "row": 5, "advisory": true, "capital": "", "places": ["borana-wells"] },
-    { "id": "east-borena", "name": "East Borena", "col": 5, "row": 5, "advisory": false, "capital": "", "places": [] }
+    {
+      "id": "horo-guduru",
+      "name": "Horo Guduru Wollega",
+      "col": 3,
+      "row": 1,
+      "advisory": true,
+      "capital": "Shambu",
+      "places": [],
+      "lat": 9.57,
+      "lon": 37.1
+    },
+    {
+      "id": "north-shewa",
+      "name": "North Shewa",
+      "col": 4,
+      "row": 1,
+      "advisory": true,
+      "capital": "Fiche",
+      "places": [],
+      "lat": 9.8,
+      "lon": 38.73
+    },
+    {
+      "id": "west-wollega",
+      "name": "West Wollega",
+      "col": 1,
+      "row": 2,
+      "advisory": true,
+      "capital": "Gimbi",
+      "places": [],
+      "lat": 9.17,
+      "lon": 35.83
+    },
+    {
+      "id": "east-wollega",
+      "name": "East Wollega",
+      "col": 2,
+      "row": 2,
+      "advisory": true,
+      "capital": "Nekemte",
+      "places": [
+        "nekemte-museum"
+      ],
+      "lat": 9.09,
+      "lon": 36.55
+    },
+    {
+      "id": "west-shewa",
+      "name": "West Shewa",
+      "col": 3,
+      "row": 2,
+      "advisory": true,
+      "capital": "Ambo",
+      "places": [
+        "dendi",
+        "ambo"
+      ],
+      "lat": 8.98,
+      "lon": 37.86
+    },
+    {
+      "id": "sheger",
+      "name": "Sheger City (around Finfinnee)",
+      "col": 4,
+      "row": 2,
+      "advisory": false,
+      "capital": "Sheger City",
+      "places": [
+        "menagesha"
+      ],
+      "lat": 9.07,
+      "lon": 38.62
+    },
+    {
+      "id": "east-shewa",
+      "name": "East Shewa",
+      "col": 5,
+      "row": 2,
+      "advisory": true,
+      "capital": "Adama",
+      "places": [
+        "bishoftu-lakes",
+        "zuqualaa",
+        "sodere",
+        "awash",
+        "abijata-shalla",
+        "batu",
+        "langano"
+      ],
+      "lat": 8.54,
+      "lon": 39.27
+    },
+    {
+      "id": "west-hararghe",
+      "name": "West Hararghe",
+      "col": 6,
+      "row": 2,
+      "advisory": true,
+      "capital": "Chiro",
+      "places": [],
+      "lat": 9.08,
+      "lon": 40.87
+    },
+    {
+      "id": "east-hararghe",
+      "name": "East Hararghe",
+      "col": 7,
+      "row": 2,
+      "advisory": true,
+      "capital": "Harar",
+      "places": [
+        "babile",
+        "haramaya"
+      ],
+      "lat": 9.31,
+      "lon": 42.12
+    },
+    {
+      "id": "kelem-wollega",
+      "name": "Kelem Wollega",
+      "col": 1,
+      "row": 3,
+      "advisory": true,
+      "capital": "Dembi Dolo",
+      "places": [],
+      "lat": 8.53,
+      "lon": 34.8
+    },
+    {
+      "id": "illubabor",
+      "name": "Illubabor",
+      "col": 2,
+      "row": 3,
+      "advisory": true,
+      "capital": "Metu",
+      "places": [],
+      "lat": 8.3,
+      "lon": 35.58
+    },
+    {
+      "id": "south-west-shewa",
+      "name": "South West Shewa",
+      "col": 3,
+      "row": 3,
+      "advisory": false,
+      "capital": "Woliso",
+      "places": [
+        "wanchi-dandi"
+      ],
+      "lat": 8.54,
+      "lon": 37.97
+    },
+    {
+      "id": "west-arsi",
+      "name": "West Arsi",
+      "col": 4,
+      "row": 3,
+      "advisory": true,
+      "capital": "Shashamane",
+      "places": [],
+      "lat": 7.2,
+      "lon": 38.6
+    },
+    {
+      "id": "arsi",
+      "name": "Arsi",
+      "col": 5,
+      "row": 3,
+      "advisory": true,
+      "capital": "Asella",
+      "places": [
+        "arsi-mountains"
+      ],
+      "lat": 7.95,
+      "lon": 39.13
+    },
+    {
+      "id": "bale",
+      "name": "Bale",
+      "col": 6,
+      "row": 3,
+      "advisory": false,
+      "capital": "Robe",
+      "places": [
+        "bale-mountains",
+        "sof-umar",
+        "dirree-sheek-huseen"
+      ],
+      "lat": 7.12,
+      "lon": 40.0
+    },
+    {
+      "id": "east-bale",
+      "name": "East Bale",
+      "col": 7,
+      "row": 3,
+      "advisory": false,
+      "capital": "Ginir",
+      "places": [],
+      "lat": 7.13,
+      "lon": 40.7
+    },
+    {
+      "id": "buno-bedele",
+      "name": "Buno Bedele",
+      "col": 2,
+      "row": 4,
+      "advisory": true,
+      "capital": "Bedele",
+      "places": [],
+      "lat": 8.45,
+      "lon": 36.35
+    },
+    {
+      "id": "jimma",
+      "name": "Jimma",
+      "col": 3,
+      "row": 4,
+      "advisory": false,
+      "capital": "Jimma",
+      "places": [
+        "abba-jifar"
+      ],
+      "lat": 7.67,
+      "lon": 36.83
+    },
+    {
+      "id": "west-guji",
+      "name": "West Guji",
+      "col": 4,
+      "row": 4,
+      "advisory": false,
+      "capital": "Bule Hora",
+      "places": [],
+      "lat": 5.6,
+      "lon": 38.25
+    },
+    {
+      "id": "guji",
+      "name": "Guji",
+      "col": 5,
+      "row": 4,
+      "advisory": true,
+      "capital": "Negele",
+      "places": [],
+      "lat": 5.33,
+      "lon": 39.58
+    },
+    {
+      "id": "borena",
+      "name": "Borena",
+      "col": 4,
+      "row": 5,
+      "advisory": true,
+      "capital": "Yabelo",
+      "places": [
+        "borana-wells"
+      ],
+      "lat": 4.88,
+      "lon": 38.08
+    },
+    {
+      "id": "east-borena",
+      "name": "East Borena",
+      "col": 5,
+      "row": 5,
+      "advisory": false,
+      "capital": "",
+      "places": [],
+      "lat": 4.6,
+      "lon": 39.6
+    }
   ]
 }

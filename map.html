@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -22,16 +23,23 @@
     <p class="kicker">Kaartaa · Map</p>
     <h1>Every zone, one map</h1>
     <p id="map-intro">Tap a zone to see its places and its safety status.</p>
-    <div class="pill-group" role="group" aria-label="Filter zones" id="filters"></div>
   </div>
 
+  <section class="real-map" aria-label="Map of Oromia">
+    <div class="layer-bar" id="layers" role="group" aria-label="Show on map"></div>
+    <div id="leaflet" class="leaflet-box"><p class="count">Loading the map…</p></div>
+    <p class="note" id="map-note">Pins are approximate. Zone outlines: geoBoundaries (2016, ODbL); zones created since then are shown as pins only. Map tiles © OpenStreetMap contributors.</p>
+  </section>
+
+  <h2 class="section-title" style="font-size:28px;margin:40px 0 14px">Zones at a glance</h2>
+  <div class="pill-group" role="group" aria-label="Filter zones" id="filters" style="margin-bottom:16px"></div>
   <div class="map-layout">
     <div class="map-board">
       <div class="zone-grid" id="zone-grid"><p class="count">Loading zones…</p></div>
       <div class="legend">
         <span><i class="adv"></i>▲ On the do-not-travel list</span>
         <span><i></i>Not listed: check locally</span>
-        <span>Schematic layout; a map with real zone boundaries comes next.</span>
+        <span>Schematic layout: zones roughly as they sit, north at the top.</span>
       </div>
     </div>
     <aside class="zone-panel" id="zone-panel" aria-live="polite"></aside>
@@ -41,6 +49,7 @@
 <div id="site-footer"></div>
 
 <script src="assets/js/common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/js/map.js"></script>
 </body>
 </html>
