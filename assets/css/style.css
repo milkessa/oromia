@@ -1060,3 +1060,8 @@ body[data-page="qubee"] { --accent: #08663A; --accent-bg: rgba(11, 125, 67, .08)
 .play-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer; vertical-align: middle; }
 .play-btn.on { background: var(--green); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.08); } }
+.tr-note { margin: 16px auto 0; max-width: 1200px; width: calc(100% - 32px); padding: 10px 14px; border-radius: 12px; background: #FFF1C7; border: 1px solid #F2D27A; color: #5C3D00; font-size: 14px; }
+.tr-note a { color: #8A2A00; font-weight: 700; }
+main.wrap > .tr-note { width: 100%; }
+body[data-page="cominghome"], body[data-page="music"] { --accent: #A81B13; --accent-bg: rgba(217, 43, 33, .08); }
+body[data-page="contribute"], body[data-page="about"] { --accent: #17539F; --accent-bg: rgba(29, 99, 201, .08); }

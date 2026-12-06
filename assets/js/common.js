@@ -9,7 +9,7 @@
     om: {
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
-      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.home': 'Gara biyyaatti', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
+      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo. Finfinnee keessatti, garee Visit Oromia waliin hojjetame.',
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
@@ -17,7 +17,7 @@
     en: {
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
       'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
-      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.home': 'Coming home', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
+      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
       'menu': 'Menu', 'search': 'Search',
       'footer.tag': 'Little Oromia, made in Finfinnee with the Visit Oromia team.',
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
@@ -25,7 +25,7 @@
     am: {
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
-      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.home': 'ወደ ሀገር ቤት', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
+      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
       'menu': 'ማውጫ', 'search': 'ፈልግ',
       'footer.tag': 'ትንሿ ኦሮሚያ፣ በፊንፊኔ ከቪዚት ኦሮሚያ ቡድን ጋር የተሰራ።',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
@@ -35,7 +35,7 @@
     ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['travel', 'travel.html'],
     ['culture', 'culture.html'], ['directory', 'directory.html'], ['events', 'events.html']
   ];
-  const MORE = [['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['home', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
+  const MORE = [['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['cominghome', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
   const LANGS = ['om', 'en', 'am'];
   const listeners = [];
 
@@ -141,6 +141,7 @@
 
   // Labels written "Afaan Oromoo · English" (kickers, card labels, [data-bi]) show only the chosen language.
   // Oromoo shows the first part; English and Amharic show the English part.
+  let TR = {}; // draft translations, loaded below
   const BI = '.kicker:not([data-nobi]), .bi, [data-bi]';
   function splitBi(node) {
     if (!node.dataset.biOm) {
@@ -150,7 +151,7 @@
       node.dataset.biOm = txt.slice(0, i).trim();
       node.dataset.biEn = txt.slice(i + 3).trim();
     }
-    node.textContent = lang === 'om' ? node.dataset.biOm : node.dataset.biEn;
+    node.textContent = lang === 'om' ? node.dataset.biOm : (lang === 'am' && TR.am && TR.am[node.dataset.biEn]) || node.dataset.biEn;
   }
   function applyBi(root) {
     if (root.nodeType !== 1) return;
@@ -160,12 +161,59 @@
   new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(applyBi)))
     .observe(document.documentElement, { childList: true, subtree: true });
 
+
+  /* ---------- Page text translations (drafts) ----------
+   * data/translations.json maps exact English text to Afaan Oromoo and Amharic. Any text node on the page that
+   * matches is swapped; everything else stays in English. A note says the wording is a draft for review. */
+  const trNodes = new Map(); // text node -> original English
+  const SKIP = 'script, style, svg, textarea, input, select, .kicker:not([data-nobi]), .bi, [data-bi], [data-i18n], .lang-switch, .tr-note, .leaflet-container';
+  function translateTree(root) {
+    if (!root || !TR.om) return 0;
+    const dict = TR[lang] || {};
+    let n = 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: t => (t.parentElement && t.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      const orig = trNodes.has(t) ? trNodes.get(t) : t.nodeValue;
+      const key = orig.trim();
+      if (!key) continue;
+      const hit = lang !== 'en' && dict[key];
+      if (hit) { if (!trNodes.has(t)) trNodes.set(t, orig); t.nodeValue = orig.replace(key, hit); n++; }
+      else if (trNodes.has(t)) { t.nodeValue = orig; trNodes.delete(t); }
+    }
+    return n;
+  }
+  const TR_NOTE = {
+    om: ['Hiikkaan kun qophii duraati; dubbattoota afaanichaatiin hin mirkanoofne. ', 'Fooyyessuuf gargaari'],
+    am: ['ይህ ትርጉም ረቂቅ ነው፤ በአፍ መፍቻ ተናጋሪዎች ገና አልተገመገመም። ', 'ለማሻሻል ያግዙ']
+  };
+  function trNote() {
+    const main = document.querySelector('main');
+    if (!main) return;
+    let note = main.querySelector('.tr-note');
+    if (lang === 'en' || !TR.om) { if (note) note.remove(); return; }
+    const [txt, link] = TR_NOTE[lang];
+    const fresh = el('p', { class: 'tr-note', role: 'note' }, [txt, el('a', { href: 'contribute.html?type=translation', text: link })]);
+    note ? note.replaceWith(fresh) : main.prepend(fresh);
+  }
+  let trTimer = 0;
+  function translatePage() { clearTimeout(trTimer); trTimer = setTimeout(() => { translateTree(document.querySelector('main') || document.body); trNote(); }, 30); }
+  fetch('data/translations.json').then(r => r.ok ? r.json() : {}).then(d => {
+    TR = d || {};
+    applyBi(document.body);
+    translatePage();
+    new MutationObserver(list => { if (list.some(m => m.addedNodes.length && !(m.addedNodes[0].classList && m.addedNodes[0].classList.contains('tr-note')))) translatePage(); })
+      .observe(document.body, { childList: true, subtree: true });
+  }).catch(() => {});
+
   function applyLang() {
     document.documentElement.lang = lang;
     applyBi(document.body);
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     listeners.forEach(fn => fn(lang));
+    translatePage();
   }
 
   function setLang(next) {

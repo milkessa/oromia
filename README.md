@@ -11,7 +11,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Home | `index.html` | Greeting and sky by time of day, odaa tree menu, Finfinnee and the main cities, seasons, landscapes, numbers, Gadaa wheel, word cards, next holiday |
 | Cities | `cities.html` | Finfinnee featured, then every main city with live weather |
 | City | `city.html?c=<id>` | Weather and 5-day forecast, highlights, neighbourhoods, nearby places, addresses, safety |
-| Map | `map.html` | Every zone, filterable by travel advisory, with its places |
+| Map | `map.html` | Real OpenStreetMap map with Oromia's zone outlines and pins for cities, places and zone capitals; plus the zone list by travel advisory |
 | Plan a trip | `plan.html` | Day-by-day plan from your days and interests; skips advisory zones; share or print; saved list |
 | Directory | `directory.html` | Search offices, hotels, hospitals, transport and banks by city and category |
 | Events | `events.html` | Holidays and festivals with Ethiopian dates and a countdown |
@@ -23,7 +23,12 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Qubee | `qubee.html` | Tap-a-letter alphabet guide and two word games |
 | Culture | `culture.html` | Gadaa life stage by age, food, kitchen and dress, a proverb, the Oromo Cultural Center |
 | Getting around | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
-| Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device |
+| Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device (`ready.html?mode=diaspora` opens the diaspora list) |
+| Coming home | `coming-home.html` | Diaspora guide: find your home zone (status, weather, places), countdown to landing in the Ethiopian calendar, Yellow Card, money, investing, a 7-day language plan for children, Irreecha |
+| Music | `music.html` | Oromo artists with links to listen (from `data/music.json`) |
+| Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |
+| About | `about.html` | How we keep it accurate, privacy, credits and licences |
+| Not found | `404.html` | Shown by GitHub Pages for any wrong address |
 
 Prayer times on the Tools and city pages are calculated on the device (Muslim World League method), so they work offline.
 
@@ -39,7 +44,11 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/cities.json`** — cities. `dir` must match the city name used in `directory.json`.
 - **`data/circuits.json`** — the routes the trip planner builds plans from.
 - **`data/events.json`** — holidays. Add Irreecha's date each year once it is announced.
-- **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase.
+- **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase. Add `"audio": "assets/audio/akkam.mp3"` to show a play button (see `assets/audio/README.md`).
+- **`data/translations.json`** — Afaan Oromoo and Amharic for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
+- **`data/music.json`** — artists. Replace the search links with official channels in `links` once confirmed: `[{"label": "YouTube", "url": "https://..."}]`.
+- **Photos** — places and cities with a `wiki` title show that Wikipedia article's lead photo, only when it is freely licensed on Wikimedia Commons, with author and licence. To use a Visit Oromia photo instead, see `assets/photos/README.md`.
+- **`data/oromia-zones.geojson`** — zone outlines from geoBoundaries (2016, ODbL). Zones created since 2016 (Buno Bedele, West Guji, East Bale, East Borena, Sheger City) appear as pins only until newer outlines are added.
 
 Keep the commas and quotation marks exactly as in the other entries. If a page stops loading after an edit, the file usually has a missing comma; paste it into [jsonlint.com](https://jsonlint.com) to find it.
 
@@ -49,7 +58,21 @@ Keep the commas and quotation marks exactly as in the other entries. If a page s
 2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
 3. After a minute the site is live at **https://milkessa.github.io/oromia/**.
 
-When the oromia.et domain is registered, add it under **Settings → Pages → Custom domain**.
+### Moving to oromia.et
+
+When the domain is registered (through an accredited `.et` registrar):
+
+1. At the registrar, add DNS records: four `A` records for `oromia.et` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` pointing to `milkessa.github.io`.
+2. On GitHub, **Settings → Pages → Custom domain**: enter `oromia.et`, save, then tick **Enforce HTTPS** once it is offered.
+3. Replace `https://milkessa.github.io/oromia/` with `https://oromia.et/` in `sitemap.xml`, `robots.txt` and the share tags at the top of each page (search the project for `milkessa.github.io/oromia`).
+
+Don't add the custom domain before the DNS works, or the github.io address will redirect to a domain that doesn't answer yet.
+
+### Share previews, search engines and visitor numbers
+
+- Every page has share tags, so links on Telegram, WhatsApp, Facebook and X show a title, description and `assets/img/share.png`.
+- `sitemap.xml` and `robots.txt` help search engines. After launch, submit the sitemap in Google Search Console.
+- For visitor numbers without cookies or banners, use a privacy-friendly service such as GoatCounter, Plausible or Cloudflare Web Analytics: add their one-line script before `</body>` in each page and mention it on `about.html`.
 
 ## Running it on your computer
 
@@ -66,6 +89,13 @@ Then open http://localhost:8000.
 
 `sw.js` saves the pages and data on a visitor's phone, so the directory and emergency numbers work without signal. When you change a page, style or script, bump `VERSION` at the top of `sw.js` so visitors get the new copy.
 
-## What's next
+## What needs the team
 
-See the plan: a real zone map with boundaries, the trip planner, culture pages (Gadaa, Irreecha), the diaspora guide, and full Afaan Oromoo and Amharic translations.
+- Native-speaker review of `data/translations.json` and `data/phrases.json`.
+- Phone numbers, addresses and websites for directory entries (only filled once confirmed).
+- Visit Oromia photos, voice recordings, and artists' official channels.
+- Registering oromia.et.
+
+## Credits
+
+Map data © OpenStreetMap contributors. Zone outlines: geoBoundaries (ODbL). Map library: Leaflet 1.9.4 (BSD-2-Clause), loaded from cdnjs with a local copy in `assets/vendor/leaflet` as a fallback.
