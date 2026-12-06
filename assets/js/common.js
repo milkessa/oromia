@@ -138,8 +138,30 @@
     host.replaceWith(footer);
   }
 
+  // Labels written "Afaan Oromoo · English" (kickers, card labels, [data-bi]) show only the chosen language.
+  // Oromoo shows the first part; English and Amharic show the English part.
+  const BI = '.kicker:not([data-nobi]), .bi, [data-bi]';
+  function splitBi(node) {
+    if (!node.dataset.biOm) {
+      const txt = node.textContent;
+      const i = txt.indexOf(' · ');
+      if (i < 0 || node.children.length) return;
+      node.dataset.biOm = txt.slice(0, i).trim();
+      node.dataset.biEn = txt.slice(i + 3).trim();
+    }
+    node.textContent = lang === 'om' ? node.dataset.biOm : node.dataset.biEn;
+  }
+  function applyBi(root) {
+    if (root.nodeType !== 1) return;
+    if (root.matches(BI)) splitBi(root);
+    root.querySelectorAll(BI).forEach(splitBi);
+  }
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(applyBi)))
+    .observe(document.documentElement, { childList: true, subtree: true });
+
   function applyLang() {
     document.documentElement.lang = lang;
+    applyBi(document.body);
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     listeners.forEach(fn => fn(lang));

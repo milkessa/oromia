@@ -14,11 +14,11 @@
 
   /* ---------- Greeting and sky ---------- */
   const GREET = {
-    ganama: { label: 'Ganama', hello: 'Akkam bultan?', sun: [70, 330], color: '#F2A65A', glow: .2,
+    ganama: { label: { om: 'Ganama', en: 'Morning', am: 'ጠዋት' }, hello: 'Akkam bultan?', sun: [70, 330], color: '#F2A65A', glow: .2,
       gloss: { en: 'Good morning: literally, how did you spend the night?', om: 'Ganama gaarii.', am: 'እንደምን አደራችሁ?' } },
-    guyyaa: { label: 'Guyyaa', hello: 'Akkam ooltan?', sun: [520, 40], color: '#F4D58D', glow: .2,
+    guyyaa: { label: { om: 'Guyyaa', en: 'Afternoon', am: 'ከሰዓት' }, hello: 'Akkam ooltan?', sun: [520, 40], color: '#F4D58D', glow: .2,
       gloss: { en: 'Good afternoon: how has your day been?', om: 'Guyyaa gaarii.', am: 'እንደምን ዋላችሁ?' } },
-    galgala: { label: 'Galgala', hello: 'Galgala gaarii.', sun: [60, 60], color: '#F5EFE4', glow: .07,
+    galgala: { label: { om: 'Galgala', en: 'Evening', am: 'ማታ' }, hello: 'Galgala gaarii.', sun: [60, 60], color: '#F5EFE4', glow: .07,
       gloss: { en: 'Good evening.', om: 'Galgala gaarii.', am: 'እንደምን አመሻችሁ?' } }
   };
   const SUB = {
@@ -34,7 +34,7 @@
     const lang = window.Oromia.lang;
     const g = GREET[time];
     document.getElementById('times').replaceChildren(...Object.entries(GREET).map(([id, x]) =>
-      el('button', { class: 'pill gold', 'aria-pressed': String(id === time), onclick: () => { time = id; renderGreeting(); } }, [x.label])));
+      el('button', { class: 'pill gold', 'aria-pressed': String(id === time), onclick: () => { time = id; renderGreeting(); } }, [x.label[lang] || x.label.en])));
     document.getElementById('greeting').textContent = g.hello;
     document.getElementById('gloss').textContent = g.gloss[lang] || g.gloss.en;
     document.getElementById('hero-sub').textContent = SUB[lang];
@@ -60,25 +60,27 @@
 
   /* ---------- Odaa menu ---------- */
   const BRANCHES = [
-    { id: 'map', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 8, y: 30 },
-    { id: 'visit', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 62, y: 12 },
-    { id: 'culture', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 2, y: 47 },
-    { id: 'learn', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 40 },
-    { id: 'plan', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 30, y: 2 },
-    { id: 'live', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 38, y: 58 },
-    { id: 'events', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 72, y: 62 },
-    { id: 'cities', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 4, y: 66 }
+    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 8, y: 30 },
+    { id: 'visit', am: 'ጉብኝት', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 62, y: 12 },
+    { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 2, y: 47 },
+    { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 40 },
+    { id: 'plan', am: 'ጉዞ ያቅዱ', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 30, y: 2 },
+    { id: 'live', am: 'አድራሻ', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 38, y: 58 },
+    { id: 'events', am: 'በዓላት', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 72, y: 62 },
+    { id: 'cities', am: 'ከተሞች', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 4, y: 66 }
   ];
   let branch = 'map';
+
+  const label = b => ({ om: b.om, en: b.en, am: b.am })[window.Oromia.lang] || b.en;
 
   function renderBranches() {
     document.getElementById('branches').replaceChildren(...BRANCHES.map(b => el('button', {
       class: 'branch', 'aria-pressed': String(b.id === branch),
       style: { left: b.x + '%', top: b.y + '%' },
       onclick: () => { branch = b.id; renderBranches(); }
-    }, [b.om])));
+    }, [label(b)])));
     const b = BRANCHES.find(x => x.id === branch);
-    document.getElementById('branch-title').textContent = b.om + ' · ' + b.en;
+    document.getElementById('branch-title').textContent = label(b);
     document.getElementById('branch-line').textContent = b.line;
     document.getElementById('branch-go').href = b.href;
   }
@@ -379,5 +381,5 @@
     if ('IntersectionObserver' in window) watchReveals();
     else document.querySelectorAll('.reveal').forEach(n => { n.classList.add('in'); n.querySelectorAll('.count-up').forEach(countUp); });
   });
-  onLang(() => { if (document.getElementById('greeting')) { renderGreeting(); renderWords(); } });
+  onLang(() => { if (document.getElementById('greeting')) { renderGreeting(); renderWords(); renderBranches(); } });
 })();

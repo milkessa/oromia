@@ -55,7 +55,7 @@
     if (next) {
       document.getElementById('next').replaceChildren(el('section', { class: 'next-event', style: { background: next.type === 'Oromo festival' ? '#D92B21' : '#0B7D43' } }, [
         el('div', {}, [
-          el('p', { class: 'kicker', style: { color: 'rgba(255,255,255,.85)' }, text: 'Next up · ' + next.type }),
+          el('p', { class: 'kicker', style: { color: 'rgba(255,255,255,.85)' }, text: 'Next up: ' + next.type }),
           el('h2', { text: next.name }),
           el('p', { style: { margin: '10px 0 0', fontSize: '18px', opacity: .95 }, text: next.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + etDate(next.date) })
         ]),

@@ -28,7 +28,7 @@
       el('div', { class: 'place-hero' }, [el('p', { style: { margin: 0, fontSize: '13px' }, text: 'Photo to come from the Visit Oromia library' })]),
       el('div', { class: 'place-title' }, [
         el('div', { style: { flex: '1 1 560px' } }, [
-          el('p', { class: 'kicker', text: (zone ? zone.name + ' · ' : '') + (p.type || '') }),
+          el('p', { class: 'kicker', 'data-nobi': '', text: (zone ? zone.name + ' · ' : '') + (p.type || '') }),
           el('h1', { text: p.name })
         ]),
         el('div', { class: 'row' }, [
