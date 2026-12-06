@@ -12,24 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html">oromia<span>.</span>et</a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="map.html" data-i18n="nav.map">Map</a>
-      <a href="place.html?p=wanchi-dandi" data-i18n="nav.visit">Visit</a>
-      <a href="directory.html" aria-current="page" data-i18n="nav.directory">Directory</a>
-      <a href="index.html#gadaa" data-i18n="nav.culture">Culture</a>
-    </nav>
-    <div class="pill-group lang-switch" role="group" aria-label="Language">
-      <button class="pill" data-lang="om">Oromoo</button>
-      <button class="pill" data-lang="en">English</button>
-      <button class="pill" data-lang="am">አማርኛ</button>
-    </div>
-  </div>
-</header>
+<body data-page="directory">
+<div id="site-header"></div>
 
 <main class="wrap">
   <div class="page-head">
@@ -57,14 +43,7 @@
   </div>
 </main>
 
-<div class="stripes" aria-hidden="true"></div>
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="logo">oromia.et</span>
-    <span style="flex:1 1 320px" data-i18n="footer.tag">Little Oromia, made in Finfinnee with the Visit Oromia team.</span>
-    <a href="https://github.com/milkessa/oromia/issues" data-i18n="footer.report">Report a change</a>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
 <script src="assets/js/common.js"></script>
 <script src="assets/js/directory.js"></script>

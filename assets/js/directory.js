@@ -1,9 +1,10 @@
 /* Directory page: search, filter by city and category, call and find each address. */
 (function () {
   const { el, loadJSON, pick, onLang } = window.Oromia;
-  const MAIN_CITIES = ['Finfinnee', 'Adama', 'Bishooftuu', 'Jimma'];
+  let MAIN_CITIES = ['Finfinnee', 'Adama', 'Bishooftuu', 'Jimma'];
+  let CITY_LABEL = {};
   const params = new URLSearchParams(location.search);
-  let data, q = params.get('q') || '', city = 'all', cat = params.get('cat') || 'all';
+  let data, q = params.get('q') || '', city = params.get('city') || 'all', cat = params.get('cat') || 'all';
 
   const cityOk = e => city === 'all' || e.city === city || (city === 'other' && !MAIN_CITIES.includes(e.city));
   const qOk = e => {
@@ -14,7 +15,7 @@
   const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   function renderCities() {
-    const opts = [['all', 'All']].concat(MAIN_CITIES.map(c => [c, c]), [['other', 'Elsewhere']]);
+    const opts = [['all', 'All']].concat(MAIN_CITIES.map(c => [c, CITY_LABEL[c] || c]), [['other', 'Elsewhere']]);
     document.getElementById('cities').replaceChildren(...opts.map(([id, label]) => el('button', {
       class: 'pill', 'aria-pressed': String(city === id), onclick: () => { city = id; render(); }
     }, [label])));
@@ -56,7 +57,7 @@
     renderCities();
     renderCats(base);
     document.getElementById('count').textContent =
-      list.length + (list.length === 1 ? ' place' : ' places') + (city === 'all' ? '' : city === 'other' ? ' in other towns' : ' in ' + city);
+      list.length + (list.length === 1 ? ' place' : ' places') + (city === 'all' ? '' : city === 'other' ? ' in other towns' : ' in ' + (CITY_LABEL[city] || city));
     document.getElementById('entries').replaceChildren(...(list.length
       ? list.map(entryCard)
       : [el('p', { class: 'empty', text: 'Nothing matches yet. Try another city or category, or suggest a place.' })]));
@@ -67,7 +68,13 @@
     input.value = q;
     input.addEventListener('input', () => { q = input.value; render(); });
     try {
-      data = await loadJSON('data/directory.json');
+      const [d, ci] = await Promise.all([loadJSON('data/directory.json'), loadJSON('data/cities.json').catch(() => null)]);
+      data = d;
+      if (ci) {
+        MAIN_CITIES = ci.cities.map(c => c.dir);
+        ci.cities.forEach(c => { CITY_LABEL[c.dir] = c.name; });
+      }
+      if (city !== 'all' && city !== 'other' && !MAIN_CITIES.includes(city)) city = 'all';
       if (cat !== 'all' && !data.categories[cat]) cat = 'all';
       render();
     } catch (e) {

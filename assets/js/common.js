@@ -1,59 +1,69 @@
 /* oromia.et: shared behaviour for every page.
+ * - Draws the header (full menu, phone menu, language switch) and footer into
+ *   <div id="site-header"> and <div id="site-footer">, so the menu is edited in one place.
  * - Language switch (Afaan Oromoo, English, Amharic), remembered in the browser.
- * - Any element with data-i18n="key" gets its text from STRINGS[lang][key].
- * - Loads JSON data files and registers the offline service worker.
+ * - Helpers: JSON loading, element building, saved places, live weather, Ethiopian calendar and time.
  */
 (function () {
   const STRINGS = {
     om: {
-      'nav.map': 'Kaartaa', 'nav.visit': 'Daawwannaa', 'nav.directory': 'Teessoo', 'nav.culture': 'Aadaa',
-      'cta.map': 'Kaartaa bani', 'footer.tag': 'Oromiyaa xiqqoo. Finfinnee keessatti, garee Visit Oromia waliin hojjetame.',
-      'footer.about': "Waa'ee keenya", 'footer.report': 'Dogoggora gabaasi'
+      'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
+      'nav.events': 'Ayyaanota', 'nav.words': 'Afaan', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
+      'menu': 'Baafata', 'search': 'Barbaadi',
+      'footer.tag': 'Oromiyaa xiqqoo. Finfinnee keessatti, garee Visit Oromia waliin hojjetame.',
+      'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
     },
     en: {
-      'nav.map': 'Map', 'nav.visit': 'Visit', 'nav.directory': 'Directory', 'nav.culture': 'Culture',
-      'cta.map': 'Open the map', 'footer.tag': 'Little Oromia, made in Finfinnee with the Visit Oromia team.',
-      'footer.about': 'About', 'footer.report': 'Report a change'
+      'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
+      'nav.events': 'Events', 'nav.words': 'Words', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
+      'menu': 'Menu', 'search': 'Search',
+      'footer.tag': 'Little Oromia, made in Finfinnee with the Visit Oromia team.',
+      'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
     },
     am: {
-      'nav.map': 'ካርታ', 'nav.visit': 'ጉብኝት', 'nav.directory': 'አድራሻ', 'nav.culture': 'ባህል',
-      'cta.map': 'ካርታውን ክፈት', 'footer.tag': 'ትንሿ ኦሮሚያ፣ በፊንፊኔ ከቪዚት ኦሮሚያ ቡድን ጋር የተሰራ።',
-      'footer.about': 'ስለ እኛ', 'footer.report': 'ስህተት ይጠቁሙ'
+      'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
+      'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
+      'menu': 'ማውጫ', 'search': 'ፈልግ',
+      'footer.tag': 'ትንሿ ኦሮሚያ፣ በፊንፊኔ ከቪዚት ኦሮሚያ ቡድን ጋር የተሰራ።',
+      'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
     }
   };
-
+  const NAV = [
+    ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['directory', 'directory.html'],
+    ['events', 'events.html'], ['words', 'words.html'], ['tools', 'tools.html']
+  ];
   const LANGS = ['om', 'en', 'am'];
   const listeners = [];
 
-  function storedLang() {
-    try {
-      const v = localStorage.getItem('oromia.lang');
-      if (LANGS.includes(v)) return v;
-    } catch (e) { /* storage blocked: fall through */ }
+  const store = {
+    get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
+  };
+
+  function firstLang() {
+    const v = store.get('oromia.lang', null);
+    if (LANGS.includes(v)) return v;
     const nav = (navigator.language || 'en').slice(0, 2);
     return nav === 'om' ? 'om' : nav === 'am' ? 'am' : 'en';
   }
+  let lang = firstLang();
 
-  let lang = storedLang();
+  const t = key => (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+  const pick = obj => (obj == null || typeof obj !== 'object') ? obj : (obj[lang] || obj.en || obj.om || '');
 
-  function t(key) {
-    return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
-  }
-
-  function applyLang() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (v === undefined || v === null || v === false) return;
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k === 'html') node.innerHTML = v; // only ever used with our own static strings
+      else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? '' : v);
     });
-    listeners.forEach(fn => fn(lang));
-  }
-
-  function setLang(next) {
-    if (!LANGS.includes(next)) return;
-    lang = next;
-    try { localStorage.setItem('oromia.lang', next); } catch (e) { /* ignore */ }
-    applyLang();
+    (children || []).forEach(c => { if (c != null && c !== false) node.append(c.nodeType ? c : document.createTextNode(c)); });
+    return node;
   }
 
   async function loadJSON(path) {
@@ -62,46 +72,187 @@
     return res.json();
   }
 
-  function el(tag, attrs, children) {
-    const node = document.createElement(tag);
-    Object.entries(attrs || {}).forEach(([k, v]) => {
-      if (v === undefined || v === null || v === false) return;
-      if (k === 'class') node.className = v;
-      else if (k === 'text') node.textContent = v;
-      else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
-      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
-      else node.setAttribute(k, v === true ? '' : v);
-    });
-    (children || []).forEach(c => { if (c != null) node.append(c.nodeType ? c : document.createTextNode(c)); });
-    return node;
+  /* ---------- Header and footer ---------- */
+  function drawHeader() {
+    const host = document.getElementById('site-header');
+    if (!host) return;
+    const page = document.body.dataset.page || '';
+    const savedCount = getSaved().length;
+    const header = el('header', { class: 'site-header' }, [
+      el('div', { class: 'wrap' }, [
+        el('a', { class: 'logo', href: 'index.html', html: 'oromia<span>.</span>et' }),
+        el('button', { class: 'menu-btn', 'aria-expanded': 'false', 'aria-controls': 'main-nav', onclick: e => {
+          const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+          e.currentTarget.setAttribute('aria-expanded', String(open));
+          document.getElementById('main-nav').classList.toggle('open', open);
+        } }, [el('span', { 'aria-hidden': 'true', class: 'bars' }), el('span', { 'data-i18n': 'menu', text: t('menu') })]),
+        el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
+          ...NAV.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })),
+          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-current': null }, [
+            el('span', { 'data-i18n': 'nav.saved', text: t('nav.saved') }),
+            el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
+          ]),
+          el('a', { href: 'search.html', class: 'search-link', 'aria-label': 'Search' }, [
+            el('svg', {}, []) // replaced below with a real SVG icon
+          ])
+        ]),
+        el('div', { class: 'pill-group lang-switch', role: 'group', 'aria-label': 'Language' }, [
+          el('button', { class: 'pill', 'data-lang': 'om', text: 'Oromoo' }),
+          el('button', { class: 'pill', 'data-lang': 'en', text: 'English' }),
+          el('button', { class: 'pill', 'data-lang': 'am', text: 'አማርኛ' })
+        ])
+      ])
+    ]);
+    header.querySelector('.search-link').innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="search-label" data-i18n="search">' + t('search') + '</span>';
+    host.replaceWith(header);
   }
 
-  function pick(obj) {
-    // Picks the current language from {om, en, am}, falling back to English.
-    if (obj == null || typeof obj !== 'object') return obj;
-    return obj[lang] || obj.en || obj.om || '';
+  function drawFooter() {
+    const host = document.getElementById('site-footer');
+    if (!host) return;
+    const footer = el('div', {}, [
+      el('div', { class: 'stripes', 'aria-hidden': 'true' }),
+      el('footer', { class: 'site-footer' }, [el('div', { class: 'wrap' }, [
+        el('span', { class: 'logo', text: 'oromia.et' }),
+        el('span', { style: { flex: '1 1 320px' }, 'data-i18n': 'footer.tag', text: t('footer.tag') }),
+        el('a', { href: 'tools.html#emergency', text: 'Emergency 991 · 907' }),
+        el('a', { href: 'https://visitoromia.org/', text: 'Visit Oromia' }),
+        el('a', { href: 'https://github.com/milkessa/oromia/issues', 'data-i18n': 'footer.report', text: t('footer.report') }),
+        el('span', { text: '© ' + new Date().getFullYear() })
+      ])])
+    ]);
+    host.replaceWith(footer);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    listeners.forEach(fn => fn(lang));
+  }
+
+  function setLang(next) {
+    if (!LANGS.includes(next)) return;
+    lang = next;
+    store.set('oromia.lang', next);
+    applyLang();
   }
 
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-lang]');
-    if (btn) setLang(btn.dataset.lang);
+    const b = e.target.closest('[data-lang]');
+    if (b) setLang(b.dataset.lang);
   });
 
+  /* ---------- Saved places and cities ---------- */
+  function getSaved() { return store.get('oromia.saved', []); }
+  function isSaved(type, id) { return getSaved().some(s => s.type === type && s.id === id); }
+  function toggleSaved(type, id, name) {
+    let list = getSaved();
+    list = isSaved(type, id) ? list.filter(s => !(s.type === type && s.id === id)) : list.concat([{ type, id, name }]);
+    store.set('oromia.saved', list);
+    const badge = document.getElementById('saved-count');
+    if (badge) { badge.textContent = String(list.length); badge.hidden = !list.length; }
+    return isSaved(type, id);
+  }
+  function saveButton(type, id, name) {
+    const btn = el('button', { class: 'btn btn-line save-btn' });
+    const paint = () => {
+      const on = isSaved(type, id);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9C1.2 8.9 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5 21 5 22.8 8.9 21.3 12 19 16.6 12 21 12 21z" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"/></svg>';
+      btn.append(on ? t('saved') : t('save'));
+    };
+    btn.addEventListener('click', () => { toggleSaved(type, id, name); paint(); });
+    paint();
+    return btn;
+  }
+
+  /* ---------- Live weather (Open-Meteo, free, no key) ---------- */
+  const WEATHER = [[0, 'Clear', 'sun'], [1, 'Mostly clear', 'partly'], [2, 'Partly cloudy', 'partly'], [3, 'Cloudy', 'cloud'], [45, 'Fog', 'fog'], [48, 'Fog', 'fog'],
+    [51, 'Drizzle', 'rain'], [53, 'Drizzle', 'rain'], [55, 'Drizzle', 'rain'], [61, 'Light rain', 'rain'], [63, 'Rain', 'rain'], [65, 'Heavy rain', 'rain'],
+    [80, 'Showers', 'rain'], [81, 'Showers', 'rain'], [82, 'Heavy showers', 'rain'], [95, 'Thunderstorm', 'storm'], [96, 'Thunderstorm', 'storm'], [99, 'Thunderstorm', 'storm']];
+  const ICONS = {
+    sun: '<circle cx="12" cy="12" r="4.5" fill="#F2B544"/><g stroke="#F2B544" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',
+    partly: '<circle cx="9" cy="9" r="4" fill="#F2B544"/><path d="M8 19h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19z" fill="#D8D2C6"/>',
+    cloud: '<path d="M6.5 19h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 19z" fill="#C9C2B4"/>',
+    rain: '<path d="M6.5 15h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 15z" fill="#B8B1A3"/><g stroke="#6FA8DC" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></g>',
+    storm: '<path d="M6.5 14h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 14z" fill="#9C958A"/><path d="M12 14l-2.5 4.5h3L11 23l4.5-6h-3l1.5-3z" fill="#F2B544"/>',
+    fog: '<g stroke="#C9C2B4" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></g>'
+  };
+  function describeWeather(code) {
+    const w = WEATHER.find(x => x[0] === code) || WEATHER.filter(x => x[0] <= code).pop() || WEATHER[0];
+    return { text: w[1], kind: w[2], svg: (size) => '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[w[2]] + '</svg>' };
+  }
+  async function weather(lat, lon) {
+    const key = 'oromia.wx.' + lat + ',' + lon;
+    const cached = store.get(key, null);
+    if (cached && Date.now() - cached.at < 30 * 60 * 1000) return cached.data;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+      '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Africa%2FAddis_Ababa&forecast_days=5';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('weather ' + res.status);
+    const data = await res.json();
+    store.set(key, { at: Date.now(), data });
+    return data;
+  }
+
+  /* ---------- Ethiopian calendar and time ---------- */
+  const ET_EPOCH = 1724221; // Julian day number of 1 Meskerem, year 1 (Amete Mihret)
+  const g2jdn = (y, m, d) => { const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045; };
+  const jdn2g = j => { const a = j + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4), d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153); return [100 * b + d - 4800 + Math.floor(m / 10), m + 3 - 12 * Math.floor(m / 10), e - Math.floor((153 * m + 2) / 5) + 1]; };
+  const e2jdn = (y, m, d) => ET_EPOCH - 1 + 365 * (y - 1) + Math.floor(y / 4) + 30 * (m - 1) + d;
+  const jdn2e = j => { const y = Math.floor((4 * (j - ET_EPOCH) + 1463) / 1461); const m = Math.floor((j - e2jdn(y, 1, 1)) / 30) + 1; return [y, m, j + 1 - e2jdn(y, m, 1)]; };
+  const ET_MONTHS = {
+    om: ['Fulbaana', 'Onkololeessa', 'Sadaasa', 'Muddee', 'Amajjii', 'Guraandhala', 'Bitootessa', 'Ebla', 'Caamsaa', 'Waxabajjii', 'Adoolessa', 'Hagayya', 'Qaammee'],
+    am: ['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜን'],
+    en: ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit', 'Miyazya', 'Ginbot', 'Sene', 'Hamle', 'Nehase', 'Pagume']
+  };
+  const ethiopian = {
+    fromGregorian: (y, m, d) => jdn2e(g2jdn(y, m, d)),
+    toGregorian: (y, m, d) => jdn2g(e2jdn(y, m, d)),
+    monthName: (m, l) => (ET_MONTHS[l || lang] || ET_MONTHS.en)[m - 1],
+    months: l => ET_MONTHS[l || lang] || ET_MONTHS.en,
+    // Ethiopian clock: the day starts at 6 in the morning, so 7:00 is 1 o'clock of the day.
+    time(date) {
+      const h = date.getHours(), m = date.getMinutes();
+      const eh = ((h + 6) % 12) || 12;
+      const part = h >= 6 && h < 18 ? { en: 'of the day', om: 'guyyaa', am: 'ቀን' } : { en: 'of the night', om: 'halkan', am: 'ሌሊት' };
+      return { hour: eh, minute: m, part };
+    }
+  };
+
+  /* ---------- Small helpers ---------- */
+  const fmtDate = iso => { const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function watchReveals(root) {
+    const nodes = (root || document).querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.dispatchEvent(new CustomEvent('revealed'));
+      io.unobserve(e.target);
+    }), { threshold: 0.12 });
+    nodes.forEach(n => io.observe(n));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    drawHeader();
+    drawFooter();
     applyLang();
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
+    watchReveals();
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode unavailable */ });
-    });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
   }
 
   window.Oromia = {
     get lang() { return lang; },
-    t, setLang, loadJSON, el, pick,
+    t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian,
     onLang(fn) { listeners.push(fn); }
   };
 })();

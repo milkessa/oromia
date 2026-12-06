@@ -31,7 +31,10 @@
           el('p', { class: 'kicker', text: (zone ? zone.name + ' · ' : '') + (p.type || '') }),
           el('h1', { text: p.name })
         ]),
-        el('a', { class: 'btn btn-red', href: 'map.html#' + (zone ? zone.id : ''), text: 'See on the map' })
+        el('div', { class: 'row' }, [
+          window.Oromia.saveButton('place', p.id, p.name),
+          el('a', { class: 'btn btn-red', href: 'map.html#' + (zone ? zone.id : ''), text: 'See on the map' })
+        ])
       ]),
       el('dl', { class: 'facts' }, [
         el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo()])]),

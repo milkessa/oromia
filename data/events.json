@@ -1,0 +1,17 @@
+{
+  "_howto": "Fixed-date holidays repeat every year. For a holiday whose date changes (Irreecha, Eid), add each year's date under 'dated' once it is announced. Check dates against official announcements.",
+  "fixed": [
+    { "id": "genna", "name": "Genna (Ethiopian Christmas)", "om": "Ayyaana Dhalootaa", "month": 1, "day": 7, "type": "Holiday", "about": "Christmas in the Ethiopian Orthodox calendar." },
+    { "id": "timket", "name": "Timket (Epiphany)", "om": "Ayyaana Cuuphaa", "month": 1, "day": 19, "type": "Festival", "about": "Processions to water across the country; a UNESCO-listed festival." },
+    { "id": "adwa", "name": "Adwa Victory Day", "om": "Ayyaana Moo'annaa Adwaa", "month": 3, "day": 2, "type": "Holiday", "about": "Remembers the victory at Adwa in 1896." },
+    { "id": "labour", "name": "International Labour Day", "om": "Guyyaa Hojjettootaa", "month": 5, "day": 1, "type": "Holiday", "about": "" },
+    { "id": "patriots", "name": "Patriots' Victory Day", "om": "", "month": 5, "day": 5, "type": "Holiday", "about": "" },
+    { "id": "may28", "name": "Downfall of the Derg", "om": "", "month": 5, "day": 28, "type": "Holiday", "about": "" },
+    { "id": "newyear", "name": "Ethiopian New Year", "om": "Bara Haaraa", "month": 9, "day": 11, "type": "Holiday", "about": "1 Fulbaana. Falls on 12 September in the year before a Gregorian leap year." },
+    { "id": "meskel", "name": "Meskel", "om": "Masqala", "month": 9, "day": 27, "type": "Festival", "about": "Finding of the True Cross; bonfires in Meskel Square. A UNESCO-listed festival." }
+  ],
+  "dated": [
+    { "id": "irreecha-birraa", "name": "Irreecha Birraa", "om": "Irreecha Birraa", "date": "", "type": "Oromo festival", "about": "Thanksgiving at Hora Arsadi in Bishooftuu at the start of Birra, usually in early October, with Irreecha Hora Finfinnee held in Finfinnee the day before. The exact dates are announced each year." },
+    { "id": "irreecha-tulluu", "name": "Irreecha Tulluu", "om": "Irreecha Tulluu", "date": "", "type": "Oromo festival", "about": "The mountain Irreecha, held at the end of Bona at Tulu Chelelaka near Bishooftuu. The exact date is announced each year." }
+  ]
+}

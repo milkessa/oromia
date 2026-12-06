@@ -14,23 +14,8 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="index.html">oromia<span>.</span>et</a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="map.html" data-i18n="nav.map">Map</a>
-      <a href="place.html?p=wanchi-dandi" data-i18n="nav.visit">Visit</a>
-      <a href="directory.html" data-i18n="nav.directory">Directory</a>
-      <a href="#gadaa" data-i18n="nav.culture">Culture</a>
-    </nav>
-    <div class="pill-group lang-switch" role="group" aria-label="Language">
-      <button class="pill" data-lang="om">Oromoo</button>
-      <button class="pill" data-lang="en">English</button>
-      <button class="pill" data-lang="am">አማርኛ</button>
-    </div>
-  </div>
-</header>
+<body data-page="home">
+<div id="site-header"></div>
 
 <main>
   <section class="hero-band" id="hero" data-time="ganama">
@@ -40,7 +25,7 @@
         <h1 class="greeting" id="greeting">Akkam bultan?</h1>
         <p class="gloss" id="gloss">Good morning: literally, how did you spend the night?</p>
         <p class="lead" id="hero-sub" style="margin:0;max-width:520px">All of Oromia under one tree: places, seasons, culture and language. Pick a branch of the odaa to begin.</p>
-        <form class="search" role="search" action="directory.html">
+        <form class="search" role="search" action="search.html">
           <label class="sr-only" for="q">Search</label>
           <input id="q" name="q" type="search" placeholder="Search Bale, Irreecha, hospital…">
           <button class="icon-btn" type="submit" aria-label="Search">
@@ -82,6 +67,19 @@
   </section>
 
   <div class="beads" aria-hidden="true"></div>
+
+  <section class="section" id="cities" style="padding-bottom:40px">
+    <div class="wrap reveal">
+      <p class="kicker">Magaalota · Cities</p>
+      <h2 class="section-title">Start in Finfinnee. Then go everywhere.</h2>
+      <div id="home-capital"></div>
+      <div class="row" style="justify-content:space-between;margin:28px 0 12px">
+        <h3 class="display" style="margin:0;font-size:24px">Oromia's main cities</h3>
+        <a href="cities.html" style="font-weight:600">All cities →</a>
+      </div>
+      <div class="city-strip" id="home-cities"></div>
+    </div>
+  </section>
 
   <section class="section light" id="seasons">
     <div class="wrap reveal">
@@ -141,6 +139,15 @@
     </div>
   </section>
 
+
+  <section class="wrap reveal" style="padding-bottom:28px">
+    <div class="grid-cards" id="home-extras">
+      <a class="card" href="events.html" id="next-holiday"><span class="meta">Ayyaana · Next holiday</span><h3>…</h3><p></p></a>
+      <a class="card" href="plan.html"><span class="meta">Karoora · Plan</span><h3>Plan your trip</h3><p>Pick your days and interests; get a day-by-day plan that respects travel advisories.</p></a>
+      <a class="card" href="tools.html" id="today-card"><span class="meta">Har'a · Today</span><h3>…</h3><p>Ethiopian date and time, birr converter and emergency numbers.</p></a>
+      <a class="card" href="words.html#quiz"><span class="meta">Afaan · Quiz</span><h3>Test your Afaan Oromoo</h3><p>Eight quick questions. How many can you get?</p></a>
+    </div>
+  </section>
   <section class="wrap reveal" style="padding-bottom:72px">
     <div class="help-row">
       <a class="safety-card" href="map.html">
@@ -153,18 +160,10 @@
   </section>
 </main>
 
-<div class="stripes" aria-hidden="true"></div>
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="logo">oromia.et</span>
-    <span style="flex:1 1 320px" data-i18n="footer.tag">Little Oromia, made in Finfinnee with the Visit Oromia team.</span>
-    <a href="https://visitoromia.org/">Visit Oromia</a>
-    <a href="https://github.com/milkessa/oromia/issues" data-i18n="footer.report">Report a change</a>
-    <span>© <span id="year">2026</span></span>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
 <script src="assets/js/common.js"></script>
+<script src="assets/js/art.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
 </html>

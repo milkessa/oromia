@@ -1,0 +1,67 @@
+{
+  "_howto": "Trip-planner building blocks. Each circuit is a route from Finfinnee with a day-by-day plan. 'zones' decides whether it is flagged by the safety filter. 'tags' match the interests people pick.",
+  "circuits": [
+    {
+      "id": "city", "name": "Finfinnee city days", "tags": ["culture", "city", "food"], "zones": [], "days": [
+        { "title": "Oromo Cultural Center and Entoto", "stops": ["Oromo Cultural Center", "Entoto hills"], "city": "finfinnee" },
+        { "title": "Merkato and the National Museum", "stops": ["Merkato", "National Museum", "Meskel Square"], "city": "finfinnee" }
+      ]
+    },
+    {
+      "id": "bishoftu", "name": "Bishooftuu crater lakes", "tags": ["lakes", "culture", "easy"], "zones": ["east-shewa"], "days": [
+        { "title": "Crater lakes and Hora Arsadi", "stops": ["bishoftu-lakes"], "city": "bishoftu" }
+      ]
+    },
+    {
+      "id": "zuqualaa", "name": "Mount Zuqualaa hike", "tags": ["mountains", "hiking"], "zones": ["east-shewa"], "days": [
+        { "title": "Climb Zuqualaa", "stops": ["zuqualaa"], "city": "bishoftu" }
+      ]
+    },
+    {
+      "id": "menagesha", "name": "Menagesha Suba forest", "tags": ["forest", "hiking", "easy"], "zones": ["sheger"], "days": [
+        { "title": "Forest walk west of the city", "stops": ["menagesha"], "city": "sheger" }
+      ]
+    },
+    {
+      "id": "west", "name": "Amboo and Wanchi–Dandi", "tags": ["lakes", "hiking", "culture"], "zones": ["west-shewa", "south-west-shewa"], "days": [
+        { "title": "Drive to Amboo, hot springs", "stops": ["ambo"], "city": "ambo" },
+        { "title": "Wanchi–Dandi crater lake and eco-village", "stops": ["wanchi-dandi"], "city": "ambo" },
+        { "title": "Dendi crater lake, back to Finfinnee", "stops": ["dendi"], "city": "ambo" }
+      ]
+    },
+    {
+      "id": "rift", "name": "Rift Valley lakes", "tags": ["lakes", "wildlife", "birds"], "zones": ["east-shewa"], "days": [
+        { "title": "South to Lake Batu", "stops": ["batu"], "city": "adama" },
+        { "title": "Abijata-Shalla National Park", "stops": ["abijata-shalla"], "city": "shashamane" },
+        { "title": "Lake Langano", "stops": ["langano"], "city": "shashamane" }
+      ]
+    },
+    {
+      "id": "east", "name": "Adaamaa, Sodere and Awash", "tags": ["wildlife", "hot springs"], "zones": ["east-shewa"], "days": [
+        { "title": "Adaamaa and Sodere hot springs", "stops": ["sodere"], "city": "adama" },
+        { "title": "Awash National Park", "stops": ["awash"], "city": "adama" }
+      ]
+    },
+    {
+      "id": "bale", "name": "Bale Mountains and Sof Umar", "tags": ["mountains", "wildlife", "hiking"], "zones": ["bale"], "days": [
+        { "title": "Drive to Roobee via Shaashamannee", "stops": [], "city": "robe" },
+        { "title": "Sanetti Plateau and the Ethiopian wolf", "stops": ["bale-mountains"], "city": "robe" },
+        { "title": "Harenna forest", "stops": ["bale-mountains"], "city": "robe" },
+        { "title": "Sof Umar cave", "stops": ["sof-umar"], "city": "robe" }
+      ]
+    },
+    {
+      "id": "coffee", "name": "Jimmaa coffee country", "tags": ["coffee", "culture", "forest"], "zones": ["jimma"], "days": [
+        { "title": "Drive to Jimmaa", "stops": [], "city": "jimma" },
+        { "title": "Abba Jifar palace and the coffee forests", "stops": ["abba-jifar"], "city": "jimma" }
+      ]
+    },
+    {
+      "id": "harar", "name": "Babile and Haramaya", "tags": ["wildlife", "culture"], "zones": ["east-hararghe"], "days": [
+        { "title": "Fly east", "stops": [], "city": "" },
+        { "title": "Babile Elephant Sanctuary", "stops": ["babile"], "city": "" },
+        { "title": "Haramaya", "stops": ["haramaya"], "city": "" }
+      ]
+    }
+  ]
+}

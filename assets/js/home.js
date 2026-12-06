@@ -64,10 +64,10 @@
     { id: 'visit', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 62, y: 12 },
     { id: 'culture', om: 'Aadaa', en: 'Culture', line: 'Gadaa: how power passes on every eight years.', href: '#gadaa', x: 2, y: 47 },
     { id: 'learn', om: 'Barumsa', en: 'Learn', line: 'Afaan Oromoo words to start with.', href: '#words', x: 68, y: 40 },
-    { id: 'home', om: 'Galii', en: 'Coming home', line: 'For the diaspora: offices and documents. More coming soon.', href: 'directory.html?cat=gov', x: 30, y: 2 },
-    { id: 'live', om: 'Jireenya', en: 'Living here', line: 'Offices, hospitals, banks and transport in the directory.', href: 'directory.html', x: 38, y: 58 },
-    { id: 'seasons', om: 'Yeroo', en: 'When to come', line: 'The four Oromo seasons and what each is best for.', href: '#seasons', x: 72, y: 62 },
-    { id: 'land', om: 'Lafa', en: 'Landscapes', line: 'Mountains, crater lakes, Rift Valley, coffee forests, lowlands.', href: '#landscapes', x: 4, y: 66 }
+    { id: 'plan', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 30, y: 2 },
+    { id: 'live', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 38, y: 58 },
+    { id: 'events', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 72, y: 62 },
+    { id: 'cities', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 4, y: 66 }
   ];
   let branch = 'map';
 
@@ -292,6 +292,71 @@
     }));
   }
 
+  /* ---------- Cities: Finfinnee featured, then a scrolling strip with live weather ---------- */
+  async function renderCities() {
+    const O = window.Oromia;
+    try {
+      const { cities } = await O.loadJSON('data/cities.json');
+      const cap = cities.find(c => c.featured);
+      const capWx = el('span', { class: 'wx loading', style: { color: '#fff' }, text: 'Weather…' });
+      const capCard = el('a', { class: 'capital', href: 'city.html?c=' + cap.id }, [
+        el('div', { style: { flex: '1 1 420px' } }, [el('span', { class: 'label', text: cap.role }), el('h2', { text: cap.name }), el('p', { class: 'alt', text: cap.alt })]),
+        el('div', { style: { flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '14px' } }, [
+          el('p', { class: 'sum', text: cap.summary.split('. ').slice(0, 2).join('. ') + '.' }),
+          el('div', { class: 'row' }, [capWx, el('span', { class: 'btn btn-paper', text: 'Explore Finfinnee →' })])
+        ])
+      ]);
+      capCard.insertAdjacentHTML('afterbegin', window.OromiaArt.skyline);
+      document.getElementById('home-capital').replaceChildren(capCard);
+      const strip = cities.filter(c => !c.featured).map(c => {
+        const wx = el('span', { class: 'wx loading', text: '…' });
+        const card = el('a', { class: 'card city-card', href: 'city.html?c=' + c.id }, [
+          el('span', { class: 'swatch', style: { background: c.color } }),
+          el('span', { class: 'km', text: c.km ? c.km + ' km' : 'Around Finfinnee' }),
+          el('h3', { text: c.name }),
+          el('span', { class: 'meta', text: c.role }),
+          el('div', { style: { marginTop: 'auto' } }, [wx])
+        ]);
+        return [card, wx, c];
+      });
+      document.getElementById('home-cities').replaceChildren(...strip.map(x => x[0]));
+      [[null, capWx, cap], ...strip].forEach(([, node, c]) => O.weather(c.lat, c.lon).then(w => {
+        const d = O.describeWeather(w.current.weather_code);
+        node.classList.remove('loading');
+        node.innerHTML = d.svg(20) + ' ' + Math.round(w.current.temperature_2m) + '°';
+      }).catch(() => { node.textContent = ''; }));
+    } catch (e) { /* the section simply stays empty */ }
+  }
+
+  /* ---------- Next holiday and today's Ethiopian date ---------- */
+  async function renderExtras() {
+    const O = window.Oromia;
+    const now = new Date();
+    const [ey, em, ed] = O.ethiopian.fromGregorian(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    const today = document.getElementById('today-card');
+    if (today) today.querySelector('h3').textContent = ed + ' ' + O.ethiopian.monthName(em) + ' ' + ey;
+    try {
+      const data = await O.loadJSON('data/events.json');
+      const start = new Date(now); start.setHours(0, 0, 0, 0);
+      const nyDay = y => ((y + 1) % 4 === 0 ? 12 : 11);
+      const list = [];
+      [now.getFullYear(), now.getFullYear() + 1].forEach(y => data.fixed.forEach(e => {
+        let d;
+        if (e.id === 'timket') { const [gy, gm, gd] = O.ethiopian.toGregorian(y - 8, 5, 11); d = new Date(gy, gm - 1, gd); }
+        else d = new Date(y, e.month - 1, e.id === 'newyear' ? nyDay(y) : e.id === 'meskel' ? nyDay(y) + 16 : e.day);
+        if (d >= start) list.push({ ...e, date: d });
+      }));
+      data.dated.filter(e => e.date).forEach(e => { const d = new Date(e.date + 'T00:00:00'); if (d >= start) list.push({ ...e, date: d }); });
+      list.sort((a, b) => a.date - b.date);
+      const next = list[0], card = document.getElementById('next-holiday');
+      if (next && card) {
+        const days = Math.ceil((next.date - start) / 864e5);
+        card.querySelector('h3').textContent = next.name;
+        card.querySelector('p').textContent = (days === 0 ? 'Today' : 'In ' + days + (days === 1 ? ' day' : ' days')) + ' · ' + next.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      }
+    } catch (e) { /* leave the card as is */ }
+  }
+
   /* ---------- Scroll reveal ---------- */
   function watchReveals() {
     const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -308,6 +373,7 @@
     renderGreeting(); makeLeaves(); renderBranches();
     renderRing(); renderSeasonPanel(); renderLands();
     buildWheel(); renderWheel(); renderWords();
+    renderCities(); renderExtras();
     document.getElementById('pass').addEventListener('click', () => { step++; renderWheel(); });
     document.getElementById('autoplay').addEventListener('click', toggleAutoplay);
     if ('IntersectionObserver' in window) watchReveals();

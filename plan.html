@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a trip · oromia.et</title>
+<meta name="description" content="Build a day-by-day trip through Oromia from Finfinnee: pick your days and interests, and get a plan that respects travel advisories.">
+<meta name="theme-color" content="#120F0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="plan">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head">
+    <p class="kicker">Karoora imalaa · Plan a trip</p>
+    <h1>Your days in Oromia, planned in seconds</h1>
+    <p>Choose how long you have and what you love. The plan starts in Finfinnee and skips zones under travel advisories unless you say otherwise.</p>
+  </div>
+
+  <div class="planner">
+    <form class="plan-controls" id="plan-form" onsubmit="return false">
+      <h2>Your trip</h2>
+      <div>
+        <label for="days">How many days?</label>
+        <div class="row" style="justify-content:space-between"><span class="days-out" id="days-out">5</span><span class="note" style="color:#6B6A60">1 to 14 days</span></div>
+        <input type="range" id="days" min="1" max="14" value="5">
+      </div>
+      <fieldset>
+        <legend>What do you love?</legend>
+        <div class="pill-group" id="interests"></div>
+      </fieldset>
+      <label class="switch"><input type="checkbox" id="safe" checked> Leave out zones under advisory</label>
+      <div class="row">
+        <button class="btn btn-red" type="button" id="print">Print or save as PDF</button>
+        <button class="btn btn-line" type="button" id="share" style="color:var(--ink);border-color:#CFC6B4">Share</button>
+      </div>
+      <p class="note" id="share-note" style="margin:0;color:#6B6A60" aria-live="polite"></p>
+    </form>
+
+    <section class="plan-out" aria-live="polite">
+      <div class="row" style="justify-content:space-between">
+        <h2 class="display" style="margin:0;font-size:30px" id="plan-title">Your plan</h2>
+        <span class="note" id="plan-note"></span>
+      </div>
+      <div id="days-list" class="stack"></div>
+    </section>
+  </div>
+
+  <section id="saved" style="padding-bottom:72px">
+    <h2 class="section-title" style="font-size:32px">Saved places and cities</h2>
+    <div id="saved-list" class="saved-list"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/plan.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "_howto": "One entry per city. 'dir' must match the 'city' value used in directory.json. 'km' is the approximate road distance from Finfinnee; check before relying on it. 'places' are ids from places.json. Leave a field empty rather than guessing.",
+  "cities": [
+    {
+      "id": "finfinnee",
+      "name": "Finfinnee",
+      "alt": "Addis Ababa",
+      "featured": true,
+      "role": "Seat of the Oromia regional government and Ethiopia's capital",
+      "zone": "",
+      "dir": "Finfinnee",
+      "lat": 9.03, "lon": 38.74,
+      "km": 0,
+      "elevation": "about 2,355 m",
+      "color": "#B3261E",
+      "summary": "Finfinnee, known worldwide as Addis Ababa, is where almost every journey into Oromia begins. It is the seat of the Oromia regional government and the home of the Oromo Cultural Center, as well as Ethiopia's federal capital and the headquarters of the African Union. As a chartered city it has its own administration, surrounded on every side by Oromia and the new Sheger City.",
+      "getThere": ["Bole International Airport has direct flights from most of Africa, the Middle East, Europe and Asia.", "The Addis Ababa–Djibouti railway leaves from Lebu station towards Adama and Dire Dawa.", "Long-distance coaches to every Oromia city leave from the main bus terminals; book in the Mengedegna app."],
+      "highlights": [
+        ["Oromo Cultural Center", "Exhibitions, performances and the story of the Oromo people, in the heart of the city."],
+        ["Entoto", "The hills above the city: forest walks, viewpoints and Entoto Park."],
+        ["Merkato", "One of Africa's largest open-air markets: spices, coffee, crafts and everything else."],
+        ["National Museum", "Home of Lucy (Dinkinesh), the 3.2-million-year-old hominin skeleton."],
+        ["Unity Park", "Palace grounds, zoo and gardens open to the public."],
+        ["Meskel Square", "The city's great square, centre of the Meskel festival."]
+      ],
+      "areas": [
+        ["Bole", "Airport, hotels, cafés and nightlife. The easiest first base."],
+        ["Piassa", "The old town: Italian-era streets, jewellers and cake shops."],
+        ["Arat Kilo", "University, museums and government buildings."],
+        ["Kazanchis", "Offices, international organisations and hotels."],
+        ["Merkato", "The great market district."],
+        ["Entoto", "Forested hills on the city's northern edge."]
+      ],
+      "places": ["menagesha", "bishoftu-lakes", "zuqualaa"]
+    },
+    {
+      "id": "sheger", "name": "Sheger", "alt": "Sheger City", "role": "New city surrounding Finfinnee",
+      "zone": "sheger", "dir": "Sheger", "lat": 9.07, "lon": 38.62, "km": 15, "color": "#2F6B3A",
+      "summary": "Sheger City was formed by joining the towns that ring Finfinnee into one city administration. It wraps around the capital on every side, with forests, farms and fast-growing neighbourhoods.",
+      "highlights": [["Menagesha Suba forest", "One of the oldest protected forests in Africa, an easy day trip west of the city."]],
+      "areas": [], "places": ["menagesha"]
+    },
+    {
+      "id": "bishoftu", "name": "Bishooftuu", "alt": "Bishoftu, Debre Zeyit", "role": "City of crater lakes and home of Irreecha",
+      "zone": "east-shewa", "dir": "Bishooftuu", "lat": 8.75, "lon": 38.98, "km": 45, "color": "#2D4A6B",
+      "summary": "A lakeside city ringed by volcanic crater lakes, close enough to Finfinnee for a day trip. Each Birra, Hora Arsadi on the edge of town hosts Irreecha, the Oromo thanksgiving that draws people from across the region and the world.",
+      "highlights": [["Hora Arsadi", "The sacred lake where Irreecha is celebrated at the start of Birra."], ["Crater lakes", "Several crater lakes around the town, with lakeside resorts and walks."], ["Mount Zuqualaa", "A crater mountain with a monastery and a lake at its summit."]],
+      "areas": [], "places": ["bishoftu-lakes", "zuqualaa"]
+    },
+    {
+      "id": "adama", "name": "Adaamaa", "alt": "Adama, Nazret", "role": "Oromia's big commercial city on the road and railway east",
+      "zone": "east-shewa", "dir": "Adama", "lat": 8.54, "lon": 39.27, "km": 99, "color": "#8A5A2B",
+      "summary": "A busy, warm city on the main road and railway from Finfinnee to Djibouti, with conference hotels, resorts and a big university. It is the base for Sodere hot springs and for trips east to Awash.",
+      "highlights": [["Sodere hot springs", "Hot springs and pools by the Awash river."], ["Railway station", "Trains towards Dire Dawa and Djibouti, and back to Finfinnee."], ["Awash National Park", "Wildlife, a gorge and waterfalls further east."]],
+      "areas": [], "places": ["sodere", "awash"]
+    },
+    {
+      "id": "jimma", "name": "Jimmaa", "alt": "Jimma", "role": "Heart of coffee country",
+      "zone": "jimma", "dir": "Jimma", "lat": 7.67, "lon": 36.83, "km": 350, "color": "#5A3A22",
+      "summary": "The largest city of the southwest and the old capital of the Kingdom of Jimma, in the middle of Ethiopia's coffee forests. The palace of Abba Jifar still stands on a hill above town.",
+      "highlights": [["Abba Jifar palace", "The 19th-century palace of the king of Jimma."], ["Coffee", "Coffee forests and farms all around the city."], ["Jimma University", "One of the country's largest universities and medical centres."]],
+      "areas": [], "places": ["abba-jifar"]
+    },
+    {
+      "id": "shashamane", "name": "Shaashamannee", "alt": "Shashamane", "role": "Crossroads of the south",
+      "zone": "west-arsi", "dir": "Shashamane", "lat": 7.20, "lon": 38.60, "km": 250, "color": "#B3261E",
+      "summary": "A crossroads town where the roads south, east to Bale and west meet, close to the Rift Valley lakes. It is also home to a long-established Rastafari community.",
+      "highlights": [["Gateway to Bale", "The road east to Robe and the Bale Mountains starts here."], ["Rift Valley lakes", "Langano, Abijata and Shalla lie to the north."]],
+      "areas": [], "places": ["langano", "abijata-shalla"]
+    },
+    {
+      "id": "robe", "name": "Roobee", "alt": "Robe, Bale Robe", "role": "Gateway to the Bale Mountains",
+      "zone": "bale", "dir": "Robe", "lat": 7.12, "lon": 40.00, "km": 430, "color": "#2F6B3A",
+      "summary": "The main town of Bale, now joined with neighbouring Goba as one city. From here you reach the Bale Mountains, the Sanetti Plateau, Sof Umar cave and Dirree Sheek Huseen.",
+      "highlights": [["Bale Mountains National Park", "Afro-alpine plateau and home of the Ethiopian wolf."], ["Sof Umar cave", "One of Africa's longest cave systems."], ["Dirree Sheek Huseen", "A major pilgrimage site."]],
+      "areas": [], "places": ["bale-mountains", "sof-umar", "dirree-sheek-huseen"]
+    },
+    {
+      "id": "nekemte", "name": "Naqamtee", "alt": "Nekemte", "role": "Main city of the west",
+      "zone": "east-wollega", "dir": "Nekemte", "lat": 9.09, "lon": 36.55, "km": 330, "color": "#2D4A6B",
+      "summary": "The largest city of western Oromia, in green, hilly Wollega country. Its museum and the palace of Kumsa Moroda tell the history of the Leqa Oromo.",
+      "highlights": [["Nekemte museum", "History and culture of western Oromia."], ["Kumsa Moroda palace", "The palace of Kumsa Moroda, ruler of Leqa Neqemte."]],
+      "areas": [], "places": ["nekemte-museum"]
+    },
+    {
+      "id": "ambo", "name": "Amboo", "alt": "Ambo", "role": "Hot springs and the road to Wanchi",
+      "zone": "west-shewa", "dir": "Ambo", "lat": 8.98, "lon": 37.86, "km": 115, "color": "#3E8A4B",
+      "summary": "A university town known for its hot springs and its sparkling mineral water, and the jumping-off point for Wanchi–Dandi crater lake.",
+      "highlights": [["Hot springs", "Thermal pools in and around the town."], ["Wanchi–Dandi", "Crater lake and eco-village to the south."], ["Dendi crater lake", "Another crater lake nearby."]],
+      "areas": [], "places": ["wanchi-dandi", "dendi", "ambo"]
+    }
+  ]
+}

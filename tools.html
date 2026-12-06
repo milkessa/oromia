@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · oromia.et</title>
+<meta name="description" content="Ethiopian calendar converter, Ethiopian time, birr currency converter and emergency numbers.">
+<meta name="theme-color" content="#120F0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="tools">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head">
+    <p class="kicker">Meeshaalee · Tools</p>
+    <h1>Handy for every day in Oromia</h1>
+    <p>Ethiopia counts its own years, months and hours. These tools translate, and keep the numbers you might need close at hand.</p>
+  </div>
+
+  <div class="tools">
+    <section class="tool" id="today">
+      <h2>Today</h2>
+      <div class="big" id="today-et">…</div>
+      <p class="note" id="today-g"></p>
+      <div>
+        <label>Ethiopian time now</label>
+        <div class="big clock" id="et-time">…</div>
+        <p class="note" id="et-time-note">The Ethiopian day starts at sunrise, 6 in the morning. So 7:00 is 1 o'clock.</p>
+      </div>
+    </section>
+
+    <section class="tool" id="convert">
+      <h2>Date converter</h2>
+      <div>
+        <label for="gdate">Gregorian date</label>
+        <input type="date" id="gdate" style="width:100%">
+        <p class="big" id="g2e" style="font-size:28px;margin:10px 0 0">…</p>
+      </div>
+      <div>
+        <label>Ethiopian date: day, month, year</label>
+        <div class="inputs">
+          <input type="number" id="ed" min="1" max="30" value="1" aria-label="Day">
+          <select id="em" aria-label="Month"></select>
+          <input type="number" id="ey" min="1900" max="2100" value="2019" aria-label="Year">
+        </div>
+        <p class="big" id="e2g" style="font-size:28px;margin:10px 0 0">…</p>
+      </div>
+    </section>
+
+    <section class="tool" id="money">
+      <h2>Money: birr converter</h2>
+      <div class="inputs two">
+        <div><label for="amt">Amount</label><input type="number" id="amt" value="100" min="0" step="any" style="width:100%"></div>
+        <div><label for="cur">Currency</label><select id="cur" style="width:100%"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>SAR</option><option>AED</option><option>KES</option><option>CNY</option></select></div>
+      </div>
+      <p class="big" id="to-etb">…</p>
+      <p class="note" id="rate-note">Loading today's indicative rate…</p>
+      <p class="note">Change money only at banks and licensed exchange bureaus. Each bank publishes its own buying and selling rates, which differ from this indicative rate. See the <a href="https://nbe.gov.et/">National Bank of Ethiopia</a>.</p>
+    </section>
+
+    <section class="tool" id="emergency">
+      <h2>Emergency</h2>
+      <p style="margin:0;color:var(--text-soft)">Tap to call. These work across Ethiopia and are saved for offline use.</p>
+      <div class="emergency-grid">
+        <a class="emergency" href="tel:991"><strong>991</strong>Police · Poolisii</a>
+        <a class="emergency" href="tel:907"><strong>907</strong>Ambulance · Ambulaansii</a>
+      </div>
+      <p class="note">More numbers by city, including hospitals, are in the <a href="directory.html?cat=emergency">directory</a>.</p>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>
