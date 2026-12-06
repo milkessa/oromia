@@ -1,0 +1,310 @@
+{
+ "_howto": "Tour operators that run trips in Oromia and Finfinnee. Facts and trips come from each operator's SafariBookings profile (checked on the date below); prices are 'from' per person in US dollars as listed there and change often. Phone numbers are left out until the team confirms them. To add an operator, copy a block. 'places' use the ids in places.json, or 'finfinnee'.",
+ "checked": "2026-12-06",
+ "source": "SafariBookings operator profiles",
+ "source_url": "https://www.safaribookings.com/operators/ethiopia",
+ "operators": [
+  {
+   "id": "ethio-top-land",
+   "name": "Ethio Top Land Tours",
+   "founded": 2017,
+   "team": "10–20",
+   "office": "Djibouti Street, KW Mall, 22 Mazoria, Addis Ababa",
+   "web": "https://www.ethiotoplandtours.com",
+   "profile": "https://www.safaribookings.com/p7000",
+   "rating": 5.0,
+   "reviews": 126,
+   "tours_total": 73,
+   "trips": [
+    {
+     "title": "Wild Wonders of Ethiopia wildlife photography tour",
+     "days": 8,
+     "from_usd": 1639,
+     "places": [
+      "awash",
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Bale Mountain and Harar tour",
+     "days": 6,
+     "from_usd": 1419,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Ethiopian birdwatching and photography tour",
+     "days": 14,
+     "from_usd": 3070,
+     "places": [
+      "batu",
+      "abijata-shalla",
+      "bale-mountains"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethio-wildlife",
+   "name": "Ethio Wildlife Tours",
+   "founded": 2018,
+   "team": "5–10",
+   "office": "Bole, Addis Ababa",
+   "web": "https://www.ethiowildlifetours.com",
+   "profile": "https://www.safaribookings.com/p6810",
+   "rating": 5.0,
+   "reviews": 17,
+   "tours_total": 69,
+   "trips": [
+    {
+     "title": "Trekking and wildlife spotting in the Bale Mountains",
+     "days": 7,
+     "from_usd": 1540,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Rift Valley lakes with wildlife",
+     "days": 7,
+     "from_usd": 1540,
+     "places": [
+      "langano"
+     ]
+    },
+    {
+     "title": "Ultimate discovery, north and south",
+     "days": 16,
+     "from_usd": 3850,
+     "places": [
+      "abijata-shalla"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "armaye",
+   "name": "Armaye Ethiopia Tours",
+   "founded": 2015,
+   "team": "5–10",
+   "office": "Adwa Street, Piazza, Addis Ababa",
+   "web": "https://www.armayeethiopiatours.com",
+   "profile": "https://www.safaribookings.com/p4795",
+   "rating": 5.0,
+   "reviews": 53,
+   "tours_total": 20,
+   "trips": [
+    {
+     "title": "Wildlife safari to Bale Mountains National Park",
+     "days": 3,
+     "from_usd": 462,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Wildlife safari to Awash National Park",
+     "days": 3,
+     "from_usd": 726,
+     "places": [
+      "awash"
+     ]
+    },
+    {
+     "title": "Mammal watching tour (Awash, Bale, Addis Ababa)",
+     "days": 8,
+     "from_usd": 2596,
+     "places": [
+      "awash",
+      "bale-mountains",
+      "finfinnee"
+     ]
+    },
+    {
+     "title": "Ethiopian mammal watching tour",
+     "days": 12,
+     "from_usd": 3190,
+     "places": [
+      "awash",
+      "langano",
+      "bale-mountains",
+      "finfinnee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kingdom",
+   "name": "Kingdom Ethiopia Tours",
+   "founded": 2020,
+   "team": "10–20",
+   "office": "Alem Building 102, Bole Woreda 07, Addis Ababa",
+   "web": "https://kingdomethiopiatours.com",
+   "profile": "https://www.safaribookings.com/p7980",
+   "rating": 5.0,
+   "reviews": 32,
+   "tours_total": 51,
+   "trips": [
+    {
+     "title": "Bale Mountains scenic trek and wildlife safari",
+     "days": 4,
+     "from_usd": 649,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Birdwatching and wildlife adventure",
+     "days": 8,
+     "from_usd": 1639,
+     "places": [
+      "batu",
+      "abijata-shalla",
+      "awash",
+      "bale-mountains"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liyu",
+   "name": "Liyu Ethiopia Tour and Travel",
+   "founded": 2017,
+   "team": "10–20",
+   "office": "Djibouti Street, near 22 (Haya Hulet), Bole, Addis Ababa",
+   "web": "https://www.liyuethiopiatours.com",
+   "profile": "https://www.safaribookings.com/p6227",
+   "rating": 4.9,
+   "reviews": 57,
+   "tours_total": 23,
+   "trips": [
+    {
+     "title": "Discover the Bale Mountains",
+     "days": 3,
+     "from_usd": 645,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Awash National Park and Ali Dege Wildlife Reserve",
+     "days": 2,
+     "from_usd": 450,
+     "places": [
+      "awash"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hidden-ethiopia",
+   "name": "Hidden Ethiopia Tours",
+   "founded": 2017,
+   "team": "5–10",
+   "office": "Addis Ababa",
+   "web": "https://www.hiddenethiopiatours.com",
+   "profile": "https://www.safaribookings.com/p7752",
+   "rating": 5.0,
+   "reviews": 20,
+   "tours_total": 57,
+   "trips": [
+    {
+     "title": "Abijatta-Shalla lakes safari",
+     "days": 2,
+     "from_usd": 550,
+     "places": [
+      "abijata-shalla",
+      "langano"
+     ]
+    },
+    {
+     "title": "Chebera Churchura safari and wild elephants (via Jimma)",
+     "days": 5,
+     "from_usd": 1320,
+     "places": [
+      "abba-jifar"
+     ]
+    },
+    {
+     "title": "Danakil Depression and Awash National Park",
+     "days": 5,
+     "from_usd": 1375,
+     "places": [
+      "awash"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vowland",
+   "name": "Vowland Ethiopia Tour and Travel",
+   "founded": 2019,
+   "team": "5–10",
+   "office": "Kirkos, Woreda 02, Addis Ababa",
+   "web": "https://vowlandethiopiatour.com",
+   "profile": "https://www.safaribookings.com/p6957",
+   "rating": 4.8,
+   "reviews": 27,
+   "tours_total": 31,
+   "trips": [
+    {
+     "title": "Bale Mountains adventure: trekking and wildlife",
+     "days": 6,
+     "from_usd": 880,
+     "places": [
+      "bale-mountains"
+     ]
+    },
+    {
+     "title": "Rift Valley and safari to Awash (via Bishooftuu)",
+     "days": 3,
+     "from_usd": 910,
+     "places": [
+      "bishoftu-lakes",
+      "awash"
+     ]
+    },
+    {
+     "title": "Lalibela, Chebera Churchura and Yemrehanna Kristos (via Jimma)",
+     "days": 8,
+     "from_usd": 1760,
+     "places": [
+      "abba-jifar",
+      "finfinnee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enat",
+   "name": "Enat Ethiopia Tours",
+   "founded": 2018,
+   "team": "1–5",
+   "office": "Shalla Guest House, 1st floor, room 110, Addis Ababa",
+   "web": "https://enattours.com",
+   "profile": "https://www.safaribookings.com/p7209",
+   "rating": 5.0,
+   "reviews": 36,
+   "tours_total": 43,
+   "trips": [
+    {
+     "title": "Awash National Park game safari",
+     "days": 2,
+     "from_usd": 400,
+     "places": [
+      "awash"
+     ]
+    },
+    {
+     "title": "Addis Ababa and Lalibela churches",
+     "days": 4,
+     "from_usd": 1045,
+     "places": [
+      "finfinnee"
+     ]
+    }
+   ]
+  }
+ ]
+}

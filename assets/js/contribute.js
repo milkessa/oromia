@@ -9,6 +9,8 @@
     ['place', 'Suggest a place to visit', 'Name, zone, what makes it special, how to get there, best season.'],
     ['translation', 'Improve a translation', 'Which page, the current words, and your better Afaan Oromoo or Amharic.'],
     ['music', 'Music and artists', 'Artist name and their official channel links.'],
+    ['video', 'Suggest a film or vlog', 'The YouTube link, the place it shows, and who made it.'],
+    ['operator', 'List a tour operator', 'Company name, licence number, office address, website, and the trips you run in Oromia.'],
     ['proverb', 'Send a mammaaksa', 'The proverb in Afaan Oromoo, its meaning in English, and where it comes from.'],
     ['photo', 'Offer a photo', 'What it shows, who took it, and whether you give permission to use it with credit.'],
     ['error', 'Something is wrong', 'The page, what you saw, and what you expected.']

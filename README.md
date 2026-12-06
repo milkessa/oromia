@@ -25,6 +25,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Getting around | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
 | Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device (`ready.html?mode=diaspora` opens the diaspora list) |
 | Coming home | `coming-home.html` | Diaspora guide: find your home zone (status, weather, places), countdown to landing in the Ethiopian calendar, Yellow Card, money, investing, a 7-day language plan for children, Irreecha |
+| Tours and vlogs | `tours.html` | Tour operator finder (where, how long, budget, sort), trips with prices, compare up to three operators; a film explorer with a map of where each video was made, a player and a places-explored tracker |
 | Music | `music.html` | Oromo artists with links to listen (from `data/music.json`) |
 | Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |
 | About | `about.html` | How we keep it accurate, privacy, credits and licences |
@@ -46,6 +47,8 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/events.json`** — holidays. Add Irreecha's date each year once it is announced.
 - **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase. Add `"audio": "assets/audio/akkam.mp3"` to show a play button (see `assets/audio/README.md`).
 - **`data/translations.json`** — Afaan Oromoo and Amharic for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
+- **`data/operators.json`** — tour operators and their trips (from their SafariBookings profiles; update `checked` when you re-check). Add phone numbers only once confirmed.
+- **`data/videos.json`** — films and vlogs: the YouTube id (after `watch?v=`), a place id, and `official: true` for Visit Oromia's own films.
 - **`data/music.json`** — artists. Replace the search links with official channels in `links` once confirmed: `[{"label": "YouTube", "url": "https://..."}]`.
 - **Photos** — places and cities with a `wiki` title show that Wikipedia article's lead photo, only when it is freely licensed on Wikimedia Commons, with author and licence. To use a Visit Oromia photo instead, see `assets/photos/README.md`.
 - **`data/oromia-zones.geojson`** — zone outlines from geoBoundaries (2016, ODbL). Zones created since 2016 (Buno Bedele, West Guji, East Bale, East Borena, Sheger City) appear as pins only until newer outlines are added.

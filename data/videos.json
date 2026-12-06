@@ -1,0 +1,146 @@
+{
+ "_howto": "YouTube videos about places in Oromia. 'id' is the part after watch?v= in the YouTube link. 'place' uses the ids in places.json, or 'finfinnee'. Mark Visit Oromia's own films with official: true. Titles are paraphrased from the video titles. Check that a video still plays before adding it.",
+ "checked": "2026-12-06",
+ "videos": [
+  {
+   "id": "6AA8AlbU9bg",
+   "title": "Bale Mountains National Park",
+   "place": "bale-mountains",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "5f5xkONjUOU",
+   "title": "Bale, Ethiopia in 7 days",
+   "place": "bale-mountains",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "fd6deM4zqjk",
+   "title": "Trekking the Bale Mountains to find the Ethiopian wolf",
+   "place": "bale-mountains",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "qZuRr-CiQD0",
+   "title": "Sof Umar cave",
+   "place": "sof-umar",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "wXqv6gJ8JnA",
+   "title": "Dirree Sheek Huseen, Bale",
+   "place": "dirree-sheek-huseen",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "1q6jlTZQyfE",
+   "title": "Wenchi crater lake: a cinematic travel film",
+   "place": "wanchi-dandi",
+   "official": false,
+   "kind": "film"
+  },
+  {
+   "id": "qcFXhubWVGY",
+   "title": "“I was told I must see this place”: Wenchi crater lake",
+   "place": "wanchi-dandi",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "AN_7DujYq68",
+   "title": "Hiking and camping at Lake Wenchi",
+   "place": "wanchi-dandi",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "GB-UhaijKO4",
+   "title": "Awash National Park",
+   "place": "awash",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "VjAgVTTNWjA",
+   "title": "Awash National Park: waterfalls, crocodiles and camels",
+   "place": "awash",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "oJuhlhRBElQ",
+   "title": "Lake Langano",
+   "place": "langano",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "3AuYjdZ3KqU",
+   "title": "Abijata-Shalla Lakes National Park",
+   "place": "abijata-shalla",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "XB4IwSnbp9E",
+   "title": "Jimmaa: the palace of Abbaa Jifaar",
+   "place": "abba-jifar",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "bDVLh0gWfXE",
+   "title": "Borana National Park",
+   "place": "borana-wells",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "MGAuTHB8amc",
+   "title": "Irreecha at Hora Harsadi, Bishooftuu",
+   "place": "bishoftu-lakes",
+   "official": false,
+   "kind": "festival"
+  },
+  {
+   "id": "6Cn_2smdHMw",
+   "title": "Irreecha 2025 in Finfinnee: a million people in colour",
+   "place": "finfinnee",
+   "official": false,
+   "kind": "festival"
+  },
+  {
+   "id": "cId4GYDA_W0",
+   "title": "The soul of Addis Ababa: a day in the capital",
+   "place": "finfinnee",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "5QJ8TwiZJi0",
+   "title": "Addis Ababa travel vlog: places you must visit",
+   "place": "finfinnee",
+   "official": false,
+   "kind": "vlog"
+  },
+  {
+   "id": "8rVstcft1VA",
+   "title": "Diaspora homecoming and tourism",
+   "place": "finfinnee",
+   "official": true,
+   "kind": "film"
+  },
+  {
+   "id": "_BpPpndsvtM",
+   "title": "Visit Oromia",
+   "place": "",
+   "official": true,
+   "kind": "film"
+  }
+ ]
+}
