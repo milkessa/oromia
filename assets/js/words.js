@@ -15,7 +15,7 @@
     return el('div', {}, groups.map(g => el('section', { class: 'phrase-group reveal in' }, [
       el('h2', { text: g.name }),
       el('div', { class: 'phrases' }, g.items.map(p => el('div', { class: 'phrase' }, [
-        el('strong', { text: p.om }),
+        el('strong', {}, [p.om, ' ', O.audioButton(p.audio, p.om)]),
         el('span', { text: p[other] }),
         other === 'en' && p.am ? el('small', { text: p.am }) : (p.en && other !== 'en' ? el('small', { text: p.en }) : null)
       ])))

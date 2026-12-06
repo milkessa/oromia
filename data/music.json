@@ -1,0 +1,13 @@
+{
+  "_howto": "One entry per artist. 'links' should only hold official channels the team has confirmed (YouTube, Spotify, website). Until then the page shows search links. 'wiki' is an English Wikipedia article, used only for a link.",
+  "artists": [
+    { "name": "Ali Birra", "note": "One of the best-loved voices of Oromo music, singing since the 1960s.", "wiki": "Ali Birra", "links": [] },
+    { "name": "Hachalu Hundessa", "note": "Singer-songwriter whose songs were sung across Oromia. He was killed in Finfinnee in June 2020.", "wiki": "Hachalu Hundessa", "links": [] },
+    { "name": "Kemer Yousuf", "note": "", "wiki": "", "links": [] },
+    { "name": "Elemo Ali", "note": "", "wiki": "", "links": [] },
+    { "name": "Dawit Mekonnen", "note": "", "wiki": "", "links": [] },
+    { "name": "Jambo Jote", "note": "", "wiki": "", "links": [] },
+    { "name": "Galaanaa Gaaromsaa", "note": "", "wiki": "", "links": [] },
+    { "name": "Hawi Tezera", "note": "", "wiki": "", "links": [] }
+  ]
+}

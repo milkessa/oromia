@@ -1,41 +1,197 @@
 {
-  "_howto": "Phrasebook. 'om' is Afaan Oromoo, 'en' English, 'am' Amharic. Every phrase should be checked by a native speaker; set 'checked' to true once it has been.",
+  "_howto": "Phrasebook. 'om' is Afaan Oromoo, 'en' English, 'am' Amharic. Every phrase should be checked by a native speaker; set 'checked' to true once it has been. To add a recording, put an MP3 by a native speaker in assets/audio/ and add \"audio\": \"assets/audio/name.mp3\" to the phrase; a play button appears.",
   "groups": [
-    { "id": "basics", "name": "Greetings", "items": [
-      { "om": "Akkam?", "en": "Hello, how are you?", "am": "ሰላም፣ እንደምን ነህ?", "checked": false },
-      { "om": "Nagaa.", "en": "Peace. I'm fine.", "am": "ሰላም ነው።", "checked": false },
-      { "om": "Akkam bultan?", "en": "Good morning (how did you spend the night?)", "am": "እንደምን አደራችሁ?", "checked": false },
-      { "om": "Akkam ooltan?", "en": "Good afternoon (how was your day?)", "am": "እንደምን ዋላችሁ?", "checked": false },
-      { "om": "Galgala gaarii.", "en": "Good evening.", "am": "እንደምን አመሻችሁ።", "checked": false },
-      { "om": "Baga nagaan dhuftan.", "en": "Welcome.", "am": "እንኳን ደህና መጣችሁ።", "checked": false },
-      { "om": "Nagaatti.", "en": "Goodbye.", "am": "ደህና ሁን።", "checked": false }
-    ]},
-    { "id": "polite", "name": "Being polite", "items": [
-      { "om": "Galatoomi.", "en": "Thank you.", "am": "አመሰግናለሁ።", "checked": false },
-      { "om": "Maaloo.", "en": "Please.", "am": "እባክህ።", "checked": false },
-      { "om": "Dhiifama.", "en": "Sorry / excuse me.", "am": "ይቅርታ።", "checked": false },
-      { "om": "Eeyyee.", "en": "Yes.", "am": "አዎ።", "checked": false },
-      { "om": "Lakki.", "en": "No.", "am": "አይ።", "checked": false }
-    ]},
-    { "id": "out", "name": "Out and about", "items": [
-      { "om": "Gatiin isaa meeqa?", "en": "How much is it?", "am": "ዋጋው ስንት ነው?", "checked": false },
-      { "om": "Hospitaalli eessa jira?", "en": "Where is the hospital?", "am": "ሆስፒታሉ የት ነው?", "checked": false },
-      { "om": "Mana fincaanii eessa jira?", "en": "Where is the toilet?", "am": "መጸዳጃ ቤቱ የት ነው?", "checked": false },
-      { "om": "Bishaan", "en": "Water", "am": "ውሃ", "checked": false },
-      { "om": "Buna", "en": "Coffee", "am": "ቡና", "checked": false },
-      { "om": "Buna dhugaa.", "en": "Have some coffee (an invitation).", "am": "ቡና ጠጡ።", "checked": false }
-    ]},
-    { "id": "numbers", "name": "Numbers", "items": [
-      { "om": "tokko", "en": "one", "am": "አንድ", "checked": false },
-      { "om": "lama", "en": "two", "am": "ሁለት", "checked": false },
-      { "om": "sadii", "en": "three", "am": "ሶስት", "checked": false },
-      { "om": "afur", "en": "four", "am": "አራት", "checked": false },
-      { "om": "shan", "en": "five", "am": "አምስት", "checked": false },
-      { "om": "jaha", "en": "six", "am": "ስድስት", "checked": false },
-      { "om": "torba", "en": "seven", "am": "ሰባት", "checked": false },
-      { "om": "saddeet", "en": "eight", "am": "ስምንት", "checked": false },
-      { "om": "sagal", "en": "nine", "am": "ዘጠኝ", "checked": false },
-      { "om": "kudhan", "en": "ten", "am": "አስር", "checked": false }
-    ]}
+    {
+      "id": "basics",
+      "name": "Greetings",
+      "items": [
+        {
+          "om": "Akkam?",
+          "en": "Hello, how are you?",
+          "am": "ሰላም፣ እንደምን ነህ?",
+          "checked": false
+        },
+        {
+          "om": "Nagaa.",
+          "en": "Peace. I'm fine.",
+          "am": "ሰላም ነው።",
+          "checked": false
+        },
+        {
+          "om": "Akkam bultan?",
+          "en": "Good morning (how did you spend the night?)",
+          "am": "እንደምን አደራችሁ?",
+          "checked": false
+        },
+        {
+          "om": "Akkam ooltan?",
+          "en": "Good afternoon (how was your day?)",
+          "am": "እንደምን ዋላችሁ?",
+          "checked": false
+        },
+        {
+          "om": "Galgala gaarii.",
+          "en": "Good evening.",
+          "am": "እንደምን አመሻችሁ።",
+          "checked": false
+        },
+        {
+          "om": "Baga nagaan dhuftan.",
+          "en": "Welcome.",
+          "am": "እንኳን ደህና መጣችሁ።",
+          "checked": false
+        },
+        {
+          "om": "Nagaatti.",
+          "en": "Goodbye.",
+          "am": "ደህና ሁን።",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "polite",
+      "name": "Being polite",
+      "items": [
+        {
+          "om": "Galatoomi.",
+          "en": "Thank you.",
+          "am": "አመሰግናለሁ።",
+          "checked": false
+        },
+        {
+          "om": "Maaloo.",
+          "en": "Please.",
+          "am": "እባክህ።",
+          "checked": false
+        },
+        {
+          "om": "Dhiifama.",
+          "en": "Sorry / excuse me.",
+          "am": "ይቅርታ።",
+          "checked": false
+        },
+        {
+          "om": "Eeyyee.",
+          "en": "Yes.",
+          "am": "አዎ።",
+          "checked": false
+        },
+        {
+          "om": "Lakki.",
+          "en": "No.",
+          "am": "አይ።",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "name": "Out and about",
+      "items": [
+        {
+          "om": "Gatiin isaa meeqa?",
+          "en": "How much is it?",
+          "am": "ዋጋው ስንት ነው?",
+          "checked": false
+        },
+        {
+          "om": "Hospitaalli eessa jira?",
+          "en": "Where is the hospital?",
+          "am": "ሆስፒታሉ የት ነው?",
+          "checked": false
+        },
+        {
+          "om": "Mana fincaanii eessa jira?",
+          "en": "Where is the toilet?",
+          "am": "መጸዳጃ ቤቱ የት ነው?",
+          "checked": false
+        },
+        {
+          "om": "Bishaan",
+          "en": "Water",
+          "am": "ውሃ",
+          "checked": false
+        },
+        {
+          "om": "Buna",
+          "en": "Coffee",
+          "am": "ቡና",
+          "checked": false
+        },
+        {
+          "om": "Buna dhugaa.",
+          "en": "Have some coffee (an invitation).",
+          "am": "ቡና ጠጡ።",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "Numbers",
+      "items": [
+        {
+          "om": "tokko",
+          "en": "one",
+          "am": "አንድ",
+          "checked": false
+        },
+        {
+          "om": "lama",
+          "en": "two",
+          "am": "ሁለት",
+          "checked": false
+        },
+        {
+          "om": "sadii",
+          "en": "three",
+          "am": "ሶስት",
+          "checked": false
+        },
+        {
+          "om": "afur",
+          "en": "four",
+          "am": "አራት",
+          "checked": false
+        },
+        {
+          "om": "shan",
+          "en": "five",
+          "am": "አምስት",
+          "checked": false
+        },
+        {
+          "om": "jaha",
+          "en": "six",
+          "am": "ስድስት",
+          "checked": false
+        },
+        {
+          "om": "torba",
+          "en": "seven",
+          "am": "ሰባት",
+          "checked": false
+        },
+        {
+          "om": "saddeet",
+          "en": "eight",
+          "am": "ስምንት",
+          "checked": false
+        },
+        {
+          "om": "sagal",
+          "en": "nine",
+          "am": "ዘጠኝ",
+          "checked": false
+        },
+        {
+          "om": "kudhan",
+          "en": "ten",
+          "am": "አስር",
+          "checked": false
+        }
+      ]
+    }
   ]
 }

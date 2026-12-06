@@ -9,7 +9,7 @@
     om: {
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
-      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii',
+      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.home': 'Gara biyyaatti', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo. Finfinnee keessatti, garee Visit Oromia waliin hojjetame.',
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
@@ -17,7 +17,7 @@
     en: {
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
       'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
-      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready',
+      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.home': 'Coming home', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
       'menu': 'Menu', 'search': 'Search',
       'footer.tag': 'Little Oromia, made in Finfinnee with the Visit Oromia team.',
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
@@ -25,7 +25,7 @@
     am: {
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
-      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት',
+      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.home': 'ወደ ሀገር ቤት', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
       'menu': 'ማውጫ', 'search': 'ፈልግ',
       'footer.tag': 'ትንሿ ኦሮሚያ፣ በፊንፊኔ ከቪዚት ኦሮሚያ ቡድን ጋር የተሰራ።',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
@@ -35,7 +35,7 @@
     ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['travel', 'travel.html'],
     ['culture', 'culture.html'], ['directory', 'directory.html'], ['events', 'events.html']
   ];
-  const MORE = [['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html']];
+  const MORE = [['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['home', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
   const LANGS = ['om', 'en', 'am'];
   const listeners = [];
 
@@ -131,7 +131,8 @@
         el('span', { style: { flex: '1 1 320px' }, 'data-i18n': 'footer.tag', text: t('footer.tag') }),
         el('a', { href: 'tools.html#emergency', text: 'Emergency 991 · 907' }),
         el('a', { href: 'https://visitoromia.org/', text: 'Visit Oromia' }),
-        el('a', { href: 'https://github.com/milkessa/oromia/issues', 'data-i18n': 'footer.report', text: t('footer.report') }),
+        el('a', { href: 'contribute.html', 'data-i18n': 'footer.report', text: t('footer.report') }),
+        el('a', { href: 'about.html', text: 'About and privacy' }),
         el('span', { text: '© ' + new Date().getFullYear() })
       ])])
     ]);
@@ -338,10 +339,28 @@
     return true;
   }
 
+
+  /* ---------- Audio ----------
+   * A play button for any item with an "audio" file (e.g. "assets/audio/akkam.mp3", recorded by a native speaker).
+   * Without a file there is no button: we never use a machine voice for Afaan Oromoo. */
+  let playing = null;
+  function audioButton(src, label) {
+    if (!src) return null;
+    const b = el('button', { class: 'play-btn', type: 'button', 'aria-label': 'Listen: ' + label, html: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>' });
+    b.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (playing) { playing.pause(); playing = null; }
+      const a = new Audio(src); playing = a;
+      b.classList.add('on'); a.addEventListener('ended', () => b.classList.remove('on')); a.addEventListener('error', () => b.classList.remove('on'));
+      a.play().catch(() => b.classList.remove('on'));
+    });
+    return b;
+  }
+
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton,
     onLang(fn) { listeners.push(fn); }
   };
 })();

@@ -44,12 +44,15 @@
   const WORDS = [['buna', 'coffee'], ['bishaan', 'water'], ['nagaa', 'peace'], ['shan', 'five'], ['torba', 'seven'], ['Gadaa', 'the Gadaa system'], ['Qubee', 'the alphabet'], ['odaa', 'sycamore tree'], ['lama', 'two'], ['tokko', 'one']];
 
   let selected = 0;
+  // Recordings by a native speaker: put assets/audio/qubee-<letter>.mp3 (e.g. qubee-dh.mp3, qubee-glottal.mp3) and list the letter here.
+  const AUDIO = [];
+  const audioFor = l => AUDIO.includes(l) ? 'assets/audio/qubee-' + (l === "'" ? 'glottal' : l) + '.mp3' : null;
 
   function letterPanel() {
     const [l, sound, ex] = LETTERS[selected];
     return el('div', { class: 'letter-panel', 'aria-live': 'polite' }, [
       el('p', { class: 'letter-big', text: l === "'" ? "'" : l.charAt(0).toUpperCase() + l.slice(1) + ' ' + l }),
-      el('p', { class: 'lead', style: { margin: 0 }, text: sound }),
+      el('p', { class: 'lead', style: { margin: 0 } }, [sound, ' ', O.audioButton(audioFor(l), l)]),
       ex ? el('p', { style: { margin: '10px 0 0' } }, [el('span', { class: 'note', text: 'In words: ' }), el('strong', { text: ex })]) : null
     ]);
   }

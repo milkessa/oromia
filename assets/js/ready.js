@@ -39,6 +39,8 @@
   };
 
   let mode = O.store.get('oromia.readyMode', 'visitor');
+  const askMode = new URLSearchParams(location.search).get('mode');
+  if (askMode === 'diaspora' || askMode === 'visitor') mode = askMode;
 
   function render() {
     const done = new Set(O.store.get('oromia.ready.' + mode, []));

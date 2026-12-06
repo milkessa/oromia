@@ -1025,3 +1025,38 @@ body[data-page="qubee"] { --accent: #08663A; --accent-bg: rgba(11, 125, 67, .08)
 .city-hero.has-photo > svg { opacity: .25; }
 .city-hero.has-photo { padding-bottom: 56px; }
 .tour-frame { width: 100%; height: min(70vh, 560px); border: 0; border-radius: 16px; margin-top: 12px; background: #111; }
+/* Coming home */
+.home-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; }
+.home-zone, .trip { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
+.select { font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--text); width: 100%; }
+.home-zone-card h3 { margin: 4px 0; font-family: var(--font-display); font-size: 26px; }
+.home-zone-card p { margin: 6px 0; }
+.home-zone-card .status { font-weight: 600; }
+.home-zone-card .status.adv { color: var(--red-dark); }
+.home-zone-card .status.ok { color: var(--green); }
+.trip-days { font-family: var(--font-display); font-size: 64px; font-weight: 800; line-height: 1; margin: 6px 0 0; color: var(--red); }
+.plan7 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.plan7 li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.plan7 .day-n { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--green); }
+.plan7 strong { font-family: var(--font-display); font-size: 20px; }
+/* Music */
+.artists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.artist { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.artist h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 22px; }
+.artist p { margin: 0 0 10px; color: var(--text-soft); }
+.artist-body { min-width: 0; flex: 1; }
+.disc { flex: 0 0 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-family: var(--font-display);
+  background: radial-gradient(circle, #fff 0 9%, #1C140D 10% 14%, transparent 15%), conic-gradient(var(--red), var(--gold), var(--green), var(--blue), var(--red)); }
+.disc span { background: rgba(28,20,13,.78); border-radius: 8px; padding: 1px 6px; font-size: 14px; }
+.artist:hover .disc { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .artist:hover .disc { animation: none; } }
+.contrib { display: flex; flex-direction: column; gap: 10px; max-width: 720px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+.contrib textarea { resize: vertical; min-height: 160px; }
+.prose { max-width: 760px; padding-bottom: 64px; }
+.prose h2 { font-family: var(--font-display); font-size: 26px; margin: 32px 0 10px; }
+.prose p, .prose li { font-size: 17px; line-height: 1.65; color: var(--text-soft); }
+.prose a { color: var(--red-dark); font-weight: 600; }
+.play-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer; vertical-align: middle; }
+.play-btn.on { background: var(--green); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
