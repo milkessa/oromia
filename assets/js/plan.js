@@ -61,7 +61,7 @@
     const hidden = state.safe ? circuits.filter(flagged).length : 0;
     document.getElementById('plan-title').textContent = state.days + (state.days === 1 ? ' day' : ' days') + ' in Oromia';
     document.getElementById('plan-note').textContent = hidden ? hidden + ' routes left out for safety' : '';
-    const colors = ['#E9C46A', '#3E8A4B', '#6FA8DC', '#D7372A', '#C98BDB', '#F28C38'];
+    const colors = ['#FFC233', '#3DD68C', '#5AB0FF', '#FF5A4E', '#C9A2FF', '#FF9A4D'];
     const circuitColor = {};
     document.getElementById('days-list').replaceChildren(...plan.map((d, i) => {
       if (!(d.circuit.name in circuitColor)) circuitColor[d.circuit.name] = colors[Object.keys(circuitColor).length % colors.length];

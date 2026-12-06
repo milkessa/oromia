@@ -1,36 +1,250 @@
 {
   "_howto": "One entry per address. Set 'checked' to the date (YYYY-MM-DD) an editor confirmed it by phone or visit; leave it empty until then. Leave phone or address empty rather than guessing.",
   "categories": {
-    "emergency": { "en": "Emergency", "om": "Balaa tasaa", "am": "ድንገተኛ", "color": "#F28C38" },
-    "gov": { "en": "Offices", "om": "Waajjiraalee", "am": "ቢሮዎች", "color": "#E9C46A" },
-    "hotel": { "en": "Hotels", "om": "Hoteelota", "am": "ሆቴሎች", "color": "#3E8A4B" },
-    "health": { "en": "Hospitals", "om": "Hospitaalota", "am": "ሆስፒታሎች", "color": "#E2675C" },
-    "travel": { "en": "Transport", "om": "Geejjiba", "am": "ትራንስፖርት", "color": "#6FA8DC" },
-    "bank": { "en": "Banks", "om": "Baankota", "am": "ባንኮች", "color": "#C98BDB" }
+    "emergency": {
+      "en": "Emergency",
+      "om": "Balaa tasaa",
+      "am": "ድንገተኛ",
+      "color": "#FF9A4D"
+    },
+    "gov": {
+      "en": "Offices",
+      "om": "Waajjiraalee",
+      "am": "ቢሮዎች",
+      "color": "#FFC233"
+    },
+    "hotel": {
+      "en": "Hotels",
+      "om": "Hoteelota",
+      "am": "ሆቴሎች",
+      "color": "#3DD68C"
+    },
+    "health": {
+      "en": "Hospitals",
+      "om": "Hospitaalota",
+      "am": "ሆስፒታሎች",
+      "color": "#FF5A4E"
+    },
+    "travel": {
+      "en": "Transport",
+      "om": "Geejjiba",
+      "am": "ትራንስፖርት",
+      "color": "#5AB0FF"
+    },
+    "bank": {
+      "en": "Banks",
+      "om": "Baankota",
+      "am": "ባንኮች",
+      "color": "#C9A2FF"
+    }
   },
   "entries": [
-    { "cat": "emergency", "name": "Police", "city": "All of Ethiopia", "address": "National emergency line", "phone": "991", "web": "", "checked": "2026-12-05" },
-    { "cat": "emergency", "name": "Ambulance", "city": "All of Ethiopia", "address": "National emergency line", "phone": "907", "web": "", "checked": "2026-12-05" },
-    { "cat": "gov", "name": "Visit Oromia (Oromia tourism)", "city": "Finfinnee", "address": "Bole, Noah Plaza, 7th floor", "phone": "+251 11 668 6479", "web": "https://visitoromia.org/", "checked": "2026-12-05" },
-    { "cat": "gov", "name": "Oromia Regional State, President's Office", "city": "Finfinnee", "address": "", "phone": "", "web": "https://oromia.gov.et/", "checked": "" },
-    { "cat": "gov", "name": "Invest Oromia", "city": "Finfinnee", "address": "", "phone": "", "web": "https://investinoromia.et/", "checked": "" },
-    { "cat": "gov", "name": "Ethiopian Immigration and Citizenship Service", "city": "Finfinnee", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "gov", "name": "Ethio Telecom headquarters", "city": "Finfinnee", "address": "Churchill Road", "phone": "", "web": "https://www.ethiotelecom.et/", "checked": "" },
-    { "cat": "health", "name": "Tikur Anbessa Specialized Hospital", "city": "Finfinnee", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "health", "name": "St. Paul's Hospital Millennium Medical College", "city": "Finfinnee", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "health", "name": "Adama Hospital Medical College", "city": "Adama", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "health", "name": "Jimma University Medical Center", "city": "Jimma", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Skylight Hotel", "city": "Finfinnee", "address": "Bole, near the airport", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Hyatt Regency Addis Ababa", "city": "Finfinnee", "address": "Meskel Square", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Kuriftu Resort & Spa", "city": "Bishooftuu", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Haile Resort Adama", "city": "Adama", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Sodere Resort", "city": "Sodere", "address": "At the hot springs", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Wanchi Ija Eco Lodge", "city": "Wanchi", "address": "On the crater rim", "phone": "", "web": "", "checked": "" },
-    { "cat": "hotel", "name": "Bale Mountain Lodge", "city": "Bale", "address": "Harenna forest", "phone": "", "web": "", "checked": "" },
-    { "cat": "travel", "name": "Bole International Airport", "city": "Finfinnee", "address": "Bole", "phone": "", "web": "", "checked": "" },
-    { "cat": "travel", "name": "Lebu railway station (to Adama and Dire Dawa)", "city": "Finfinnee", "address": "Lebu", "phone": "", "web": "", "checked": "" },
-    { "cat": "travel", "name": "Adama railway station", "city": "Adama", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "bank", "name": "Oromia Bank, head office", "city": "Finfinnee", "address": "", "phone": "", "web": "", "checked": "" },
-    { "cat": "bank", "name": "Cooperative Bank of Oromia, head office", "city": "Finfinnee", "address": "", "phone": "", "web": "", "checked": "" }
+    {
+      "cat": "emergency",
+      "name": "Police",
+      "city": "All of Ethiopia",
+      "address": "National emergency line",
+      "phone": "991",
+      "web": "",
+      "checked": "2026-12-05"
+    },
+    {
+      "cat": "emergency",
+      "name": "Ambulance",
+      "city": "All of Ethiopia",
+      "address": "National emergency line",
+      "phone": "907",
+      "web": "",
+      "checked": "2026-12-05"
+    },
+    {
+      "cat": "gov",
+      "name": "Visit Oromia (Oromia tourism)",
+      "city": "Finfinnee",
+      "address": "Bole, Noah Plaza, 7th floor",
+      "phone": "+251 11 668 6479",
+      "web": "https://visitoromia.org/",
+      "checked": "2026-12-05"
+    },
+    {
+      "cat": "gov",
+      "name": "Oromia Regional State, President's Office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "https://oromia.gov.et/",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Invest Oromia",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "https://investinoromia.et/",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Ethiopian Immigration and Citizenship Service",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "gov",
+      "name": "Ethio Telecom headquarters",
+      "city": "Finfinnee",
+      "address": "Churchill Road",
+      "phone": "",
+      "web": "https://www.ethiotelecom.et/",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Tikur Anbessa Specialized Hospital",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "St. Paul's Hospital Millennium Medical College",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Adama Hospital Medical College",
+      "city": "Adama",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "health",
+      "name": "Jimma University Medical Center",
+      "city": "Jimma",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Skylight Hotel",
+      "city": "Finfinnee",
+      "address": "Bole, near the airport",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Hyatt Regency Addis Ababa",
+      "city": "Finfinnee",
+      "address": "Meskel Square",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Kuriftu Resort & Spa",
+      "city": "Bishooftuu",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Haile Resort Adama",
+      "city": "Adama",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Sodere Resort",
+      "city": "Sodere",
+      "address": "At the hot springs",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Wanchi Ija Eco Lodge",
+      "city": "Wanchi",
+      "address": "On the crater rim",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "hotel",
+      "name": "Bale Mountain Lodge",
+      "city": "Bale",
+      "address": "Harenna forest",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Bole International Airport",
+      "city": "Finfinnee",
+      "address": "Bole",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Lebu railway station (to Adama and Dire Dawa)",
+      "city": "Finfinnee",
+      "address": "Lebu",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "travel",
+      "name": "Adama railway station",
+      "city": "Adama",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "Oromia Bank, head office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "bank",
+      "name": "Cooperative Bank of Oromia, head office",
+      "city": "Finfinnee",
+      "address": "",
+      "phone": "",
+      "web": "",
+      "checked": ""
+    }
   ]
 }

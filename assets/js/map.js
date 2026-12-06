@@ -43,7 +43,7 @@
       ? z.places.map(id => el('li', {}, [el('a', { href: 'place.html?p=' + id, text: places[id] ? places[id].name : id })]))
       : [el('li', { text: 'Places for this zone are being added.' })];
     document.getElementById('zone-panel').replaceChildren(
-      el('p', { class: 'kicker', text: 'Godina · Zone', style: { color: '#B3261E', margin: 0 } }),
+      el('p', { class: 'kicker', text: 'Godina · Zone', style: { color: '#D92B21', margin: 0 } }),
       el('h2', { text: z.name }),
       el('p', {
         class: 'status ' + (z.advisory ? 'adv' : 'ok'),

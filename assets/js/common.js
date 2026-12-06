@@ -105,9 +105,9 @@
           ])
         ]),
         el('div', { class: 'pill-group lang-switch', role: 'group', 'aria-label': 'Language' }, [
-          el('button', { class: 'pill', 'data-lang': 'om', text: 'Oromoo' }),
-          el('button', { class: 'pill', 'data-lang': 'en', text: 'English' }),
-          el('button', { class: 'pill', 'data-lang': 'am', text: 'አማርኛ' })
+          el('button', { class: 'pill', 'data-lang': 'om', 'aria-label': 'Afaan Oromoo' }, [el('span', { class: 'full', text: 'Oromoo' }), el('span', { class: 'short', text: 'OM' })]),
+          el('button', { class: 'pill', 'data-lang': 'en', 'aria-label': 'English' }, [el('span', { class: 'full', text: 'English' }), el('span', { class: 'short', text: 'EN' })]),
+          el('button', { class: 'pill', 'data-lang': 'am', 'aria-label': 'Amharic' }, [el('span', { class: 'full', text: 'አማርኛ' }), el('span', { class: 'short', text: 'አማ' })])
         ])
       ])
     ]);

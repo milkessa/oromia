@@ -117,7 +117,7 @@
         ]),
         el('section', { class: 'irreecha-block reveal' }, [
           el('div', { class: 'safety-card', style: { cursor: 'default' } }, [
-            el('span', { html: '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#E9C46A" stroke-width="2" stroke-linecap="round"/></svg>' }),
+            el('span', { html: '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="none" stroke="#FFC233" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#FFC233" stroke-width="2" stroke-linecap="round"/></svg>' }),
             el('span', {}, [
               el('strong', { class: 'display', style: { fontSize: '20px' }, text: 'Crowds and safety' }), el('br'),
               el('span', { style: { color: 'var(--text-soft)' }, text: 'The crowds are among the largest anywhere in Ethiopia. In 2016 a crush at Hora Arsadi took at least 52 lives. Stay aware of how the crowd is moving, keep to the edges with children, and check your government’s travel advice for East Shewa close to the date.' })
