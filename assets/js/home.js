@@ -14,7 +14,7 @@
 
   /* ---------- Greeting and sky ---------- */
   const GREET = {
-    ganama: { label: { om: 'Ganama', en: 'Morning', am: 'ጠዋት' }, hello: 'Akkam bultan?', sun: [70, 330], color: '#F2A65A', glow: .2,
+    ganama: { label: { om: 'Ganama', en: 'Morning', am: 'ጠዋት' }, hello: 'Akkam bultan?', sun: [44, 372], color: '#F2A65A', glow: .2,
       gloss: { en: 'Good morning: literally, how did you spend the night?', om: 'Ganama gaarii.', am: 'እንደምን አደራችሁ?' } },
     guyyaa: { label: { om: 'Guyyaa', en: 'Afternoon', am: 'ከሰዓት' }, hello: 'Akkam ooltan?', sun: [520, 40], color: '#F4D58D', glow: .2,
       gloss: { en: 'Good afternoon: how has your day been?', om: 'Guyyaa gaarii.', am: 'እንደምን ዋላችሁ?' } },
@@ -51,7 +51,7 @@
   function makeLeaves() {
     if (reduceMotion) return;
     const box = document.getElementById('leaves');
-    const spots = [[22, 30], [38, 18], [55, 22], [70, 30], [30, 42], [62, 40], [46, 34], [78, 44]];
+    const spots = [[18, 30], [36, 14], [56, 16], [74, 26], [28, 38], [62, 36], [46, 30], [84, 34]];
     box.replaceChildren(...spots.map(([x, y], i) => el('span', {
       class: 'leaf',
       style: { left: x + '%', top: y + '%', animationDelay: (i * 1.3) + 's', animationDuration: (8 + (i % 3) * 2) + 's', background: ['#4E9C72', '#2E7A52', '#C98A2B', '#C98A2B'][i % 4] }
@@ -60,14 +60,14 @@
 
   /* ---------- Odaa menu ---------- */
   const BRANCHES = [
-    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 8, y: 30 },
-    { id: 'visit', am: 'ጉብኝት', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 62, y: 12 },
-    { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 2, y: 47 },
-    { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 40 },
-    { id: 'plan', am: 'ጉዞ ያቅዱ', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 30, y: 2 },
-    { id: 'live', am: 'አድራሻ', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 38, y: 58 },
-    { id: 'events', am: 'በዓላት', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 72, y: 62 },
-    { id: 'cities', am: 'ከተሞች', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 4, y: 66 }
+    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 13, y: 21 },
+    { id: 'visit', am: 'ጉብኝት', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 60, y: 8 },
+    { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 20, y: 33 },
+    { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 20 },
+    { id: 'plan', am: 'ጉዞ ያቅዱ', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 32, y: 6 },
+    { id: 'live', am: 'አድራሻ', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 44, y: 26 },
+    { id: 'events', am: 'በዓላት', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 70, y: 35 },
+    { id: 'cities', am: 'ከተሞች', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 16, y: 42 }
   ];
   let branch = 'map';
 

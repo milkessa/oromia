@@ -332,3 +332,15 @@ a.card:hover { border-color: var(--ink); transform: translateY(-2px); }
 .word .face.back { background: var(--ochre) !important; color: var(--ink) !important; }
 .word .face.back small, .word .face.back strong { color: var(--ink) !important; }
 .word .face.front { background: var(--surface); }
+
+/* ---------- Odaa scene: elders gathered under the tree ---------- */
+.odaa { height: 650px; }
+.odaa > svg { height: 560px; bottom: auto; }
+.odaa .tree { transform-origin: 50% 86%; animation: none; }
+.odaa .tree .canopy { transform-origin: 50% 100%; transform-box: fill-box; animation: sway 10s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .odaa .tree .canopy { animation: none; } }
+@media (min-width: 721px) { .branch-card { bottom: 0; } }
+@media (max-width: 720px) {
+  .odaa { height: auto; }
+  .odaa > svg, .odaa .leaves { height: 300px; }
+}
