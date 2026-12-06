@@ -1,6 +1,6 @@
 /* Offline support: keeps the pages, styles, scripts and data so emergency numbers and the directory work without signal.
  * Bump VERSION whenever you change a file listed below, so visitors get the new copy. */
-const VERSION = 'oromia-v1';
+const VERSION = 'oromia-v2';
 const CORE = [
   './', 'index.html', 'map.html', 'directory.html', 'place.html',
   'assets/css/style.css', 'assets/js/common.js', 'assets/js/home.js', 'assets/js/map.js', 'assets/js/directory.js', 'assets/js/place.js',

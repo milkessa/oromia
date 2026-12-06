@@ -15,16 +15,25 @@
     }, [label])));
   }
 
+  let tiles = [];
+
+  function buildGrid() {
+    tiles = data.zones.map((z, i) => el('button', {
+      class: 'zone' + (z.advisory ? ' adv' : ''),
+      'data-id': z.id,
+      style: { gridColumn: z.col, gridRow: z.row, animationDelay: (i * 35) + 'ms' },
+      onclick: () => { selected = z.id; history.replaceState(null, '', '#' + z.id); renderGrid(); renderPanel(); }
+    }, [el('span', { class: 'name', text: z.name }), z.advisory ? el('span', { class: 'flag', text: '▲ Advisory' }) : null]));
+    document.getElementById('zone-grid').replaceChildren(...tiles);
+  }
+
   function renderGrid() {
-    document.getElementById('zone-grid').replaceChildren(...data.zones.map(z => {
+    tiles.forEach((t, i) => {
+      const z = data.zones[i];
       const dim = (filter === 'adv' && !z.advisory) || (filter === 'clear' && z.advisory);
-      return el('button', {
-        class: 'zone' + (z.advisory ? ' adv' : '') + (dim ? ' dim' : ''),
-        'aria-pressed': String(z.id === selected),
-        style: { gridColumn: z.col, gridRow: z.row },
-        onclick: () => { selected = z.id; history.replaceState(null, '', '#' + z.id); renderGrid(); renderPanel(); }
-      }, [el('span', { class: 'name', text: z.name }), z.advisory ? el('span', { class: 'flag', text: '▲ Advisory' }) : null]);
-    }));
+      t.classList.toggle('dim', dim);
+      t.setAttribute('aria-pressed', String(z.id === selected));
+    });
   }
 
   function renderPanel() {
@@ -61,7 +70,7 @@
       document.getElementById('map-intro').textContent =
         'Tap a zone to see its places and its safety status. Status comes from the ' + data.advisory.source +
         ' issued ' + formatDate(data.advisory.issued) + ' and is re-checked weekly.';
-      renderFilters(); renderGrid(); renderPanel();
+      renderFilters(); buildGrid(); renderGrid(); renderPanel();
     } catch (e) {
       document.getElementById('zone-grid').replaceChildren(el('p', { class: 'empty', text: 'The map could not load. ' + e.message }));
     }
