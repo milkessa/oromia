@@ -82,37 +82,46 @@
     if (!host) return;
     const page = document.body.dataset.page || '';
     const savedCount = getSaved().length;
+    // Mark: an odaa (sycamore) tree inside a ring, the emblem of Oromo gathering.
+    const MARK = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
+    const langBtn = (code, full, short, label) => el('button', { class: 'lang', 'data-lang': code, 'aria-label': label }, [el('span', { class: 'full', text: full }), el('span', { class: 'short', text: short })]);
     const header = el('header', { class: 'site-header' }, [
-      el('div', { class: 'wrap' }, [
-        el('a', { class: 'logo', href: 'index.html', html: 'oromia<span>.</span>et' }),
-        el('button', { class: 'menu-btn', 'aria-expanded': 'false', 'aria-controls': 'main-nav', onclick: e => {
-          const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
-          e.currentTarget.setAttribute('aria-expanded', String(open));
-          document.getElementById('main-nav').classList.toggle('open', open);
-        } }, [el('span', { 'aria-hidden': 'true', class: 'bars' }), el('span', { 'data-i18n': 'menu', text: t('menu') })]),
+      el('div', { class: 'topbar' }, [el('div', { class: 'wrap' }, [
+        el('a', { class: 'top-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907']),
+        el('a', { class: 'top-link', href: 'https://visitoromia.org/', text: 'Visit Oromia' }),
+        el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, [
+          langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic')
+        ])
+      ])]),
+      el('div', { class: 'mainbar' }, [el('div', { class: 'wrap' }, [
+        el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromia.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromia<em>.et</em></span>' }),
         el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
+          el('p', { class: 'sheet-title', 'aria-hidden': 'true', text: 'oromia.et' }),
           ...NAV.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })),
           el('details', { class: 'more' }, [
             el('summary', { 'data-i18n': 'nav.more', text: t('nav.more') }),
             el('div', { class: 'more-menu' }, MORE.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })))
-          ]),
-          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-current': null }, [
-            el('span', { 'data-i18n': 'nav.saved', text: t('nav.saved') }),
-            el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
-          ]),
-          el('a', { href: 'search.html', class: 'search-link', 'aria-label': 'Search' }, [
-            el('svg', {}, []) // replaced below with a real SVG icon
           ])
         ]),
-        el('div', { class: 'pill-group lang-switch', role: 'group', 'aria-label': 'Language' }, [
-          el('button', { class: 'pill', 'data-lang': 'om', 'aria-label': 'Afaan Oromoo' }, [el('span', { class: 'full', text: 'Oromoo' }), el('span', { class: 'short', text: 'OM' })]),
-          el('button', { class: 'pill', 'data-lang': 'en', 'aria-label': 'English' }, [el('span', { class: 'full', text: 'English' }), el('span', { class: 'short', text: 'EN' })]),
-          el('button', { class: 'pill', 'data-lang': 'am', 'aria-label': 'Amharic' }, [el('span', { class: 'full', text: 'አማርኛ' }), el('span', { class: 'short', text: 'አማ' })])
+        el('div', { class: 'bar-tools' }, [
+          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-label': 'Saved' }, [
+            el('span', { html: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
+            el('span', { class: 'tool-label', 'data-i18n': 'nav.saved', text: t('nav.saved') }),
+            el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
+          ]),
+          el('a', { href: 'search.html', class: 'search-link', 'aria-label': 'Search' }),
+          el('button', { class: 'menu-btn', 'aria-expanded': 'false', 'aria-controls': 'main-nav', onclick: e => {
+            const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+            e.currentTarget.setAttribute('aria-expanded', String(open));
+            document.getElementById('main-nav').classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+          } }, [el('span', { 'aria-hidden': 'true', class: 'bars' }), el('span', { class: 'tool-label', 'data-i18n': 'menu', text: t('menu') })])
         ])
-      ])
+      ])]),
+      el('div', { class: 'kumaa', 'aria-hidden': 'true' })
     ]);
     header.querySelector('.search-link').innerHTML =
-      '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="search-label" data-i18n="search">' + t('search') + '</span>';
+      '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="tool-label" data-i18n="search">' + t('search') + '</span>';
     host.replaceWith(header);
     // On phones the menu is a list, so the More group is always shown open.
     const mq = window.matchMedia('(max-width: 1100px)');
@@ -124,17 +133,20 @@
   function drawFooter() {
     const host = document.getElementById('site-footer');
     if (!host) return;
-    const footer = el('div', {}, [
-      el('div', { class: 'stripes', 'aria-hidden': 'true' }),
-      el('footer', { class: 'site-footer' }, [el('div', { class: 'wrap' }, [
-        el('span', { class: 'logo', text: 'oromia.et' }),
-        el('span', { style: { flex: '1 1 320px' }, 'data-i18n': 'footer.tag', text: t('footer.tag') }),
-        el('a', { href: 'tools.html#emergency', text: 'Emergency 991 · 907' }),
-        el('a', { href: 'https://visitoromia.org/', text: 'Visit Oromia' }),
-        el('a', { href: 'contribute.html', 'data-i18n': 'footer.report', text: t('footer.report') }),
-        el('a', { href: 'about.html', text: 'About and privacy' }),
-        el('span', { text: '© ' + new Date().getFullYear() })
-      ])])
+    const col = (title, links) => el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: title }), el('ul', {}, links.map(([label, href, key]) => el('li', {}, [el('a', { href, 'data-i18n': key || null, text: key ? t(key) : label })])))]);
+    const footer = el('footer', { class: 'site-footer' }, [
+      el('div', { class: 'kumaa', 'aria-hidden': 'true' }),
+      el('div', { class: 'wrap foot-grid' }, [
+        el('div', { class: 'foot-brand' }, [
+          el('p', { class: 'foot-logo', html: 'oromia<em>.et</em>' }),
+          el('p', { 'data-i18n': 'footer.tag', text: t('footer.tag') }),
+          el('a', { class: 'foot-sos', href: 'tools.html#emergency', text: 'Emergency · 991 · 907' })
+        ]),
+        col('Explore', NAV.map(([k, h]) => [k, h, 'nav.' + k])),
+        col('Learn and prepare', MORE.map(([k, h]) => [k, h, 'nav.' + k])),
+        col('oromia.et', [['Visit Oromia', 'https://visitoromia.org/'], ['Report a change', 'contribute.html', 'footer.report'], ['About and privacy', 'about.html'], ['Search', 'search.html', 'search']])
+      ]),
+      el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' }), el('span', { text: 'Made in Finfinnee with the Visit Oromia team' })])
     ]);
     host.replaceWith(footer);
   }

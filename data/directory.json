@@ -5,49 +5,49 @@
       "en": "Emergency",
       "om": "Balaa tasaa",
       "am": "ድንገተኛ",
-      "color": "#FF9A4D"
+      "color": "#E3A25B"
     },
     "gov": {
       "en": "Offices",
       "om": "Waajjiraalee",
       "am": "ቢሮዎች",
-      "color": "#FFC233"
+      "color": "#E2B565"
     },
     "hotel": {
       "en": "Hotels",
       "om": "Hoteelota",
       "am": "ሆቴሎች",
-      "color": "#3DD68C"
+      "color": "#8FC2A2"
     },
     "health": {
       "en": "Hospitals",
       "om": "Hospitaalota",
       "am": "ሆስፒታሎች",
-      "color": "#FF5A4E"
+      "color": "#E59A8C"
     },
     "travel": {
       "en": "Transport",
       "om": "Geejjiba",
       "am": "ትራንስፖርት",
-      "color": "#5AB0FF"
+      "color": "#9DBBD3"
     },
     "bank": {
       "en": "Banks",
       "om": "Baankota",
       "am": "ባንኮች",
-      "color": "#C9A2FF"
+      "color": "#C7B3D3"
     },
     "edu": {
       "en": "Universities",
       "om": "Yuunivarsiitiiwwan",
       "am": "ዩኒቨርሲቲዎች",
-      "color": "#7DD3FC"
+      "color": "#A9CFE0"
     },
     "culture": {
       "en": "Museums and culture",
       "om": "Galmee fi aadaa",
       "am": "ሙዚየሞችና ባህል",
-      "color": "#FDBA74"
+      "color": "#E6BE8A"
     }
   },
   "entries": [

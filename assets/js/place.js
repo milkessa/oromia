@@ -42,7 +42,7 @@
         el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo()])]),
         el('div', {}, [el('dt', { text: 'Entry fee' }), el('dd', {}, [p.fee || todo()])]),
         el('div', {}, [el('dt', { text: 'Best season' }), el('dd', {}, [p.season || todo()])]),
-        el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#0B7D43' : '#B91F16' } })])
+        el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#1D5A3B' : '#6F1F14' } })])
       ]),
       el('div', { class: 'place-body' }, [
         el('div', { class: 'place-main' }, [
@@ -54,7 +54,7 @@
             p.stay && p.stay.length ? el('ul', {}, p.stay.map(s => el('li', {}, [el('a', { href: 'directory.html?q=' + encodeURIComponent(s), text: s })]))) : el('p', {}, [todo('Places to stay are being added.')])])
         ]),
         el('aside', { class: 'place-side' }, [
-          el('div', { class: 'side-card', style: safe ? { borderColor: '#13A35A' } : { borderColor: '#FF5A4E' } }, [
+          el('div', { class: 'side-card', style: safe ? { borderColor: '#2E7A52' } : { borderColor: '#A8372A' } }, [
             el('h3', { text: 'SAFETY' }),
             el('p', { style: { margin: 0, fontSize: '15px', lineHeight: 1.55 } }, [
               zone ? zone.name + (safe ? ' is not on the do-not-travel list ' : ' is on the do-not-travel list ') + '(' + fmt(advisory.issued) + '). ' : '',

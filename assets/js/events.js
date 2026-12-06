@@ -53,7 +53,7 @@
   function render() {
     const next = list[0];
     if (next) {
-      document.getElementById('next').replaceChildren(el('section', { class: 'next-event', style: { background: next.type === 'Oromo festival' ? '#D92B21' : '#0B7D43' } }, [
+      document.getElementById('next').replaceChildren(el('section', { class: 'next-event', style: { background: next.type === 'Oromo festival' ? '#8C2A1C' : '#1D5A3B' } }, [
         el('div', {}, [
           el('p', { class: 'kicker', style: { color: 'rgba(255,255,255,.85)' }, text: 'Next up: ' + next.type }),
           el('h2', { text: next.name }),
