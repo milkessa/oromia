@@ -60,7 +60,7 @@
 
   /* ---------- Odaa menu ---------- */
   const BRANCHES = [
-    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 13, y: 21 },
+    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 19, y: 21 },
     { id: 'visit', am: 'ጉብኝት', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 60, y: 8 },
     { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 20, y: 33 },
     { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 20 },
