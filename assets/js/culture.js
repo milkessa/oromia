@@ -35,7 +35,7 @@
         el('p', { class: 'note', text: 'At ' + age + ' you would be in' }),
         el('p', { class: 'grade-name', text: g.name }),
         el('p', { class: 'lead', style: { margin: 0 }, text: g.role + ' (ages ' + g.from + (g.to > 100 ? '+' : '–' + g.to) + ')' }),
-        el('p', { style: { margin: '12px 0 0', color: 'var(--gold)', fontWeight: 600 }, text: toGadaa > 0 ? toGadaa + ' years until the Gadaa grade, the years of leadership.' : (age <= 48 ? 'You are in the years of leadership.' : 'Your years of leadership are behind you: now you advise and keep the law.') })
+        el('p', { style: { margin: '12px 0 0', color: 'var(--red-dark)', fontWeight: 600 }, text: toGadaa > 0 ? toGadaa + ' years until the Gadaa grade, the years of leadership.' : (age <= 48 ? 'You are in the years of leadership.' : 'Your years of leadership are behind you: now you advise and keep the law.') })
       );
     };
     slider.addEventListener('input', paint);

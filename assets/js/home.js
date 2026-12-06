@@ -234,14 +234,14 @@
       const a = (i * 72 - 90) * Math.PI / 180, x = 160 + 108 * Math.cos(a), y = 160 + 108 * Math.sin(a);
       const t = svg('text', { x, y: y + 8, 'text-anchor': 'middle', 'font-family': 'Bricolage Grotesque, sans-serif', 'font-weight': 800, 'font-size': 22 });
       t.textContent = String(i + 1);
-      ring.append(svg('g', { class: 'cls', 'data-i': i }, [svg('circle', { cx: x, cy: y, r: 28, stroke: '#F5EFE4', 'stroke-width': 2 }), t]));
+      ring.append(svg('g', { class: 'cls', 'data-i': i }, [svg('circle', { cx: x, cy: y, r: 28, stroke: '#D6C2A2', 'stroke-width': 2 }), t]));
     }
-    const c1 = svg('text', { x: 160, y: 156, 'text-anchor': 'middle', 'font-family': 'Bricolage Grotesque, sans-serif', 'font-size': 30, 'font-weight': 800, fill: '#F5EFE4' });
+    const c1 = svg('text', { x: 160, y: 156, 'text-anchor': 'middle', 'font-family': 'Bricolage Grotesque, sans-serif', 'font-size': 30, 'font-weight': 800, fill: '#1C140D' });
     c1.textContent = '40';
-    const c2 = svg('text', { x: 160, y: 180, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 13, fill: '#BDB3A3' });
+    const c2 = svg('text', { x: 160, y: 180, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 13, fill: '#6B5D4C' });
     c2.textContent = 'year cycle';
     const pointer = svg('path', { d: 'M160 6L170 24H150Z', fill: '#D92B21' });
-    box.replaceChildren(svg('circle', { cx: 160, cy: 160, r: 150, fill: 'none', stroke: '#3A322A', 'stroke-width': 2 }), ring, c1, c2, pointer);
+    box.replaceChildren(svg('circle', { cx: 160, cy: 160, r: 150, fill: 'none', stroke: '#D6C2A2', 'stroke-width': 2 }), ring, c1, c2, pointer);
   }
 
   function renderWheel() {
@@ -251,8 +251,8 @@
       const on = Number(g.dataset.i) === lead;
       const c = g.querySelector('circle'), t = g.querySelector('text');
       c.setAttribute('r', on ? 38 : 26);
-      c.setAttribute('fill', on ? '#D92B21' : '#2A241E');
-      t.setAttribute('fill', on ? '#fff' : '#BDB3A3');
+      c.setAttribute('fill', on ? '#D92B21' : '#FFFFFF');
+      t.setAttribute('fill', on ? '#fff' : '#6B5D4C');
       t.setAttribute('font-size', on ? 30 : 20);
       // keep numbers upright while the ring turns
       const x = t.getAttribute('x'), y = Number(t.getAttribute('y')) - 8;

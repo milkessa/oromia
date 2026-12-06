@@ -40,7 +40,7 @@
         el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo()])]),
         el('div', {}, [el('dt', { text: 'Entry fee' }), el('dd', {}, [p.fee || todo()])]),
         el('div', {}, [el('dt', { text: 'Best season' }), el('dd', {}, [p.season || todo()])]),
-        el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#8FCB8F' : '#FFB4AC' } })])
+        el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#0B7D43' : '#B91F16' } })])
       ]),
       el('div', { class: 'place-body' }, [
         el('div', { class: 'place-main' }, [

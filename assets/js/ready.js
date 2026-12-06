@@ -46,7 +46,7 @@
     const pct = Math.round(done.size / list.items.length * 100);
     const r = 52, circ = 2 * Math.PI * r;
     const ring = el('div', { class: 'ring-wrap', html:
-      '<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#2A241E" stroke-width="12"/>' +
+      '<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#EADCC4" stroke-width="12"/>' +
       '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#FF5A4E" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s"/></svg>' +
       '<span class="ring-num">' + pct + '%</span>' });
 

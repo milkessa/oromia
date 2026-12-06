@@ -1,6 +1,6 @@
 /* Offline support: keeps the pages, styles, scripts and data so emergency numbers and the directory work without signal.
  * Bump VERSION whenever you change a file listed below, so visitors get the new copy. */
-const VERSION = 'oromia-v6';
+const VERSION = 'oromia-v7';
 const CORE = [
   './', 'index.html', 'cities.html', 'city.html', 'map.html', 'plan.html', 'directory.html', 'events.html', 'words.html', 'tools.html', 'search.html', 'place.html', 'irreecha.html', 'qubee.html', 'culture.html', 'travel.html', 'ready.html',
   'assets/css/style.css', 'assets/img/icon.svg', 'manifest.webmanifest',

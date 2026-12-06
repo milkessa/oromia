@@ -210,11 +210,11 @@
     [80, 'Showers', 'rain'], [81, 'Showers', 'rain'], [82, 'Heavy showers', 'rain'], [95, 'Thunderstorm', 'storm'], [96, 'Thunderstorm', 'storm'], [99, 'Thunderstorm', 'storm']];
   const ICONS = {
     sun: '<circle cx="12" cy="12" r="4.5" fill="#F2B544"/><g stroke="#F2B544" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',
-    partly: '<circle cx="9" cy="9" r="4" fill="#F2B544"/><path d="M8 19h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19z" fill="#D8D2C6"/>',
-    cloud: '<path d="M6.5 19h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 19z" fill="#C9C2B4"/>',
-    rain: '<path d="M6.5 15h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 15z" fill="#B8B1A3"/><g stroke="#6FA8DC" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></g>',
+    partly: '<circle cx="9" cy="9" r="4" fill="#F2B544"/><path d="M8 19h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19z" fill="#A9A091"/>',
+    cloud: '<path d="M6.5 19h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 19z" fill="#9E9585"/>',
+    rain: '<path d="M6.5 15h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 15z" fill="#8E8676"/><g stroke="#6FA8DC" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></g>',
     storm: '<path d="M6.5 14h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 14z" fill="#9C958A"/><path d="M12 14l-2.5 4.5h3L11 23l4.5-6h-3l1.5-3z" fill="#F2B544"/>',
-    fog: '<g stroke="#C9C2B4" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></g>'
+    fog: '<g stroke="#9E9585" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></g>'
   };
   function describeWeather(code) {
     const w = WEATHER.find(x => x[0] === code) || WEATHER.filter(x => x[0] <= code).pop() || WEATHER[0];
