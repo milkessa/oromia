@@ -8,14 +8,16 @@
   const STRINGS = {
     om: {
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
-      'nav.events': 'Ayyaanota', 'nav.words': 'Afaan', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
+      'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
+      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo. Finfinnee keessatti, garee Visit Oromia waliin hojjetame.',
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
     },
     en: {
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
-      'nav.events': 'Events', 'nav.words': 'Words', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
+      'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
+      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready',
       'menu': 'Menu', 'search': 'Search',
       'footer.tag': 'Little Oromia, made in Finfinnee with the Visit Oromia team.',
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
@@ -23,15 +25,17 @@
     am: {
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
+      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት',
       'menu': 'ማውጫ', 'search': 'ፈልግ',
       'footer.tag': 'ትንሿ ኦሮሚያ፣ በፊንፊኔ ከቪዚት ኦሮሚያ ቡድን ጋር የተሰራ።',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
     }
   };
   const NAV = [
-    ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['directory', 'directory.html'],
-    ['events', 'events.html'], ['words', 'words.html'], ['tools', 'tools.html']
+    ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['travel', 'travel.html'],
+    ['culture', 'culture.html'], ['directory', 'directory.html'], ['events', 'events.html']
   ];
+  const MORE = [['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html']];
   const LANGS = ['om', 'en', 'am'];
   const listeners = [];
 
@@ -88,6 +92,10 @@
         } }, [el('span', { 'aria-hidden': 'true', class: 'bars' }), el('span', { 'data-i18n': 'menu', text: t('menu') })]),
         el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
           ...NAV.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })),
+          el('details', { class: 'more' }, [
+            el('summary', { 'data-i18n': 'nav.more', text: t('nav.more') }),
+            el('div', { class: 'more-menu' }, MORE.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })))
+          ]),
           el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-current': null }, [
             el('span', { 'data-i18n': 'nav.saved', text: t('nav.saved') }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
@@ -106,6 +114,11 @@
     header.querySelector('.search-link').innerHTML =
       '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="search-label" data-i18n="search">' + t('search') + '</span>';
     host.replaceWith(header);
+    // On phones the menu is a list, so the More group is always shown open.
+    const mq = window.matchMedia('(max-width: 1100px)');
+    const syncMore = () => { const d = header.querySelector('details.more'); if (d) d.open = mq.matches; };
+    syncMore();
+    if (mq.addEventListener) mq.addEventListener('change', syncMore);
   }
 
   function drawFooter() {
@@ -142,6 +155,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (b) setLang(b.dataset.lang);
+    if (!window.matchMedia('(max-width: 1100px)').matches) document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
 
   /* ---------- Saved places and cities ---------- */
@@ -214,8 +228,11 @@
     monthName: (m, l) => (ET_MONTHS[l || lang] || ET_MONTHS.en)[m - 1],
     months: l => ET_MONTHS[l || lang] || ET_MONTHS.en,
     // Ethiopian clock: the day starts at 6 in the morning, so 7:00 is 1 o'clock of the day.
-    time(date) {
-      const h = date.getHours(), m = date.getMinutes();
+    // Ethiopia is always UTC+3, wherever the visitor is.
+    now() { const d = new Date(Date.now() + 3 * 3600 * 1000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), min: d.getUTCMinutes() }; },
+    today() { const n = this.now(); return jdn2e(g2jdn(n.y, n.m, n.d)); },
+    time() {
+      const n = this.now(), h = n.h, m = n.min;
       const eh = ((h + 6) % 12) || 12;
       const part = h >= 6 && h < 18 ? { en: 'of the day', om: 'guyyaa', am: 'ቀን' } : { en: 'of the night', om: 'halkan', am: 'ሌሊት' };
       return { hour: eh, minute: m, part };

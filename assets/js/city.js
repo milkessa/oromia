@@ -103,8 +103,23 @@
       el('a', { href: 'map.html' + (zone ? '#' + zone.id : ''), text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } })
     ]);
 
+    let prayer = null;
+    if (window.PrayerTimes) {
+      const hanafi = !!(O.store.get('oromia.prayer', {}).hanafi);
+      const now = new Date();
+      const next = window.PrayerTimes.next(now, c.lat, c.lon, hanafi);
+      prayer = el('div', { class: 'side-card' }, [
+        el('h3', { text: 'PRAYER TIMES TODAY' }),
+        el('p', { style: { margin: '0 0 10px', fontWeight: 600 }, text: 'Next: ' + next.name + ' at ' + next.clock }),
+        el('div', { class: 'prayer-list' }, window.PrayerTimes.forDay(now, c.lat, c.lon, hanafi).map(p =>
+          el('div', { class: p.key === next.key ? 'now' : '' }, [el('span', { text: p.name }), el('b', { text: p.clock })]))),
+        el('p', { class: 'note', style: { margin: '10px 0 0' } }, ['Muslim World League method. ', el('a', { href: 'tools.html#prayer', text: 'Settings' })])
+      ]);
+    }
+
     const side = el('aside', { class: 'city-side' }, [
       weatherCard(c),
+      prayer,
       safety,
       el('div', { class: 'side-card' }, [
         el('h3', { text: 'PLAN FROM HERE' }),

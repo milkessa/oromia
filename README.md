@@ -19,6 +19,13 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Tools | `tools.html` | Ethiopian date and time, date converter, birr converter, emergency numbers |
 | Search | `search.html` | One search across everything |
 | Place | `place.html?p=<id>` | One template for every place |
+| Irreecha | `irreecha.html` | Dates, how the morning unfolds, meaning, etiquette, getting there, safety, a private gratitude list |
+| Qubee | `qubee.html` | Tap-a-letter alphabet guide and two word games |
+| Culture | `culture.html` | Gadaa life stage by age, food, kitchen and dress, a proverb, the Oromo Cultural Center |
+| Getting around | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
+| Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device |
+
+Prayer times on the Tools and city pages are calculated on the device (Muslim World League method), so they work offline.
 
 Live data comes from free services that need no account: weather from [Open-Meteo](https://open-meteo.com/) and indicative exchange rates from [ExchangeRate-API](https://www.exchangerate-api.com/).
 

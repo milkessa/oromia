@@ -64,6 +64,17 @@
       <p class="note">Change money only at banks and licensed exchange bureaus. Each bank publishes its own buying and selling rates, which differ from this indicative rate. See the <a href="https://nbe.gov.et/">National Bank of Ethiopia</a>.</p>
     </section>
 
+    <section class="tool" id="prayer">
+      <h2>Prayer times</h2>
+      <div class="inputs two">
+        <div><label for="pcity">City</label><select id="pcity" style="width:100%"></select></div>
+        <div><label for="pasr">Asr</label><select id="pasr" style="width:100%"><option value="0">Standard</option><option value="1">Hanafi</option></select></div>
+      </div>
+      <p class="big" id="pnext" style="font-size:30px">…</p>
+      <div class="prayer-list" id="plist"></div>
+      <p class="note">Worked out on your phone, so they also work offline. Muslim World League method, Ethiopia time. Your local mosque's times may differ by a few minutes.</p>
+    </section>
+
     <section class="tool" id="emergency">
       <h2>Emergency</h2>
       <p style="margin:0;color:var(--text-soft)">Tap to call. These work across Ethiopia and are saved for offline use.</p>
@@ -77,6 +88,7 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/common.js"></script>
+<script src="assets/js/praytimes.js"></script>
 <script src="assets/js/tools.js"></script>
 </body>
 </html>

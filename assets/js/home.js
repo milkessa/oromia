@@ -62,8 +62,8 @@
   const BRANCHES = [
     { id: 'map', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 8, y: 30 },
     { id: 'visit', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 62, y: 12 },
-    { id: 'culture', om: 'Aadaa', en: 'Culture', line: 'Gadaa: how power passes on every eight years.', href: '#gadaa', x: 2, y: 47 },
-    { id: 'learn', om: 'Barumsa', en: 'Learn', line: 'Afaan Oromoo words to start with.', href: '#words', x: 68, y: 40 },
+    { id: 'culture', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 2, y: 47 },
+    { id: 'learn', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 40 },
     { id: 'plan', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 30, y: 2 },
     { id: 'live', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 38, y: 58 },
     { id: 'events', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 72, y: 62 },
@@ -332,7 +332,7 @@
   async function renderExtras() {
     const O = window.Oromia;
     const now = new Date();
-    const [ey, em, ed] = O.ethiopian.fromGregorian(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    const [ey, em, ed] = O.ethiopian.today();
     const today = document.getElementById('today-card');
     if (today) today.querySelector('h3').textContent = ed + ' ' + O.ethiopian.monthName(em) + ' ' + ey;
     try {

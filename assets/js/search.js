@@ -43,8 +43,13 @@
       dr.entries.forEach(e => index.push({ kind: 'Address', title: e.name, sub: e.city + (e.address ? ' · ' + e.address : ''), extra: dr.categories[e.cat].en, href: 'directory.html?q=' + encodeURIComponent(e.name), weight: 1 }));
       ph.groups.forEach(g => g.items.forEach(p => index.push({ kind: 'Phrase', title: p.om, sub: p.en + (p.am ? ' · ' + p.am : ''), href: 'words.html', weight: 0 })));
       ev.fixed.concat(ev.dated).forEach(e => index.push({ kind: 'Holiday', title: e.name, sub: (e.om || '') + (e.about ? ' · ' + e.about : ''), href: 'events.html', weight: 1 }));
-      [['Ethiopian calendar converter', 'tools.html#convert'], ['Ethiopian time', 'tools.html#today'], ['Birr currency converter', 'tools.html#money'], ['Emergency numbers', 'tools.html#emergency'], ['Trip planner', 'plan.html']]
-        .forEach(([t, h]) => index.push({ kind: 'Tool', title: t, sub: 'oromia.et tools', href: h, weight: 1 }));
+      [['Ethiopian calendar converter', 'tools.html#convert'], ['Ethiopian time', 'tools.html#today'], ['Birr currency converter', 'tools.html#money'], ['Emergency numbers', 'tools.html#emergency'], ['Trip planner', 'plan.html'],
+       ['Prayer times (salah, namaz)', 'tools.html#prayer'], ['Irreecha guide: dates, etiquette, getting there', 'irreecha.html'], ['Learn Qubee: the Oromo alphabet', 'qubee.html'],
+       ['Gadaa life stages: find your grade', 'culture.html'], ['Oromo food: buna qalaa, anchote, marqaa', 'culture.html'], ['Oromo dress: wandabo, gurda, kallacha', 'culture.html'],
+       ['Oromo Cultural Center', 'culture.html'], ['Mammaaksa: Oromo proverb', 'culture.html'], ['Getting around: flights, coaches, train, ride apps', 'travel.html'],
+       ['Ride apps: RIDE 8294, Feres 6090, Yango 8610', 'travel.html'], ['Light rail and minibuses in Finfinnee', 'travel.html'],
+       ['Checklist: visa, Yellow Card, SIM, money', 'ready.html'], ['E-visa', 'ready.html'], ['Ethiopian Origin ID (Yellow Card) for diaspora', 'ready.html']]
+        .forEach(([t, h]) => index.push({ kind: 'Guide', title: t, sub: 'oromia.et', href: h, weight: 1 }));
     } catch (e) {
       document.getElementById('s-count').textContent = 'Search could not load. ' + e.message;
     }

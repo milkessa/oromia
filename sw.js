@@ -1,11 +1,11 @@
 /* Offline support: keeps the pages, styles, scripts and data so emergency numbers and the directory work without signal.
  * Bump VERSION whenever you change a file listed below, so visitors get the new copy. */
-const VERSION = 'oromia-v3';
+const VERSION = 'oromia-v4';
 const CORE = [
-  './', 'index.html', 'cities.html', 'city.html', 'map.html', 'plan.html', 'directory.html', 'events.html', 'words.html', 'tools.html', 'search.html', 'place.html',
+  './', 'index.html', 'cities.html', 'city.html', 'map.html', 'plan.html', 'directory.html', 'events.html', 'words.html', 'tools.html', 'search.html', 'place.html', 'irreecha.html', 'qubee.html', 'culture.html', 'travel.html', 'ready.html',
   'assets/css/style.css', 'assets/img/icon.svg', 'manifest.webmanifest',
   'assets/js/common.js', 'assets/js/art.js', 'assets/js/home.js', 'assets/js/cities.js', 'assets/js/city.js', 'assets/js/map.js', 'assets/js/plan.js',
-  'assets/js/directory.js', 'assets/js/events.js', 'assets/js/words.js', 'assets/js/tools.js', 'assets/js/search.js', 'assets/js/place.js',
+  'assets/js/directory.js', 'assets/js/events.js', 'assets/js/words.js', 'assets/js/tools.js', 'assets/js/search.js', 'assets/js/place.js', 'assets/js/praytimes.js', 'assets/js/irreecha.js', 'assets/js/qubee.js', 'assets/js/culture.js', 'assets/js/travel.js', 'assets/js/ready.js',
   'data/cities.json', 'data/places.json', 'data/zones.json', 'data/directory.json', 'data/circuits.json', 'data/events.json', 'data/phrases.json'
 ];
 

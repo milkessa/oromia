@@ -7,15 +7,14 @@
   const fmtG = ([y, m, d]) => d + ' ' + G_MONTHS[m - 1] + ' ' + y;
 
   function renderToday() {
-    const now = new Date();
-    const e = ethiopian.fromGregorian(now.getFullYear(), now.getMonth() + 1, now.getDate());
-    document.getElementById('today-et').textContent = fmtE(e);
-    document.getElementById('today-g').textContent = fmtG([now.getFullYear(), now.getMonth() + 1, now.getDate()]) + ' in the Gregorian calendar';
+    const n = ethiopian.now();
+    document.getElementById('today-et').textContent = fmtE(ethiopian.today());
+    document.getElementById('today-g').textContent = fmtG([n.y, n.m, n.d]) + ' in the Gregorian calendar, in Ethiopia now';
     tick();
   }
 
   function tick() {
-    const t = ethiopian.time(new Date());
+    const t = ethiopian.time();
     document.getElementById('et-time').textContent = t.hour + ':' + String(t.minute).padStart(2, '0') + ' ' + O.pick(t.part);
   }
 
@@ -69,7 +68,33 @@
     note.textContent = '1 ' + cur + ' ≈ ' + (1 / perEtb).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' birr · indicative rate, updated ' + new Date(rates.updated || rates.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · source: ExchangeRate-API';
   }
 
+  /* Prayer times for any city, with the next prayer counting down */
+  let pcities = [];
+  function renderPrayer() {
+    if (!pcities.length || !window.PrayerTimes) return;
+    const c = pcities.find(x => x.id === document.getElementById('pcity').value) || pcities[0];
+    const hanafi = document.getElementById('pasr').value === '1';
+    O.store.set('oromia.prayer', { city: c.id, hanafi });
+    const now = new Date();
+    const list = window.PrayerTimes.forDay(now, c.lat, c.lon, hanafi);
+    const next = window.PrayerTimes.next(now, c.lat, c.lon, hanafi);
+    const h = Math.floor(next.inHours), m = Math.round((next.inHours - h) * 60);
+    document.getElementById('pnext').textContent = 'Next: ' + next.name + ' at ' + next.clock + ' · in ' + (h ? h + ' h ' : '') + m + ' min';
+    document.getElementById('plist').replaceChildren(...list.map(p => O.el('div', { class: p.key === next.key ? 'now' : '' }, [O.el('span', { text: p.name }), O.el('b', { text: p.clock })])));
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
+    O.loadJSON('data/cities.json').then(({ cities }) => {
+      pcities = cities;
+      const saved = O.store.get('oromia.prayer', {});
+      const sel = document.getElementById('pcity');
+      sel.replaceChildren(...cities.map(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + ' (' + c.alt.split(',')[0] + ')'; return o; }));
+      if (saved.city) sel.value = saved.city;
+      if (saved.hanafi) document.getElementById('pasr').value = '1';
+      renderPrayer();
+      setInterval(renderPrayer, 30000);
+    }).catch(() => { document.getElementById('pnext').textContent = 'Prayer times could not load.'; });
+    ['pcity', 'pasr'].forEach(id => document.getElementById(id).addEventListener('change', renderPrayer));
     fillMonths();
     const now = new Date();
     document.getElementById('gdate').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
