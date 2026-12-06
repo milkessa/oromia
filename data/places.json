@@ -1,0 +1,40 @@
+{
+  "_howto": "One entry per place. Leave a field as an empty string until the fact is confirmed; the page then shows 'to be confirmed'. 'source' links where the facts came from.",
+  "places": [
+    {
+      "id": "wanchi-dandi",
+      "name": "Wanchi–Dandi Eco Tourism Village",
+      "zone": "south-west-shewa",
+      "type": "Crater lake · Eco-village",
+      "summary": "A crater lake with an island monastery, reached on foot or on horseback, with boat trips across the water and a community-run eco-village on the rim.",
+      "distance": "",
+      "fee": "",
+      "season": "Birra (Sep – Nov)",
+      "tour": "https://visitoromia.org/WanchiVR/WanchiVR.html",
+      "tourStops": ["Wanchi Ija Eco Lodge", "Information centre", "Farmer house", "Futetti Ifa", "Goroo"],
+      "getThere": [],
+      "stay": ["Wanchi Ija Eco Lodge"],
+      "nearby": ["dendi", "ambo"],
+      "source": "https://visitoromia.org/destinations/wanchi-dandi-eco-tourism-village"
+    },
+    { "id": "dendi", "name": "Dendi crater lake", "zone": "west-shewa", "type": "Crater lake", "summary": "", "nearby": ["wanchi-dandi", "ambo"], "source": "https://visitoromia.org/destinations/dendi-crater-lake" },
+    { "id": "ambo", "name": "Ambo and Gudar", "zone": "west-shewa", "type": "Hot springs · Waterfalls", "summary": "", "nearby": ["dendi", "wanchi-dandi"] },
+    { "id": "bishoftu-lakes", "name": "Bishooftuu crater lakes and Hora Arsadi", "zone": "east-shewa", "type": "Lakes · Irreecha site", "summary": "Crater lakes around the town of Bishooftuu. Hora Arsadi is where Irreecha is celebrated at the start of Birra.", "season": "Birra (Sep – Nov)", "nearby": ["zuqualaa"] },
+    { "id": "zuqualaa", "name": "Mount Zuqualaa", "zone": "east-shewa", "type": "Crater · Monastery · Hike", "summary": "", "nearby": ["bishoftu-lakes"] },
+    { "id": "sodere", "name": "Sodere hot springs", "zone": "east-shewa", "type": "Hot springs", "summary": "", "nearby": ["awash"] },
+    { "id": "awash", "name": "Awash National Park", "zone": "east-shewa", "type": "National park · Wildlife", "summary": "", "season": "Bona (Dec – Feb)", "source": "https://visitoromia.org/destinations/awash-national-park" },
+    { "id": "abijata-shalla", "name": "Abijata-Shalla National Park", "zone": "east-shewa", "type": "Lakes · Birds · National park", "summary": "Two Rift Valley lakes and their shores, known for flamingos and other water birds.", "source": "https://visitoromia.org/destinations/abijata-shalla-national-park", "nearby": ["langano", "batu"] },
+    { "id": "batu", "name": "Lake Batu (Ziway)", "zone": "east-shewa", "type": "Lake · Town", "summary": "", "nearby": ["abijata-shalla", "langano"] },
+    { "id": "langano", "name": "Lake Langano", "zone": "east-shewa", "type": "Lake · Resorts", "summary": "", "nearby": ["abijata-shalla", "batu"] },
+    { "id": "menagesha", "name": "Menagesha Suba forest", "zone": "sheger", "type": "Forest · Day trip", "summary": "" },
+    { "id": "arsi-mountains", "name": "Arsi Mountains National Park", "zone": "arsi", "type": "National park · Highland trekking", "summary": "", "source": "https://visitoromia.org/destinations/arsi-mountains-national-park" },
+    { "id": "bale-mountains", "name": "Bale Mountains National Park", "zone": "bale", "type": "National park · Ethiopian wolf", "summary": "The Sanetti Plateau, the Harenna forest and Dinsho: Afro-alpine moorland and home of the Ethiopian wolf.", "season": "Bona (Dec – Feb)", "stay": ["Bale Mountain Lodge"], "nearby": ["sof-umar", "dirree-sheek-huseen"], "source": "https://visitoromia.org/destinations/bale-national-park" },
+    { "id": "sof-umar", "name": "Sof Umar cave", "zone": "bale", "type": "Cave system", "summary": "", "nearby": ["bale-mountains"], "source": "https://visitoromia.org/destinations/sof-umar-cave" },
+    { "id": "dirree-sheek-huseen", "name": "Dirree Sheek Huseen", "zone": "bale", "type": "Pilgrimage site", "summary": "" },
+    { "id": "abba-jifar", "name": "Abba Jifar palace", "zone": "jimma", "type": "History · Coffee country", "summary": "", "tour": "https://visitoromia.org/digital-resources", "source": "https://visitoromia.org/destinations/abba-jifar-palace" },
+    { "id": "nekemte-museum", "name": "Nekemte museum", "zone": "east-wollega", "type": "Museum", "summary": "" },
+    { "id": "borana-wells", "name": "Borana singing wells", "zone": "borena", "type": "Pastoral culture", "summary": "" },
+    { "id": "babile", "name": "Babile Elephant Sanctuary", "zone": "east-hararghe", "type": "Wildlife sanctuary", "summary": "", "source": "https://visitoromia.org/destinations/babile-elephant-sanctuary" },
+    { "id": "haramaya", "name": "Haramaya", "zone": "east-hararghe", "type": "University town · Lake", "summary": "" }
+  ]
+}

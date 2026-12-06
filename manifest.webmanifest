@@ -1,0 +1,14 @@
+{
+  "name": "oromia.et · Little Oromia",
+  "short_name": "oromia.et",
+  "description": "All of Oromia in one place: places, seasons, culture, a zone map and a directory of important addresses.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120F0C",
+  "theme_color": "#120F0C",
+  "lang": "om",
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

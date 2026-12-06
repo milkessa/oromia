@@ -1,0 +1,90 @@
+/* Place page: one page template filled from data/places.json, chosen by ?p=<id>. */
+(function () {
+  const { el, loadJSON } = window.Oromia;
+  const todo = text => el('span', { class: 'todo', text: text || 'to be confirmed' });
+  const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  function render(p, zone, all, advisory) {
+    document.title = p.name + ' · oromia.et';
+    const byId = id => all.find(x => x.id === id);
+    const safe = zone && !zone.advisory;
+    const main = document.getElementById('place');
+
+    const tour = p.tour ? el('section', {}, [
+      el('h2', { text: 'Look around first' }),
+      el('div', { class: 'tour' }, [
+        el('p', { class: 'display', text: '360° tour from Visit Oromia', style: { margin: 0, fontSize: '22px', fontWeight: 700, color: 'var(--text)' } }),
+        p.tourStops ? el('p', { text: p.tourStops.join(' · '), style: { margin: 0, fontSize: '14px', color: 'var(--muted)' } }) : null,
+        el('a', { class: 'btn btn-paper', href: p.tour, target: '_blank', rel: 'noopener', text: 'Start the tour' })
+      ])
+    ]) : null;
+
+    main.replaceChildren(
+      el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [
+        el('a', { href: 'map.html', text: 'Map' }), '/',
+        zone ? el('a', { href: 'map.html#' + zone.id, text: zone.name }) : 'Oromia', '/',
+        el('span', { text: p.name })
+      ]),
+      el('div', { class: 'place-hero' }, [el('p', { style: { margin: 0, fontSize: '13px' }, text: 'Photo to come from the Visit Oromia library' })]),
+      el('div', { class: 'place-title' }, [
+        el('div', { style: { flex: '1 1 560px' } }, [
+          el('p', { class: 'kicker', text: (zone ? zone.name + ' · ' : '') + (p.type || '') }),
+          el('h1', { text: p.name })
+        ]),
+        el('a', { class: 'btn btn-red', href: 'map.html#' + (zone ? zone.id : ''), text: 'See on the map' })
+      ]),
+      el('dl', { class: 'facts' }, [
+        el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo()])]),
+        el('div', {}, [el('dt', { text: 'Entry fee' }), el('dd', {}, [p.fee || todo()])]),
+        el('div', {}, [el('dt', { text: 'Best season' }), el('dd', {}, [p.season || todo()])]),
+        el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#8FCB8F' : '#FFB4AC' } })])
+      ]),
+      el('div', { class: 'place-body' }, [
+        el('div', { class: 'place-main' }, [
+          el('section', {}, [el('h2', { text: 'Why go' }), el('p', {}, [p.summary || todo('A local writer is preparing this description.')])]),
+          tour,
+          el('section', {}, [el('h2', { text: 'Getting there' }),
+            p.getThere && p.getThere.length ? el('ol', {}, p.getThere.map(s => el('li', { text: s }))) : el('p', {}, [todo('Routes, travel times and road status are being added.')])]),
+          el('section', {}, [el('h2', { text: 'Where to stay' }),
+            p.stay && p.stay.length ? el('ul', {}, p.stay.map(s => el('li', {}, [el('a', { href: 'directory.html?q=' + encodeURIComponent(s), text: s })]))) : el('p', {}, [todo('Places to stay are being added.')])])
+        ]),
+        el('aside', { class: 'place-side' }, [
+          el('div', { class: 'side-card', style: safe ? { borderColor: '#3E8A4B' } : { borderColor: '#D7372A' } }, [
+            el('h3', { text: 'SAFETY' }),
+            el('p', { style: { margin: 0, fontSize: '15px', lineHeight: 1.55 } }, [
+              zone ? zone.name + (safe ? ' is not on the do-not-travel list ' : ' is on the do-not-travel list ') + '(' + fmt(advisory.issued) + '). ' : '',
+              'Ask locally about the road before you leave.'
+            ]),
+            el('a', { href: 'map.html#' + (zone ? zone.id : ''), text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } })
+          ]),
+          el('div', { class: 'side-card' }, [
+            el('h3', { text: 'SAY IT IN AFAAN OROMOO' }),
+            el('p', { style: { margin: '0 0 6px' } }, [el('strong', { text: 'Akkam?' }), ' Hello, how are you?']),
+            el('p', { style: { margin: 0 } }, [el('strong', { text: 'Galatoomi.' }), ' Thank you.'])
+          ]),
+          p.nearby && p.nearby.length ? el('div', { class: 'side-card' }, [
+            el('h3', { text: 'NEARBY' }),
+            el('ul', { style: { margin: 0, paddingLeft: '18px' } }, p.nearby.filter(byId).map(id => el('li', {}, [el('a', { href: 'place.html?p=' + id, text: byId(id).name })])))
+          ]) : null,
+          p.source ? el('p', { style: { margin: 0, fontSize: '13px', color: 'var(--muted)' } }, ['Source: ', el('a', { href: p.source, text: 'Visit Oromia' })]) : null
+        ])
+      ])
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const id = new URLSearchParams(location.search).get('p') || 'wanchi-dandi';
+    try {
+      const [pl, zn] = await Promise.all([loadJSON('data/places.json'), loadJSON('data/zones.json')]);
+      const p = pl.places.find(x => x.id === id);
+      if (!p) {
+        document.getElementById('place').replaceChildren(el('p', { class: 'empty', style: { marginTop: '32px' } },
+          ['We don’t have a page for that place yet. ', el('a', { href: 'map.html', text: 'Browse the map' })]));
+        return;
+      }
+      render(p, zn.zones.find(z => z.id === p.zone), pl.places, zn.advisory);
+    } catch (e) {
+      document.getElementById('place').replaceChildren(el('p', { class: 'empty', text: 'This page could not load. ' + e.message }));
+    }
+  });
+})();

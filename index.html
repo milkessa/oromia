@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oromia.et · Little Oromia</title>
+<meta name="description" content="All of Oromia in one place: places, seasons, culture, language, a zone map and a directory of important addresses. In Afaan Oromoo, English and Amharic.">
+<meta name="theme-color" content="#120F0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">oromia<span>.</span>et</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="map.html" data-i18n="nav.map">Map</a>
+      <a href="place.html?p=wanchi-dandi" data-i18n="nav.visit">Visit</a>
+      <a href="directory.html" data-i18n="nav.directory">Directory</a>
+      <a href="#gadaa" data-i18n="nav.culture">Culture</a>
+    </nav>
+    <div class="pill-group lang-switch" role="group" aria-label="Language">
+      <button class="pill" data-lang="om">Oromoo</button>
+      <button class="pill" data-lang="en">English</button>
+      <button class="pill" data-lang="am">አማርኛ</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="pill-group" role="group" aria-label="Time of day" id="times"></div>
+      <h1 class="greeting" id="greeting">Akkam bultan?</h1>
+      <p class="gloss" id="gloss">Good morning: literally, how did you spend the night?</p>
+      <p class="lead" id="hero-sub" style="margin:0;max-width:520px">All of Oromia under one tree: places, seasons, culture and language. Pick a branch of the odaa to begin.</p>
+      <form class="search" role="search" action="directory.html">
+        <label class="sr-only" for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search Bale, Irreecha, hospital…">
+        <button class="icon-btn" type="submit" aria-label="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#120F0C" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#120F0C" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="odaa" id="odaa">
+      <svg viewBox="0 0 560 560" aria-hidden="true">
+        <path d="M268 540C266 470 262 420 252 380M292 540C294 470 298 420 310 380M280 540V360M252 380C222 330 160 300 110 280M310 380C342 330 400 300 452 280M280 360C278 300 270 250 262 190M280 360C296 300 316 240 340 190M262 190C230 160 196 140 160 132M340 190C372 164 404 146 438 138M200 260C170 220 150 180 140 150M362 260C394 220 414 180 424 150" stroke="#6B4A2E" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <g fill="#2F6B3A"><circle cx="110" cy="250" r="78"/><circle cx="452" cy="250" r="78"/><circle cx="170" cy="150" r="86"/><circle cx="392" cy="150" r="86"/><circle cx="280" cy="110" r="96"/><circle cx="280" cy="230" r="70"/></g>
+        <g fill="#3E8A4B"><circle cx="140" cy="210" r="44"/><circle cx="420" cy="210" r="44"/><circle cx="250" cy="80" r="50"/><circle cx="330" cy="150" r="46"/></g>
+        <path d="M200 540h160" stroke="#4A4036" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div id="branches"></div>
+      <div class="branch-card" aria-live="polite">
+        <div style="flex:1"><h2 id="branch-title">Kaartaa · Map</h2><p id="branch-line">Every zone, town and place, with live safety.</p></div>
+        <a class="round-go" id="branch-go" href="map.html" aria-label="Go">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="beads" aria-hidden="true"></div>
+
+  <section class="section light" id="seasons">
+    <div class="wrap">
+      <p class="kicker">Yeroo · When to come</p>
+      <h2 class="section-title">Oromia has four seasons, not a high and low season.</h2>
+      <div class="seasons">
+        <div class="season-buttons" role="group" aria-label="Seasons" id="season-buttons"></div>
+        <div class="season-panel" id="season-panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="landscapes">
+    <div class="wrap">
+      <p class="kicker">Lafa · Landscapes</p>
+      <h2 class="section-title">From Afro-alpine plateau to pastoral lowland.</h2>
+      <div class="pill-group" role="tablist" aria-label="Landscapes" id="land-tabs"></div>
+      <div class="land-panel" id="land-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section deep" id="gadaa">
+    <div class="wrap gadaa">
+      <div class="gadaa-text">
+        <p class="kicker" style="margin:0">Sirna Gadaa</p>
+        <h2 class="section-title" style="margin:0">Power changes hands every eight years. Peacefully.</h2>
+        <p class="lead" style="margin:0">Under Gadaa, five classes take turns to lead, each for eight years, in a forty-year cycle. UNESCO lists it as intangible cultural heritage of humanity.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-red" id="pass">Pass power on: +8 years</button>
+        </div>
+        <p style="margin:0;font-size:15px;color:var(--muted)" id="gadaa-status" aria-live="polite">Year 1 of the cycle · class 1 of 5 leads</p>
+      </div>
+      <svg viewBox="0 0 320 320" role="img" aria-label="Gadaa cycle of five classes" id="wheel"></svg>
+    </div>
+  </section>
+
+  <section class="section" id="words">
+    <div class="wrap">
+      <p class="kicker">Afaan Oromoo</p>
+      <h2 class="section-title">Five words that open every door. Tap to learn.</h2>
+      <div class="words" id="word-cards"></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:72px">
+    <div class="help-row">
+      <a class="safety-card" href="map.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="none" stroke="#E9C46A" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#E9C46A" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><strong class="display" style="font-size:20px">Nageenya · Check before you travel</strong><br><span style="font-size:15px;color:var(--text-soft)">Several zones are under travel advisories. See each zone's status on the map.</span></span>
+      </a>
+      <a class="emergency" href="tel:991"><strong>991</strong>Poolisii · Police</a>
+      <a class="emergency" href="tel:907"><strong>907</strong>Ambulaansii · Ambulance</a>
+    </div>
+  </section>
+</main>
+
+<div class="stripes" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo">oromia.et</span>
+    <span style="flex:1 1 320px" data-i18n="footer.tag">Little Oromia, made in Finfinnee with the Visit Oromia team.</span>
+    <a href="https://visitoromia.org/">Visit Oromia</a>
+    <a href="https://github.com/milkessa/oromia/issues" data-i18n="footer.report">Report a change</a>
+    <span>© <span id="year">2026</span></span>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

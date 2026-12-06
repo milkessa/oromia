@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory · oromia.et</title>
+<meta name="description" content="Offices, hotels, hospitals, transport and banks across Finfinnee and Oromia, with the date each was last checked.">
+<meta name="theme-color" content="#120F0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">oromia<span>.</span>et</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="map.html" data-i18n="nav.map">Map</a>
+      <a href="place.html?p=wanchi-dandi" data-i18n="nav.visit">Visit</a>
+      <a href="directory.html" aria-current="page" data-i18n="nav.directory">Directory</a>
+      <a href="index.html#gadaa" data-i18n="nav.culture">Culture</a>
+    </nav>
+    <div class="pill-group lang-switch" role="group" aria-label="Language">
+      <button class="pill" data-lang="om">Oromoo</button>
+      <button class="pill" data-lang="en">English</button>
+      <button class="pill" data-lang="am">አማርኛ</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="kicker">Teessoo · Directory</p>
+    <h1>Where is it, and who do I call?</h1>
+    <p>Offices, hotels, hospitals, transport and banks across Finfinnee and Oromia. Every entry shows when it was last checked.</p>
+    <div class="dir-tools">
+      <label class="sr-only" for="dq">Search the directory</label>
+      <input id="dq" type="search" placeholder="Search: hospital, Adama, passport…" autocomplete="off">
+      <div class="pill-group" role="group" aria-label="City" id="cities"></div>
+    </div>
+  </div>
+
+  <div class="dir-layout">
+    <nav class="cats" aria-label="Categories">
+      <div id="cats" style="display:flex;flex-direction:column;gap:6px"></div>
+      <a class="suggest" href="https://github.com/milkessa/oromia/issues/new?title=Directory%3A%20add%20or%20correct%20a%20place">
+        <strong>Know a place we missed?</strong><br>Suggest an office, hotel or number. Our editors check it before it goes live.
+      </a>
+    </nav>
+    <div class="results">
+      <p class="count" id="count" aria-live="polite">Loading…</p>
+      <div id="entries" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</main>
+
+<div class="stripes" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo">oromia.et</span>
+    <span style="flex:1 1 320px" data-i18n="footer.tag">Little Oromia, made in Finfinnee with the Visit Oromia team.</span>
+    <a href="https://github.com/milkessa/oromia/issues" data-i18n="footer.report">Report a change</a>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/directory.js"></script>
+</body>
+</html>

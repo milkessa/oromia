@@ -1,0 +1,51 @@
+# oromia.et — Little Oromia
+
+All of Oromia in one place: places to visit, the four seasons, Gadaa and culture, Afaan Oromoo, a map of every zone, and a directory of important addresses in Finfinnee and across the region. Built with the Visit Oromia team.
+
+The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves the files as they are, so anyone on the team can edit content straight on GitHub.
+
+## Pages
+
+| Page | File | What it does |
+| --- | --- | --- |
+| Home | `index.html` | Greeting by time of day, the odaa tree menu, seasons, landscapes, Gadaa wheel, word cards |
+| Map | `map.html` | Every zone, filterable by travel advisory, with its places |
+| Directory | `directory.html` | Search offices, hotels, hospitals, transport and banks by city and category |
+| Place | `place.html?p=<id>` | One template for every place, filled from `data/places.json` |
+
+## Editing content (no coding needed)
+
+All content lives in three files in `data/`. Edit them on GitHub (open the file, click the pencil icon, then **Commit changes**). The site updates within a minute or two.
+
+- **`data/directory.json`** — addresses. Add a block like the others. Set `"checked"` to the date (YYYY-MM-DD) someone confirmed it by phone or visit. Leave `phone` or `address` empty rather than guessing; the site shows "to confirm".
+- **`data/places.json`** — places to visit. Empty fields show "to be confirmed" on the page.
+- **`data/zones.json`** — zones and their safety status. Re-check the advisory weekly and update `issued`.
+
+Keep the commas and quotation marks exactly as in the other entries. If a page stops loading after an edit, the file usually has a missing comma; paste it into [jsonlint.com](https://jsonlint.com) to find it.
+
+## Publishing with GitHub Pages
+
+1. On GitHub, open **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
+3. After a minute the site is live at **https://milkessa.github.io/oromia/**.
+
+When the oromia.et domain is registered, add it under **Settings → Pages → Custom domain**.
+
+## Running it on your computer
+
+The pages load their data with `fetch`, so open them through a small local server rather than double-clicking the file:
+
+```
+cd oromia
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Offline app
+
+`sw.js` saves the pages and data on a visitor's phone, so the directory and emergency numbers work without signal. When you change a page, style or script, bump `VERSION` at the top of `sw.js` so visitors get the new copy.
+
+## What's next
+
+See the plan: a real zone map with boundaries, the trip planner, culture pages (Gadaa, Irreecha), the diaspora guide, and full Afaan Oromoo and Amharic translations.

@@ -1,0 +1,32 @@
+{
+  "advisory": {
+    "source": "US State Department travel advisory for Ethiopia",
+    "url": "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html",
+    "issued": "2026-08-27",
+    "note": "advisory = true means the zone is named on that advisory's do-not-travel list. Re-check weekly and also compare the UK FCDO advice."
+  },
+  "zones": [
+    { "id": "horo-guduru", "name": "Horo Guduru Wollega", "col": 3, "row": 1, "advisory": true, "capital": "", "places": [] },
+    { "id": "north-shewa", "name": "North Shewa", "col": 4, "row": 1, "advisory": true, "capital": "", "places": [] },
+    { "id": "west-wollega", "name": "West Wollega", "col": 1, "row": 2, "advisory": true, "capital": "", "places": [] },
+    { "id": "east-wollega", "name": "East Wollega", "col": 2, "row": 2, "advisory": true, "capital": "", "places": ["nekemte-museum"] },
+    { "id": "west-shewa", "name": "West Shewa", "col": 3, "row": 2, "advisory": true, "capital": "", "places": ["dendi", "ambo"] },
+    { "id": "sheger", "name": "Sheger City (around Finfinnee)", "col": 4, "row": 2, "advisory": false, "capital": "", "places": ["menagesha"] },
+    { "id": "east-shewa", "name": "East Shewa", "col": 5, "row": 2, "advisory": true, "capital": "", "places": ["bishoftu-lakes", "zuqualaa", "sodere", "awash", "abijata-shalla", "batu", "langano"] },
+    { "id": "west-hararghe", "name": "West Hararghe", "col": 6, "row": 2, "advisory": true, "capital": "", "places": [] },
+    { "id": "east-hararghe", "name": "East Hararghe", "col": 7, "row": 2, "advisory": true, "capital": "", "places": ["babile", "haramaya"] },
+    { "id": "kelem-wollega", "name": "Kelem Wollega", "col": 1, "row": 3, "advisory": true, "capital": "", "places": [] },
+    { "id": "illubabor", "name": "Illubabor", "col": 2, "row": 3, "advisory": true, "capital": "", "places": [] },
+    { "id": "south-west-shewa", "name": "South West Shewa", "col": 3, "row": 3, "advisory": false, "capital": "", "places": ["wanchi-dandi"] },
+    { "id": "west-arsi", "name": "West Arsi", "col": 4, "row": 3, "advisory": true, "capital": "", "places": [] },
+    { "id": "arsi", "name": "Arsi", "col": 5, "row": 3, "advisory": true, "capital": "", "places": ["arsi-mountains"] },
+    { "id": "bale", "name": "Bale", "col": 6, "row": 3, "advisory": false, "capital": "", "places": ["bale-mountains", "sof-umar", "dirree-sheek-huseen"] },
+    { "id": "east-bale", "name": "East Bale", "col": 7, "row": 3, "advisory": false, "capital": "", "places": [] },
+    { "id": "buno-bedele", "name": "Buno Bedele", "col": 2, "row": 4, "advisory": true, "capital": "", "places": [] },
+    { "id": "jimma", "name": "Jimma", "col": 3, "row": 4, "advisory": false, "capital": "", "places": ["abba-jifar"] },
+    { "id": "west-guji", "name": "West Guji", "col": 4, "row": 4, "advisory": false, "capital": "", "places": [] },
+    { "id": "guji", "name": "Guji", "col": 5, "row": 4, "advisory": true, "capital": "", "places": [] },
+    { "id": "borena", "name": "Borena", "col": 4, "row": 5, "advisory": true, "capital": "", "places": ["borana-wells"] },
+    { "id": "east-borena", "name": "East Borena", "col": 5, "row": 5, "advisory": false, "capital": "", "places": [] }
+  ]
+}
