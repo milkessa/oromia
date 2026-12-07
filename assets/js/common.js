@@ -9,7 +9,7 @@
     om: {
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
-      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
+      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.emergency': 'Lakkoofsota balaa', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo: Oromiyaa guutuu bakka tokkotti.', 'footer.made': 'Jaalalaan hojjetame ❤',
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
@@ -17,7 +17,7 @@
     en: {
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
       'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
-      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.tours': 'Tours and vlogs', 'nav.apps': 'Apps to download', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
+      'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.tours': 'Tours and vlogs', 'nav.apps': 'Apps to download', 'nav.emergency': 'Emergency numbers', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
       'menu': 'Menu', 'search': 'Search',
       'footer.tag': 'Little Oromia: all of Oromia in one place.', 'footer.made': 'Made with jaalala ❤ (that’s love)',
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
@@ -25,7 +25,7 @@
     am: {
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
-      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
+      'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.emergency': 'የአደጋ ጊዜ ቁጥሮች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
       'menu': 'ማውጫ', 'search': 'ፈልግ',
       'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።', 'footer.made': 'በጃለላ (በፍቅር) የተሰራ ❤',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
@@ -77,57 +77,127 @@
   }
 
   /* ---------- Header and footer ---------- */
+  /* Navigation, grouped the way visitors think: explore, plan, culture, practical. */
+  const GROUPS = [
+    { id: 'explore', om: 'Daawwannaa', en: 'Explore', am: 'ያስሱ', items: [
+      ['cities', 'cities.html', 'Finfinnee and the main cities'], ['map', 'map.html', 'Every zone and place, with safety status'],
+      ['tours', 'tours.html', 'Tour operators, trips and travel films'], ['events', 'events.html', 'Holidays and festivals this year'] ] },
+    { id: 'plan', om: 'Karoora', en: 'Plan', am: 'ዕቅድ', items: [
+      ['plan', 'plan.html', 'A day-by-day plan in seconds'], ['travel', 'travel.html', 'Flights, coaches, train and ride apps'],
+      ['ready', 'ready.html', 'Visa, SIM, money: the checklist'], ['cominghome', 'coming-home.html', 'For the diaspora coming back'], ['apps', 'apps.html', 'Every app to download'] ] },
+    { id: 'culture', om: 'Aadaa', en: 'Culture', am: 'ባህል', items: [
+      ['culture', 'culture.html', 'Gadaa, food, dress and proverbs'], ['irreecha', 'irreecha.html', 'The festival of thanksgiving'],
+      ['qubee', 'qubee.html', 'Learn to read Afaan Oromoo'], ['words', 'words.html', 'Phrasebook and quiz'], ['music', 'music.html', 'The Oromo music player'] ] },
+    { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', items: [
+      ['directory', 'directory.html', 'Hospitals, offices, hotels, banks'], ['tools', 'tools.html', 'Calendar, prayer times, birr'],
+      ['emergency', 'tools.html#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute.html', 'Help fill the gaps'] ] }
+  ];
+  const PAGE_GROUP = { cities: 'explore', map: 'explore', visit: 'explore', tours: 'explore', events: 'explore', plan: 'plan', travel: 'plan', ready: 'plan', cominghome: 'plan', apps: 'plan',
+    culture: 'culture', irreecha: 'culture', qubee: 'culture', words: 'culture', music: 'culture', directory: 'practical', tools: 'practical', contribute: 'practical' };
+  const gLabel = g => g[lang] || g.en;
+
   function drawHeader() {
     const host = document.getElementById('site-header');
     if (!host) return;
     const page = document.body.dataset.page || '';
     const savedCount = getSaved().length;
     // Mark: an odaa (sycamore) tree inside a ring, the emblem of Oromo gathering.
-    const MARK = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
+    const MARK = '<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
+    const SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     const langBtn = (code, full, short, label) => el('button', { class: 'lang', 'data-lang': code, 'aria-label': label }, [el('span', { class: 'full', text: full }), el('span', { class: 'short', text: short })]);
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+    const groupEl = g => {
+      const id = 'nav-' + g.id;
+      const current = PAGE_GROUP[page] === g.id;
+      const btn = el('button', { class: 'nav-trigger' + (current ? ' current' : ''), type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'data-group': g.id }, [
+        el('span', { class: 'nt-label', 'data-glabel': g.id, text: gLabel(g) }),
+        el('span', { class: 'chev', 'aria-hidden': 'true' })
+      ]);
+      const panel = el('div', { class: 'nav-panel', id, role: 'region', 'aria-label': g.en }, [
+        el('p', { class: 'np-title', 'data-glabel': g.id, text: gLabel(g) }),
+        el('ul', { class: 'np-list' }, g.items.map(([key, href, desc]) => el('li', {}, [
+          el('a', { href, class: 'np-link', 'aria-current': page === key ? 'page' : null }, [
+            el('span', { class: 'np-name', 'data-i18n': 'nav.' + key, text: t('nav.' + key) }),
+            el('span', { class: 'np-desc', text: desc })
+          ])
+        ])))
+      ]);
+      return el('div', { class: 'nav-group' + (current ? ' current' : '') }, [btn, panel]);
+    };
+
     const header = el('header', { class: 'site-header' }, [
+      el('a', { class: 'skip-link', href: '#main', text: 'Skip to content' }),
       el('div', { class: 'topbar' }, [el('div', { class: 'wrap' }, [
         el('a', { class: 'top-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907']),
+        el('a', { class: 'top-weather', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
         el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, [
           langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic')
         ])
       ])]),
       el('div', { class: 'mainbar' }, [el('div', { class: 'wrap' }, [
         el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromia.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromia<em>.et</em></span>' }),
-        el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
-          el('p', { class: 'sheet-title', 'aria-hidden': 'true', text: 'oromia.et' }),
-          ...NAV.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })),
-          el('details', { class: 'more' }, [
-            el('summary', { 'data-i18n': 'nav.more', text: t('nav.more') }),
-            el('div', { class: 'more-menu' }, MORE.map(([key, href]) => el('a', { href, 'data-i18n': 'nav.' + key, 'aria-current': page === key ? 'page' : null, text: t('nav.' + key) })))
-          ])
-        ]),
+        el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, GROUPS.map(groupEl)),
         el('div', { class: 'bar-tools' }, [
-          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-label': 'Saved' }, [
-            el('span', { html: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
-            el('span', { class: 'tool-label', 'data-i18n': 'nav.saved', text: t('nav.saved') }),
+          el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromia.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
+            el('span', { html: SEARCH }), el('span', { class: 'st-text', 'data-i18n': 'search', text: t('search') }), el('kbd', { class: 'st-kbd', text: isMac ? '⌘K' : 'Ctrl K' })
+          ]),
+          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-label': 'Saved places' }, [
+            el('span', { html: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
           ]),
-          el('a', { href: 'search.html', class: 'search-link', 'aria-label': 'Search' }),
-          el('button', { class: 'menu-btn', 'aria-expanded': 'false', 'aria-controls': 'main-nav', onclick: e => {
-            const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
-            e.currentTarget.setAttribute('aria-expanded', String(open));
-            document.getElementById('main-nav').classList.toggle('open', open);
-            document.body.classList.toggle('menu-open', open);
-          } }, [el('span', { 'aria-hidden': 'true', class: 'bars' }), el('span', { class: 'tool-label', 'data-i18n': 'menu', text: t('menu') })])
+          el('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'main-nav', 'aria-label': 'Menu' }, [el('span', { class: 'bars', 'aria-hidden': 'true' })])
         ])
       ])]),
       el('div', { class: 'kumaa', 'aria-hidden': 'true' })
     ]);
-    header.querySelector('.search-link').innerHTML =
-      '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="tool-label" data-i18n="search">' + t('search') + '</span>';
     host.replaceWith(header);
-    // On phones the menu is a list, so the More group is always shown open.
+    { const m = document.querySelector('main'); if (m) { if (!m.id) m.id = 'main'; m.setAttribute('tabindex', '-1'); header.querySelector('.skip-link').href = '#' + m.id; } }
+
+    // Desktop: one panel open at a time, closes on Escape, outside click or leaving the menu.
+    const triggers = [...header.querySelectorAll('.nav-trigger')];
+    const closeAll = except => triggers.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+    triggers.forEach(b => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; closeAll(b); b.setAttribute('aria-expanded', String(open)); }));
+    header.addEventListener('keydown', e => { if (e.key === 'Escape') { const open = triggers.find(b => b.getAttribute('aria-expanded') === 'true'); closeAll(); if (open) open.focus(); } });
+    document.addEventListener('click', e => { if (!header.contains(e.target)) closeAll(); });
+    header.querySelectorAll('.nav-group').forEach(g => g.addEventListener('focusout', e => { if (!g.contains(e.relatedTarget) && !mq.matches) g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false'); }));
+
+    // Phone and tablet: the menu button opens a full-height drawer with every group open.
     const mq = window.matchMedia('(max-width: 1100px)');
-    const syncMore = () => { const d = header.querySelector('details.more'); if (d) d.open = mq.matches; };
-    syncMore();
-    if (mq.addEventListener) mq.addEventListener('change', syncMore);
+    const menuBtn = header.querySelector('.menu-btn');
+    const nav = header.querySelector('#main-nav');
+    const setMenu = open => {
+      menuBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
+      if (open) { const first = nav.querySelector('a'); if (first) first.focus(); }
+    };
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    const sync = () => { if (!mq.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+
+    // Small weather chip, as on a good city guide: one glance, one tap to more.
+    weather(9.03, 38.74).then(w => {
+      const chip = document.getElementById('top-weather'); if (!chip || !w || !w.current) return;
+      const d = describeWeather(w.current.weather_code);
+      chip.replaceChildren(el('span', { html: d.svg(16) }), el('span', { text: Math.round(w.current.temperature_2m) + '°C Finfinnee' }));
+      chip.setAttribute('aria-label', 'Weather in Finfinnee: ' + Math.round(w.current.temperature_2m) + ' degrees, ' + d.text);
+      chip.hidden = false;
+    }).catch(() => {});
   }
+
+  /* ---------- Search palette (Ctrl/⌘ K or /) ----------
+   * The palette code and the fuzzy matcher load only when someone opens it. */
+  let paletteLoading = null;
+  function openSearch(q) {
+    if (window.OromiaPalette) return window.OromiaPalette.open(q);
+    if (!paletteLoading) paletteLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/palette.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
+    paletteLoading.then(() => window.OromiaPalette.open(q)).catch(() => { location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : ''); });
+  }
+  document.addEventListener('keydown', e => {
+    const typing = /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable;
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
+    else if (e.key === '/' && !typing) { e.preventDefault(); openSearch(); }
+  });
 
   function drawFooter() {
     const host = document.getElementById('site-footer');
@@ -141,9 +211,8 @@
           el('p', { 'data-i18n': 'footer.tag', text: t('footer.tag') }),
           el('a', { class: 'foot-sos', href: 'tools.html#emergency', text: 'Emergency · 991 · 907' })
         ]),
-        col('Explore', NAV.map(([k, h]) => [k, h, 'nav.' + k])),
-        col('Learn and prepare', MORE.map(([k, h]) => [k, h, 'nav.' + k])),
-        col('oromia.et', [['Report a change', 'contribute.html', 'footer.report'], ['About and privacy', 'about.html'], ['Search', 'search.html', 'search']])
+        ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
+        col('oromia.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']])
       ]),
       el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' }), el('span', { class: 'made-with', 'data-i18n': 'footer.made', text: t('footer.made') })])
     ]);
@@ -222,6 +291,7 @@
     document.documentElement.lang = lang;
     applyBi(document.body);
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-glabel]').forEach(n => { const g = GROUPS.find(x => x.id === n.dataset.glabel); if (g) n.textContent = gLabel(g); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     listeners.forEach(fn => fn(lang));
     translatePage();
@@ -237,7 +307,6 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (b) setLang(b.dataset.lang);
-    if (!window.matchMedia('(max-width: 1100px)').matches) document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
 
   /* ---------- Saved places and cities ---------- */
@@ -470,7 +539,7 @@
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, appStrip, appTile, getApps, tellUs, tellHref,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref,
     onLang(fn) { listeners.push(fn); }
   };
 })();
