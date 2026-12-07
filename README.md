@@ -25,6 +25,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Getting around | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
 | Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device (`ready.html?mode=diaspora` opens the diaspora list) |
 | Coming home | `coming-home.html` | Diaspora guide: find your home zone (status, weather, places), countdown to landing in the Ethiopian calendar, Yellow Card, money, investing, a 7-day language plan for children, Irreecha |
+| Apps | `apps.html` | Every app to download (mobile money, banks, rides, delivery, travel, phone, messaging, maps, shopping, government) with Google Play and App Store links, a starter pack with progress, search and filters |
 | Tours and vlogs | `tours.html` | Tour operator finder (where, how long, budget, sort), trips with prices, compare up to three operators; a film explorer with a map of where each video was made, a player and a places-explored tracker |
 | Music | `music.html` | Oromo artists with links to listen (from `data/music.json`) |
 | Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |
@@ -47,6 +48,7 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/events.json`** — holidays. Add Irreecha's date each year once it is announced.
 - **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase. Add `"audio": "assets/audio/akkam.mp3"` to show a play button (see `assets/audio/README.md`).
 - **`data/translations.json`** — Afaan Oromoo and Amharic for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
+- **`data/apps.json`** — the apps: store links, category, who it is for, and `essential: true` for the starter pack. Icons are letter tiles; add an official icon only with the company's permission.
 - **`data/operators.json`** — tour operators and their trips (from their SafariBookings profiles; update `checked` when you re-check). Add phone numbers only once confirmed.
 - **`data/videos.json`** — films and vlogs: the YouTube id (after `watch?v=`), a place id, and `official: true` for Visit Oromia's own films.
 - **`data/music.json`** — artists. Replace the search links with official channels in `links` once confirmed: `[{"label": "YouTube", "url": "https://..."}]`.

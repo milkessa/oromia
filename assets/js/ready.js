@@ -11,7 +11,7 @@
         ['visa', 'E-visa from evisa.gov.et only', 'About USD 62 for a 30-day single-entry tourist visa, or USD 152 for 90 days. Approval takes about 3 days; apply 1–2 weeks before you fly. Avoid lookalike sites.', 'https://www.evisa.gov.et'],
         ['advice', 'Check travel advice for each zone', 'Several zones of Oromia are under advisories. See the zone map and your government’s advice.', 'map.html'],
         ['insurance', 'Travel insurance', 'Make sure it covers the areas you plan to visit.'],
-        ['apps', 'Install the apps', 'A ride app (RIDE, Feres or Yango), Mengedegna for coaches, the Ethiopian Airlines app and Telegram.', 'travel.html'],
+        ['apps', 'Install the apps', 'A ride app (RIDE, Feres or Yango), Mengedegna for coaches, the Ethiopian Airlines app and Telegram.', 'apps.html'],
         ['sim', 'Plan your SIM', 'Ethio Telecom and Safaricom both sell SIMs at the airport with your passport. Mobile money (telebirr, M-PESA) needs a local number.'],
         ['money', 'Money plan', 'Change money only at banks and licensed bureaus; street exchange is illegal. Carry birr in small notes.', 'tools.html#money'],
         ['power', 'Plug adapter', '220 V with European-style plugs. Bring a power bank for long road days.'],

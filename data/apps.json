@@ -1,0 +1,488 @@
+{
+ "_howto": "Apps people need in Oromia and Finfinnee. Store links were checked on the date below by finding each app's own store page. 'android' is the Google Play link, 'ios' the App Store link. Icons are drawn from 'mono' (two or three letters) so no brand logo is copied; to use an official icon, add \"icon\": \"assets/apps/name.png\" with the company's permission.",
+ "checked": "2026-12-06",
+ "categories": [
+  {
+   "id": "money",
+   "en": "Mobile money",
+   "om": "Maallaqa harkaa",
+   "color": "#1D5A3B"
+  },
+  {
+   "id": "bank",
+   "en": "Banks",
+   "om": "Baankota",
+   "color": "#234E70"
+  },
+  {
+   "id": "ride",
+   "en": "Rides",
+   "om": "Konkolaataa",
+   "color": "#8C2A1C"
+  },
+  {
+   "id": "delivery",
+   "en": "Food and delivery",
+   "om": "Nyaata fi geejjiba",
+   "color": "#A4521C"
+  },
+  {
+   "id": "travel",
+   "en": "Flights, trains and buses",
+   "om": "Imala",
+   "color": "#5B3A6B"
+  },
+  {
+   "id": "phone",
+   "en": "Phone and data",
+   "om": "Bilbila",
+   "color": "#1F5E5A"
+  },
+  {
+   "id": "talk",
+   "en": "Messaging",
+   "om": "Ergaa",
+   "color": "#6B3A1E"
+  },
+  {
+   "id": "tools",
+   "en": "Maps and language",
+   "om": "Kaartaa fi afaan",
+   "color": "#3E6B2F"
+  },
+  {
+   "id": "shop",
+   "en": "Shopping",
+   "om": "Gabaa",
+   "color": "#8A5410"
+  },
+  {
+   "id": "gov",
+   "en": "Government",
+   "om": "Mootummaa",
+   "color": "#46392B"
+  }
+ ],
+ "apps": [
+  {
+   "id": "telebirr",
+   "name": "telebirr",
+   "by": "Ethio telecom",
+   "cat": "money",
+   "what": "Mobile money from Ethio telecom: pay in shops, buy airtime, send money, pay minibus fares and bills.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=cn.tydic.ethiopay",
+   "ios": "https://apps.apple.com/app/id1553601084",
+   "essential": true,
+   "mono": "tb"
+  },
+  {
+   "id": "telebirr-remit",
+   "name": "telebirr Remit",
+   "by": "Ethio telecom",
+   "cat": "money",
+   "what": "Send money home to a telebirr wallet from abroad.",
+   "who": [
+    "diaspora"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.ethiotelecom.telebirr.remit",
+   "ios": "https://apps.apple.com/app/id6642675033",
+   "mono": "tR"
+  },
+  {
+   "id": "mpesa",
+   "name": "M-PESA Safaricom Ethiopia",
+   "by": "Safaricom Ethiopia",
+   "cat": "money",
+   "what": "Mobile money from Safaricom: pay, send money and buy data with a Safaricom SIM.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=et.safaricom.mpesa.lifestyle",
+   "ios": "https://apps.apple.com/app/id6456039621",
+   "mono": "MP"
+  },
+  {
+   "id": "cbebirr",
+   "name": "CBEBirr Plus",
+   "by": "Commercial Bank of Ethiopia",
+   "cat": "money",
+   "what": "CBE’s mobile wallet: pay merchants and send money, even without a bank account.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=prod.cbe.birr",
+   "ios": "https://apps.apple.com/app/id1600841787",
+   "mono": "C+"
+  },
+  {
+   "id": "cbe",
+   "name": "Commercial Bank of Ethiopia",
+   "by": "Commercial Bank of Ethiopia",
+   "cat": "bank",
+   "what": "Mobile banking for CBE account holders: transfers, bills and balances.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.combanketh.mobilebanking",
+   "ios": "https://apps.apple.com/app/id1534203410",
+   "mono": "CBE"
+  },
+  {
+   "id": "coop",
+   "name": "Coop-App",
+   "by": "Cooperative Bank of Oromia",
+   "cat": "bank",
+   "what": "Mobile banking from the Cooperative Bank of Oromia.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.coopbankoromiasc.OLB",
+   "ios": "https://apps.apple.com/app/id6467006218",
+   "mono": "CO"
+  },
+  {
+   "id": "oroodigital",
+   "name": "OrooDigital",
+   "by": "Oromia Bank",
+   "cat": "bank",
+   "what": "Mobile banking from Oromia Bank.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.oromiabank.mobilebanking",
+   "ios": "https://apps.apple.com/app/id6444023355",
+   "mono": "OB"
+  },
+  {
+   "id": "siinqee",
+   "name": "Siinqee Mobile Banking",
+   "by": "Siinqee Bank",
+   "cat": "bank",
+   "what": "Mobile banking from Siinqee Bank.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.act.siinqee",
+   "ios": "https://apps.apple.com/app/id6751509122",
+   "mono": "SB"
+  },
+  {
+   "id": "awash",
+   "name": "AwashBIRR Pro",
+   "by": "Awash Bank",
+   "cat": "bank",
+   "what": "Awash Bank’s wallet and mobile banking.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.sc.awashpay",
+   "ios": "https://apps.apple.com/app/id6449350510",
+   "mono": "AW"
+  },
+  {
+   "id": "apollo",
+   "name": "Apollo",
+   "by": "Bank of Abyssinia",
+   "cat": "bank",
+   "what": "Bank of Abyssinia’s digital bank.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.boa.apollo",
+   "ios": "https://apps.apple.com/app/id1601224628",
+   "mono": "BoA"
+  },
+  {
+   "id": "dashen",
+   "name": "Dashen SuperApp",
+   "by": "Dashen Bank",
+   "cat": "bank",
+   "what": "Banking, payments and shopping from Dashen Bank.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.dashen.dashensuperapp",
+   "ios": "https://apps.apple.com/app/id6670182870",
+   "mono": "DB"
+  },
+  {
+   "id": "ride",
+   "name": "RIDE",
+   "by": "Hybrid Designs",
+   "cat": "ride",
+   "what": "Book a car in Finfinnee and other cities, with the price shown before you go. Also call 8294.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.multibrains.taxi.passenger.ridepassengeret",
+   "ios": "https://apps.apple.com/app/id1375514824",
+   "essential": true,
+   "mono": "R"
+  },
+  {
+   "id": "feres",
+   "name": "Feres",
+   "by": "Feres Technologies",
+   "cat": "ride",
+   "what": "Ride-hailing in Finfinnee, with fixed prices. Also call 6090.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.feres.user",
+   "ios": "https://apps.apple.com/app/id1477739364",
+   "mono": "F"
+  },
+  {
+   "id": "yango",
+   "name": "Yango",
+   "by": "Yango",
+   "cat": "ride",
+   "what": "Taxis in Finfinnee; prices shown before you book. Also call 8610.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.yandex.yango",
+   "ios": "https://apps.apple.com/app/id1437157286",
+   "mono": "Y"
+  },
+  {
+   "id": "beu",
+   "name": "beU Delivery",
+   "by": "beU",
+   "cat": "delivery",
+   "what": "Food and grocery delivery from restaurants around Finfinnee.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.xmt.beu.applite",
+   "mono": "beU"
+  },
+  {
+   "id": "deliveraddis",
+   "name": "Deliver Addis",
+   "by": "Deliver Addis",
+   "cat": "delivery",
+   "what": "Restaurant food delivered in Finfinnee.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.deliveraddis.deliveraddis",
+   "ios": "https://apps.apple.com/app/id1503459669",
+   "mono": "DA"
+  },
+  {
+   "id": "zmall",
+   "name": "ZMall",
+   "by": "ZMall",
+   "cat": "delivery",
+   "what": "Food, groceries and shopping delivered.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.zmall.user",
+   "ios": "https://apps.apple.com/app/id1450910679",
+   "mono": "Z"
+  },
+  {
+   "id": "jiji",
+   "name": "Jiji Ethiopia",
+   "by": "Jiji",
+   "cat": "shop",
+   "what": "Buy and sell almost anything: phones, cars, furniture, rentals.",
+   "who": [
+    "resident",
+    "diaspora"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=et.jiji.app",
+   "ios": "https://apps.apple.com/app/id1525181998",
+   "mono": "J"
+  },
+  {
+   "id": "ethiopian",
+   "name": "Ethiopian Airlines",
+   "by": "Ethiopian Airlines",
+   "cat": "travel",
+   "what": "Book flights to Jimma, Robe, Nekemte and beyond, check in and get your boarding pass.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.ethiopianairlines.ethiopianairlines",
+   "ios": "https://apps.apple.com/app/id1326734477",
+   "essential": true,
+   "mono": "ET"
+  },
+  {
+   "id": "edr",
+   "name": "EDR Passenger",
+   "by": "Ethio-Djibouti Railway",
+   "cat": "travel",
+   "what": "Tickets for the train from Furi-Lebu through Bishooftuu and Adama to Dire Dawa.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.edrp.passenger",
+   "ios": "https://apps.apple.com/app/id6780386356",
+   "mono": "EDR"
+  },
+  {
+   "id": "mengedegna",
+   "name": "Mengedegna",
+   "by": "Walia Tech",
+   "cat": "travel",
+   "what": "Long-distance bus tickets: Selam, Sky, Golden and other coach companies.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.waliatech.mengedegna",
+   "ios": "https://apps.apple.com/app/id1620853454",
+   "mono": "Me"
+  },
+  {
+   "id": "guzo",
+   "name": "Guzo",
+   "by": "Guzo",
+   "cat": "travel",
+   "what": "Bus tickets between cities.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=et.guzo.passenger",
+   "mono": "G"
+  },
+  {
+   "id": "myethiotel",
+   "name": "My Ethiotel",
+   "by": "Ethio telecom",
+   "cat": "phone",
+   "what": "Check your balance, buy data and voice packages, and manage your Ethio telecom SIM.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.ethiotelecom.myethiotel",
+   "ios": "https://apps.apple.com/app/id1537854981",
+   "essential": true,
+   "mono": "ET"
+  },
+  {
+   "id": "fayda",
+   "name": "Fayda ID",
+   "by": "National ID Program, Ethiopia",
+   "cat": "gov",
+   "what": "Your Fayda national digital ID on your phone.",
+   "who": [
+    "resident",
+    "diaspora"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=et.fayda.nidfaydaApp",
+   "ios": "https://apps.apple.com/app/id6740314990",
+   "mono": "FI"
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "by": "Telegram",
+   "cat": "talk",
+   "what": "Ethiopia’s most used messaging app: news channels, businesses and groups all live here.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+   "ios": "https://apps.apple.com/app/id686449807",
+   "essential": true,
+   "mono": "T"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "by": "Meta",
+   "cat": "talk",
+   "what": "Messages and calls with family and guides.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.whatsapp",
+   "ios": "https://apps.apple.com/app/id310633997",
+   "mono": "W"
+  },
+  {
+   "id": "maps",
+   "name": "Google Maps",
+   "by": "Google",
+   "cat": "tools",
+   "what": "Download Oromia for offline use before you travel: signal drops between towns.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.maps",
+   "ios": "https://apps.apple.com/app/id585027354",
+   "essential": true,
+   "mono": "M"
+  },
+  {
+   "id": "translate",
+   "name": "Google Translate",
+   "by": "Google",
+   "cat": "tools",
+   "what": "Translates Afaan Oromoo, Amharic and English, including by camera.",
+   "who": [
+    "visitor",
+    "diaspora",
+    "resident"
+   ],
+   "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.translate",
+   "ios": "https://apps.apple.com/app/id414706506",
+   "mono": "Tr"
+  }
+ ]
+}
