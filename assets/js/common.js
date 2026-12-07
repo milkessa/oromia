@@ -580,10 +580,47 @@
   function getApps() { return appsPromise || (appsPromise = loadJSON('data/apps.json')); }
   const PLAY_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-.9 0-1.2L5 2.2c-.5-.2-1 .1-1 .6z" fill="currentColor"/></svg>';
   const APPLE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4.1zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"/></svg>';
+  /* Each app's own icon, read when the page opens from its App Store listing (Apple's public lookup,
+   * one request for all apps, remembered for a week). Nothing is copied into this site. The initials show
+   * first and stay if the lookup fails or the app has no App Store listing; an "icon" link in data/apps.json wins. */
+  const ICON_KEY = 'oromia.appIcons.v1';
+  let iconsPromise = null;
+  const appleId = a => { const m = (a.ios || '').match(/id(\d+)/); return m ? m[1] : null; };
+  function appIcons() {
+    if (iconsPromise) return iconsPromise;
+    const cached = store.get(ICON_KEY, null);
+    if (cached && cached.icons && Date.now() - cached.t < 7 * 864e5) return (iconsPromise = Promise.resolve(cached.icons));
+    iconsPromise = getApps().then(d => new Promise(resolve => {
+      const ids = d.apps.map(appleId).filter(Boolean);
+      if (!ids.length) return resolve({});
+      const cb = 'oromiaAppIcons' + Date.now(), tag = document.createElement('script');
+      let settled = false;
+      const done = icons => { if (settled) return; settled = true; try { delete window[cb]; } catch (e) { window[cb] = undefined; } tag.remove(); resolve(icons); };
+      window[cb] = data => {
+        const icons = {};
+        ((data && data.results) || []).forEach(r => { const u = r.artworkUrl512 || r.artworkUrl100; if (r.trackId && u) icons[r.trackId] = u.replace(/\/\d+x\d+bb\.(jpg|png)$/, '/128x128bb.$1'); });
+        if (Object.keys(icons).length) store.set(ICON_KEY, { t: Date.now(), icons });
+        done(icons);
+      };
+      tag.onerror = () => done({});
+      setTimeout(() => done({}), 8000);
+      tag.src = 'https://itunes.apple.com/lookup?id=' + ids.join(',') + '&entity=software&callback=' + cb;
+      document.head.append(tag);
+    })).catch(() => ({}));
+    return iconsPromise;
+  }
+  function putIcon(tile, src) {
+    const img = el('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', decoding: 'async' });
+    img.addEventListener('error', () => { img.remove(); tile.classList.remove('has-img'); });
+    img.addEventListener('load', () => tile.classList.add('has-img'));
+    tile.prepend(img);
+  }
   function appTile(a, cats) {
-    if (a.icon) return el('img', { class: 'app-icon', src: a.icon, alt: '' });
     const c = cats && cats[a.cat];
-    return el('span', { class: 'app-icon mono', style: '--c:' + (c ? c.color : '#3D453F'), 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
+    const tile = el('span', { class: 'app-icon mono', style: '--c:' + (c ? c.color : '#3D453F'), 'aria-hidden': 'true' }, [el('span', { class: 'mono-t', text: a.mono || a.name[0] })]);
+    if (a.icon) putIcon(tile, a.icon);
+    else if (appleId(a)) appIcons().then(icons => { const u = icons[appleId(a)]; if (u) putIcon(tile, u); });
+    return tile;
   }
   function appStrip(ids, opts) {
     opts = opts || {};
