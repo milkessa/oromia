@@ -76,7 +76,9 @@
       ]) : null,
       c.getThere && c.getThere.length ? el('section', { class: 'reveal' }, [
         el('h2', { text: 'Getting there' }),
-        el('ul', { style: { margin: 0, paddingLeft: '20px', color: 'var(--text-soft)', fontSize: '17px', lineHeight: 1.7 } }, c.getThere.map(s => el('li', { text: s })))
+        el('ul', { style: { margin: 0, paddingLeft: '20px', color: 'var(--text-soft)', fontSize: '17px', lineHeight: 1.7 } }, c.getThere.map(s => el('li', { text: s }))),
+        el('p', { class: 'note', style: { margin: '18px 0 0' }, text: 'Apps that help:' }),
+        window.Oromia.appStrip(c.featured ? ['ride', 'feres', 'yango', 'ethiopian', 'maps'] : ['mengedegna', 'ethiopian', 'ride', 'maps'])
       ]) : null,
       el('section', { class: 'reveal' }, [
         el('h2', { text: 'Important addresses' }),

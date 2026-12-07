@@ -22,10 +22,11 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Irreecha | `irreecha.html` | Dates, how the morning unfolds, meaning, etiquette, getting there, safety, a private gratitude list |
 | Qubee | `qubee.html` | Tap-a-letter alphabet guide and two word games |
 | Culture | `culture.html` | Gadaa life stage by age, food, kitchen and dress, a proverb, the Oromo Cultural Center |
-| Getting around | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
+| Getting around | `travel.html` | (now with app download links on every way to travel, and a six-step “journey, app by app”) |
+| Getting around (details) | `travel.html` | "How do I get to…?" for every city; ride apps, minibuses, light rail, coaches, train, flights |
 | Get ready | `ready.html` | Checklists for visitors and diaspora, saved on the device (`ready.html?mode=diaspora` opens the diaspora list) |
 | Coming home | `coming-home.html` | Diaspora guide: find your home zone (status, weather, places), countdown to landing in the Ethiopian calendar, Yellow Card, money, investing, a 7-day language plan for children, Irreecha |
-| Apps | `apps.html` | Every app to download (mobile money, banks, rides, delivery, travel, phone, messaging, maps, shopping, government) with Google Play and App Store links, a starter pack with progress, search and filters |
+| Apps | `apps.html` | An “I want to…” picker (ride, pay, send money home, food, coach, flight, train, data, maps, translate), a phone home screen that lights up as you tick apps, the emergency numbers as a contact file, and every app to download (mobile money, banks, rides, delivery, travel, phone, messaging, maps, shopping, government) with Google Play and App Store links, a starter pack with progress, search and filters |
 | Tours and vlogs | `tours.html` | Tour operator finder (where, how long, budget, sort), trips with prices, compare up to three operators; a film explorer with a map of where each video was made, a player and a places-explored tracker |
 | Music | `music.html` | Oromo artists with links to listen (from `data/music.json`) |
 | Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |

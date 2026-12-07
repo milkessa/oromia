@@ -95,8 +95,8 @@
       section('Maallaqa · Money', 'Money, the legal way', [el('div', { class: 'grid-cards' }, [
         card('Send through banks and licensed services', 'Exchange money only at banks and licensed bureaus; street exchange is illegal. The National Bank of Ethiopia relaxed its foreign-exchange rules in 2024 and again in 2026.', 'https://nbe.gov.et/nbe%5Fnews/public-notice-notice-on-relaxation-of-foreign-exchange-directives-fxd-01-2024/', 'National Bank of Ethiopia notice'),
         card('Diaspora accounts', 'Ethiopian banks offer foreign-currency accounts for the diaspora under National Bank directives. Ask your bank which account fits you and what you need to open it.', 'https://nbe.gov.et/files/fxd-69-2021diaspora-account-amendment/', 'National Bank directive'),
-        card('Mobile money', 'telebirr and M-PESA need a local SIM registered with your passport. Handy for minibus fares, family and markets.', 'travel.html', 'Getting around')
-      ])], 'light'),
+        card('Mobile money', 'telebirr and M-PESA need a local SIM registered with your passport. Handy for minibus fares, family and markets.', 'apps.html', 'All the apps')
+      ]), el('h3', { class: 'display', style: { fontSize: '22px', margin: '28px 0 0' }, text: 'Apps for sending and spending' }), O.appStrip(['telebirr-remit', 'telebirr', 'mpesa', 'coop', 'oroodigital', 'siinqee', 'cbe'])], 'light'),
       section('Invastimantii · Investing', 'Building something at home', [el('div', { class: 'grid-cards' }, [
         card('Invest Oromia', 'The region’s investment office: the rules, the sectors and how to apply for land or a licence.', 'https://investinoromia.et/', 'investinoromia.et'),
         card('As a Yellow Card holder', 'You invest as a domestic investor, with the same rights.', 'https://en.wikipedia.org/wiki/Ethiopian_Origin_ID_Card'),

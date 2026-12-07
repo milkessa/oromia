@@ -417,10 +417,47 @@
     return b;
   }
 
+
+  /* ---------- App download links ----------
+   * appStrip(['ride','feres']) gives a row of apps from data/apps.json with Google Play / App Store links,
+   * the store for this phone first. Used on Getting around, Coming home, city pages and the checklist. */
+  let appsPromise = null;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(navigator.userAgent);
+  function getApps() { return appsPromise || (appsPromise = loadJSON('data/apps.json')); }
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8 1 .6l15.6-8.9c.5-.3.5-.9 0-1.2L5 2.2c-.5-.2-1 .1-1 .6z" fill="currentColor"/></svg>';
+  const APPLE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4.1zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"/></svg>';
+  function appTile(a, cats) {
+    if (a.icon) return el('img', { class: 'app-icon', src: a.icon, alt: '' });
+    const c = cats && cats[a.cat];
+    return el('span', { class: 'app-icon mono', style: '--c:' + (c ? c.color : '#46392B'), 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
+  }
+  function appStrip(ids, opts) {
+    opts = opts || {};
+    const box = el('div', { class: 'app-strip' + (opts.compact ? ' compact' : '') });
+    getApps().then(d => {
+      const cats = {}; d.categories.forEach(c => { cats[c.id] = c; });
+      const list = ids.map(id => d.apps.find(a => a.id === id)).filter(Boolean);
+      box.replaceChildren(...list.map(a => {
+        const links = [];
+        const gp = a.android && el('a', { class: 'mini-store', href: a.android, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on Google Play', html: PLAY_SVG + '<span>Android</span>' });
+        const as = a.ios && el('a', { class: 'mini-store', href: a.ios, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on the App Store', html: APPLE_SVG + '<span>iPhone</span>' });
+        if (isIOS) { if (as) links.push(as); if (gp && !opts.onlyMine) links.push(gp); }
+        else if (isAndroid) { if (gp) links.push(gp); if (as && !opts.onlyMine) links.push(as); }
+        else { if (gp) links.push(gp); if (as) links.push(as); }
+        return el('div', { class: 'strip-app' }, [
+          appTile(a, cats),
+          el('div', { class: 'strip-body' }, [el('a', { class: 'strip-name', href: 'apps.html#app-' + a.id, text: a.name }), el('div', { class: 'strip-links' }, links)])
+        ]);
+      }));
+    }).catch(() => box.remove());
+    return box;
+  }
+
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, appStrip, appTile, getApps,
     onLang(fn) { listeners.push(fn); }
   };
 })();

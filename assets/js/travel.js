@@ -48,13 +48,52 @@
           el('div', { class: 'route-km' }, [el('b', { text: c.km ? String(c.km) : '–' }), el('span', { text: 'km by road, approx.' })])
         ]),
         el('div', { class: 'route-line', 'aria-hidden': 'true' }, [el('span', { class: 'dot a' }), el('span', { class: 'track' }), el('span', { class: 'dot b' })]),
-        el('div', { class: 'route-options' }, options(c).map(([t, d], i) => el('div', { class: 'route-opt', style: { animationDelay: i * 80 + 'ms' } }, [el('strong', { text: t }), el('span', { text: d })]))),
+        el('div', { class: 'route-options' }, options(c).map(([t, d], i) => el('div', { class: 'route-opt', style: { animationDelay: i * 80 + 'ms' } }, [el('strong', { text: t }), el('span', { text: d }), ROUTE_APPS[t] ? O.appStrip(ROUTE_APPS[t], { compact: true, onlyMine: true }) : null].filter(Boolean)))),
         z && z.advisory ? el('p', { class: 'flag-warn', style: { fontSize: '14px' }, text: '▲ ' + z.name + ' zone is on a travel advisory list. Check road conditions locally before you go.' }) : null,
         el('a', { class: 'btn btn-paper', href: 'city.html?c=' + c.id, text: c.name + ' city guide →', style: { alignSelf: 'flex-start' } })
       ].filter(Boolean));
     };
     paint();
     return el('section', { class: 'reveal' }, [tabs, panel]);
+  }
+
+  const ROUTE_APPS = { 'Get around': ['ride', 'feres', 'yango'], 'Fly': ['ethiopian'], 'Coach': ['mengedegna', 'guzo'], 'Minibus or ride': ['ride', 'feres', 'yango'], 'Train': ['edr'] };
+  const WAY_APPS = { 'Ride apps': ['ride', 'feres', 'yango'] };
+
+  /* Your journey, app by app: from the plane to the road out of town. */
+  const JOURNEY = [
+    ['Land at Bole', 'Buy a SIM at the airport with your passport, then top up data.', ['myethiotel', 'mpesa']],
+    ['Set up money', 'Register mobile money on your new number: most shops, taxis and tickets take it.', ['telebirr', 'cbebirr']],
+    ['Ride to your hotel', 'Order a car with the price shown before you go. Never take an off-app fare.', ['ride', 'feres', 'yango']],
+    ['Eat in', 'Too tired to go out? Restaurants deliver across Finfinnee.', ['beu', 'deliveraddis', 'zmall']],
+    ['Head out of town', 'Coaches leave at dawn; the train runs east; flights reach Jimma, Robe and Nekemte.', ['mengedegna', 'edr', 'ethiopian']],
+    ['Find your way', 'Download Oromia in Google Maps for offline use: signal drops between towns. Translate reads Afaan Oromoo signs.', ['maps', 'translate', 'telegram']]
+  ];
+  function journey() {
+    let step = O.store.get('oromia.journeyStep', 0);
+    const rail = el('ol', { class: 'journey-rail', role: 'tablist', 'aria-label': 'Journey steps' });
+    const panel = el('div', { class: 'journey-panel', 'aria-live': 'polite' });
+    const paint = () => {
+      O.store.set('oromia.journeyStep', step);
+      rail.replaceChildren(...JOURNEY.map(([t], i) => el('li', {}, [el('button', { class: 'journey-stop' + (i < step ? ' done' : '') + (i === step ? ' on' : ''), role: 'tab', 'aria-selected': String(i === step), onclick: () => { step = i; paint(); } }, [el('span', { class: 'journey-n', text: String(i + 1) }), el('span', { class: 'journey-t', text: t })])])));
+      const [t, d, apps] = JOURNEY[step];
+      panel.replaceChildren(
+        el('p', { class: 'journey-step', text: 'Step ' + (step + 1) + ' of ' + JOURNEY.length }),
+        el('h3', { text: t }),
+        el('p', { text: d }),
+        O.appStrip(apps),
+        el('div', { class: 'row', style: { marginTop: '16px' } }, [
+          step > 0 ? el('button', { class: 'btn btn-line', onclick: () => { step--; paint(); } }, ['← Back']) : null,
+          step < JOURNEY.length - 1 ? el('button', { class: 'btn btn-red', onclick: () => { step++; paint(); } }, ['Next step →']) : el('a', { class: 'btn btn-red', href: 'apps.html', text: 'See every app →' })
+        ].filter(Boolean))
+      );
+    };
+    paint();
+    return el('section', { class: 'reveal', style: { marginTop: '64px' } }, [
+      el('p', { class: 'kicker', text: 'Appiiwwan karaa · Apps for the road' }),
+      el('h2', { class: 'section-title', text: 'Your journey, app by app' }),
+      el('div', { class: 'journey' }, [rail, panel])
+    ]);
   }
 
   const CITY_WAYS = [
@@ -78,10 +117,11 @@
         el('p', { text: 'Every journey starts in Finfinnee. Pick a city to see how to get there.' })
       ]),
       cities.length ? picker(cities, zones) : el('p', { class: 'empty', text: 'Cities could not load.' }),
+      journey(),
       el('section', { class: 'reveal', style: { marginTop: '64px' } }, [
         el('p', { class: 'kicker', text: 'Finfinnee keessa · In the city' }),
         el('h2', { class: 'section-title', text: 'Moving around Finfinnee' }),
-        el('div', { class: 'grid-cards' }, CITY_WAYS.map(([t, d]) => el('div', { class: 'card' }, [el('h3', { text: t }), el('p', { text: d })]))),
+        el('div', { class: 'grid-cards' }, CITY_WAYS.map(([t, d]) => el('div', { class: 'card' }, [el('h3', { text: t }), el('p', { text: d }), WAY_APPS[t] ? O.appStrip(WAY_APPS[t]) : null].filter(Boolean)))),
         el('div', { class: 'tips' }, [el('h3', { text: 'Ride safely' }), el('ul', {}, TIPS.map(t => el('li', { text: t })))])
       ]),
       el('section', { class: 'reveal', style: { marginTop: '64px' } }, [
@@ -89,9 +129,9 @@
         el('h2', { class: 'section-title', text: 'Across Oromia and beyond' }),
         el('div', { class: 'grid-cards' }, [
           el('div', { class: 'card' }, [el('h3', { text: 'Fly' }), el('p', { text: 'Ethiopian Airlines serves Jimma, Bale Robe and Nekemte (Gudina Tumsa Airport) in Oromia, with newer airports opening across the region.' }),
-            el('ul', { class: 'mini' }, OTHER_AIRPORTS.map(([n, d]) => el('li', {}, [el('strong', { text: n }), ' · ' + d])))]),
-          el('div', { class: 'card' }, [el('h3', { text: 'Coach' }), el('p', { text: 'Selam Bus, Sky Bus and Golden Bus link Finfinnee with most cities. Book in the Mengedegna app or at mengedegna.com (telebirr, M-PESA, local banks or PayPal), or at the operator’s office.' })]),
-          el('div', { class: 'card' }, [el('h3', { text: 'Train' }), el('p', { text: 'The Ethio-Djibouti railway leaves Furi-Lebu station every other day for Dire Dawa (overnight) and Djibouti. Book at the station with your passport, or at bookingedr.et with telebirr.' })]),
+            el('ul', { class: 'mini' }, OTHER_AIRPORTS.map(([n, d]) => el('li', {}, [el('strong', { text: n }), ' · ' + d]))), O.appStrip(['ethiopian'])]),
+          el('div', { class: 'card' }, [el('h3', { text: 'Coach' }), el('p', { text: 'Selam Bus, Sky Bus and Golden Bus link Finfinnee with most cities. Book in the Mengedegna app or at mengedegna.com (telebirr, M-PESA, local banks or PayPal), or at the operator’s office.' }), O.appStrip(['mengedegna', 'guzo'])]),
+          el('div', { class: 'card' }, [el('h3', { text: 'Train' }), el('p', { text: 'The Ethio-Djibouti railway leaves Furi-Lebu station every other day for Dire Dawa (overnight) and Djibouti. Book at the station with your passport, or at bookingedr.et with telebirr.' }), O.appStrip(['edr'])]),
           el('div', { class: 'card' }, [el('h3', { text: 'Car with driver' }), el('p', { text: 'Hire through a hotel or licensed tour operator. Self-drive is possible with an International Driving Permit and your home licence.' })])
         ])
       ]),

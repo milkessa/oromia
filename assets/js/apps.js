@@ -49,6 +49,91 @@
     ]);
   }
 
+
+  /* ---------- I want to… ---------- */
+  const TASKS = [
+    ['ride', 'Get a ride', 'M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7a2 2 0 0 0-1.9 1.4zM7 17v2M17 17v2M7.5 14h.01M16.5 14h.01', ['ride', 'feres', 'yango'], 'The fare is shown before you book. Check the plate and driver’s name before you get in.'],
+    ['pay', 'Pay in a shop', 'M3 7h18v10H3zM3 10h18M7 14h3', ['telebirr', 'mpesa', 'cbebirr'], 'Most shops show a telebirr or M-PESA QR code at the till. Scan it, check the name, then pay.'],
+    ['home', 'Send money home', 'M4 11l8-6 8 6M6 10v9h12v-9M12 19v-5', ['telebirr-remit', 'coop', 'oroodigital'], 'From abroad, send to a family member’s telebirr wallet or bank account through official channels only.'],
+    ['food', 'Order food', 'M6 3v8M9 3v8M6 7h3M7.5 11v10M15 3c-2 2-2 6 0 8v10', ['beu', 'deliveraddis', 'zmall'], 'Delivery covers most of Finfinnee. Pay by mobile money or cash on arrival.'],
+    ['bus', 'Book a coach', 'M5 4h14v12H5zM5 11h14M8 19v-3M16 19v-3M8 14h.01M16 14h.01', ['mengedegna', 'guzo'], 'Coaches leave at dawn and don’t run at night. Book a day ahead.'],
+    ['fly', 'Catch a flight', 'M2 16l20-6-3-2-7 2-5-5-2 1 3 5-4 1-2-2-1 1z', ['ethiopian'], 'Check in on the app and keep your boarding pass on the phone. Domestic flights reach Jimma, Robe and Nekemte.'],
+    ['train', 'Take the train', 'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M8 21l2-4M16 21l-2-4', ['edr'], 'The Ethio-Djibouti train leaves Furi-Lebu for Bishooftuu, Adama and Dire Dawa. Bring your passport.'],
+    ['data', 'Top up data', 'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01', ['myethiotel', 'mpesa', 'telebirr'], 'Buy a data bundle in the app: far cheaper than paying by the megabyte.'],
+    ['map', 'Find my way offline', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14', ['maps'], 'In Google Maps, search Oromia, tap your profile, then Offline maps, and download the area before you leave Wi-Fi.'],
+    ['talk', 'Read a sign or chat', 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5', ['translate', 'telegram', 'whatsapp'], 'Translate works with Afaan Oromoo and Amharic, including through your camera. Most businesses answer on Telegram.']
+  ];
+  function taskPicker() {
+    let pick = O.store.get('oromia.appTask', 'ride');
+    if (!TASKS.some(t => t[0] === pick)) pick = 'ride';
+    const grid = el('div', { class: 'tasks', role: 'tablist', 'aria-label': 'What do you want to do?' });
+    const out = el('div', { class: 'task-answer', 'aria-live': 'polite' });
+    const paint = () => {
+      O.store.set('oromia.appTask', pick);
+      grid.replaceChildren(...TASKS.map(([id, label, path]) => el('button', { class: 'task', role: 'tab', 'aria-selected': String(id === pick), onclick: () => { pick = id; paint(); } }, [
+        el('span', { class: 'task-ico', 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" width="28" height="28"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' }),
+        el('span', { text: label })
+      ])));
+      const t = TASKS.find(x => x[0] === pick);
+      out.replaceChildren(
+        el('p', { class: 'task-q', text: 'To ' + t[1].toLowerCase() + ', you need:' }),
+        O.appStrip(t[3]),
+        el('p', { class: 'task-tip' }, [el('strong', { text: 'Tip: ' }), t[4]])
+      );
+    };
+    paint();
+    return el('div', { class: 'task-box' }, [grid, out]);
+  }
+
+  /* ---------- Phone home screen ---------- */
+  function phone() {
+    const box = el('div', { class: 'phone', role: 'img', 'aria-label': 'Your phone home screen with the starter pack apps' });
+    const paint = () => {
+      const t = O.ethiopian.time();
+      const n = O.ethiopian.now();
+      const pack = data.apps.filter(a => a.essential);
+      const mine = data.apps.filter(a => !a.essential && have().includes(a.id));
+      const icon = a => {
+        const got = have().includes(a.id);
+        const href = got ? '#app-' + a.id : (device === 'ios' ? a.ios : a.android) || a.android || a.ios;
+        return el('a', { class: 'phone-app' + (got ? ' got' : ''), href, target: got ? null : '_blank', rel: got ? null : 'noopener', title: got ? a.name : 'Download ' + a.name, tabindex: '-1' }, [
+          tile(a), got ? null : el('span', { class: 'dl', 'aria-hidden': 'true', text: '↓' }), el('span', { class: 'phone-label', text: a.name.replace(/^My /, '').split(' ')[0] })
+        ]);
+      };
+      box.replaceChildren(el('div', { class: 'phone-screen' }, [
+        el('div', { class: 'phone-status' }, [el('span', { text: String(n.h).padStart(2, '0') + ':' + String(n.min).padStart(2, '0') }), el('span', { class: 'notch' }), el('span', { text: '4G ▮▮▮' })]),
+        el('div', { class: 'phone-clock' }, [
+          el('strong', { text: t.hour + ':' + String(t.minute).padStart(2, '0') }),
+          el('span', { text: 'sa’aatii ' + t.part.om + ' · Ethiopian time' })
+        ]),
+        el('div', { class: 'phone-grid' }, pack.concat(mine).slice(0, 16).map(icon)),
+        el('p', { class: 'phone-hint', text: have().length ? 'Ticked apps light up. Tap a faded one to download it.' : 'Tap an app to download it, then tick it below.' })
+      ]));
+    };
+    paint();
+    phone.paint = paint;
+    setInterval(paint, 30000);
+    return box;
+  }
+
+  /* ---------- Save emergency numbers as a contact ---------- */
+  function saveSOS() {
+    const vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Emergency;Ethiopia;;;', 'FN:Ethiopia emergency', 'ORG:oromia.et', 'TEL;TYPE=voice;TYPE=pref:991', 'TEL;TYPE=voice:907', 'NOTE:Police 991 · Ambulance 907', 'END:VCARD'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+    return el('a', { class: 'btn btn-red', href: url, download: 'ethiopia-emergency.vcf', text: 'Save 991 and 907 to my contacts' });
+  }
+  function shareBtn() {
+    const b = el('button', { class: 'btn btn-line', type: 'button' }, ['Send this list to my phone']);
+    b.addEventListener('click', async () => {
+      const url = location.href.split('#')[0];
+      try {
+        if (navigator.share) await navigator.share({ title: 'Apps for Oromia', url });
+        else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; }
+      } catch (e) { /* closed the share sheet */ }
+    });
+    return b;
+  }
+
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return data.apps.filter(a =>
@@ -58,6 +143,7 @@
   }
 
   function render() {
+    if (phone.paint) phone.paint();
     const list = filtered();
     const pack = data.apps.filter(a => a.essential);
     const got = pack.filter(a => have().includes(a.id)).length;
@@ -96,14 +182,21 @@
         el('h1', { text: 'Your phone, ready for Oromia' }),
         el('p', { text: 'Mobile money, banks, rides, food delivery, flights, buses and the rest: every app worth having in Finfinnee and across Oromia, with a download link for your phone.' })
       ])]),
-      el('section', { class: 'section deep' }, [el('div', { class: 'wrap' }, [
+      el('section', { class: 'section' }, [el('div', { class: 'wrap' }, [
+        el('p', { class: 'kicker', text: 'Maal barbaadda? · I want to…' }),
+        el('h2', { class: 'section-title', text: 'What do you need to do?' }),
+        taskPicker()
+      ])]),
+      el('section', { class: 'section deep' }, [el('div', { class: 'wrap starter-wrap' }, [
+        phone(),
         el('div', { class: 'starter' }, [
           el('div', { class: 'pack-ring', id: 'pack-ring', role: 'img', 'aria-label': 'Starter pack progress' }, [el('strong', { id: 'pack-num' }), el('small', { text: 'installed' })]),
           el('div', { class: 'pack-body' }, [
             el('p', { class: 'kicker', text: 'Qophii · Starter pack' }),
             el('h2', { class: 'pack-title', text: 'Install these before you land' }),
             el('p', { class: 'note', text: 'Tick each app as you install it; your ticks stay on this device. Most need an Ethiopian SIM, which you can buy at the airport with your passport.' }),
-            el('div', { class: 'pack-list', id: 'pack-list' })
+            el('div', { class: 'pack-list', id: 'pack-list' }),
+            el('div', { class: 'row', style: { marginTop: '18px' } }, [saveSOS(), shareBtn()])
           ])
         ])
       ])]),
