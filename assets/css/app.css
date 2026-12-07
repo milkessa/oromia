@@ -2229,3 +2229,29 @@ body, p, li, span, a, button { letter-spacing: normal; }
 .app-icon.mono.has-img { background: var(--surface) !important; box-shadow: 0 0 0 1px var(--line) !important; }
 .app-icon.mono.has-img > img { opacity: 1; }
 .app-icon.mono.has-img > .mono-t { visibility: hidden; }
+
+/* Home trip: the gist, not every day */
+.trip-plan { display: block !important; }
+.tp-card { display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.tp-head .tp-big { margin: 0; }
+.tp-sub { margin: 0; color: var(--muted); font-size: 15px; }
+.tp-route { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 0; }
+.tp-route li { position: relative; display: grid; grid-template-columns: auto; gap: 2px; padding: 22px 28px 0 0; min-width: 0; }
+.tp-route li::before { content: ''; position: absolute; left: 6px; right: 0; top: 6px; height: 2px; background: var(--line-2); }
+.tp-route li:last-child::before { display: none; }
+.tp-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--green-600); box-shadow: 0 0 0 4px var(--green-100); }
+.tp-route li:first-child .tp-dot { background: var(--ink); box-shadow: 0 0 0 4px var(--surface-2); }
+.tp-route strong { font-size: 16px; font-weight: 700; }
+.tp-route small { font-size: 13.5px; color: var(--muted); }
+.tp-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.tp-high ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-high li { padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.tp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 600px) {
+  .tp-route { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 3vw, 32px)); padding-inline: clamp(20px, 3vw, 32px); }
+  .tp-route li { flex: 0 0 auto; padding-right: 22px; }
+  .tp-actions .btn { flex: 1 1 100%; }
+}
+.trip-tab[aria-selected="true"] strong::after { background: var(--green-600) !important; }
+

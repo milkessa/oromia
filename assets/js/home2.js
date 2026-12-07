@@ -394,8 +394,8 @@
   async function tripSection() {
     if (!$('trip-tabs')) return;
     let circuits = [], zoneAdv = {};
-    let pnames = {};
-    try { const [c, z, pl] = await Promise.all([O.loadJSON('data/circuits.json'), O.loadJSON('data/zones.json'), O.loadJSON('data/places.json')]); circuits = c.circuits; z.zones.forEach(x => { zoneAdv[x.id] = x.advisory; }); pl.places.forEach(x => { pnames[x.id] = x.name; }); }
+    let cnames = {};
+    try { const [c, z, ci] = await Promise.all([O.loadJSON('data/circuits.json'), O.loadJSON('data/zones.json'), O.loadJSON('data/cities.json')]); circuits = c.circuits; z.zones.forEach(x => { zoneAdv[x.id] = x.advisory; }); ci.cities.forEach(x => { cnames[x.id] = x.name; }); }
     catch (e) { $('trip-plan').replaceChildren(el('p', { class: 'empty', text: 'Trip ideas could not load. Try the planner instead.' }), el('a', { class: 'btn btn-red', href: 'plan.html', text: 'Open the planner' })); return; }
     let pick = O.store.get('oromia.tripLen', 3);
     const paint = () => {
@@ -403,21 +403,27 @@
       $('trip-tabs').replaceChildren(...LENGTHS.map(([d, label, hint]) => el('button', { class: 'trip-tab', role: 'tab', 'aria-selected': String(d === pick), onclick: () => { pick = d; paint(); } }, [el('strong', { text: label }), el('small', { text: hint })])));
       const plan = tripPlan(pick, circuits, zoneAdv);
       const away = plan.filter(p => p.circuit && p.circuit.id && p.circuit.id !== 'city').length;
-      $('trip-plan').replaceChildren(
-        el('div', { class: 'tp-summary' }, [
+      // The gist, not every day: the towns you stay in, in order, with how many days each, and a few highlights.
+      const legs = [];
+      plan.forEach(d => { const c = d.city || 'finfinnee', last = legs[legs.length - 1]; if (last && last.city === c) last.days++; else legs.push({ city: c, days: 1 }); });
+      const highlights = [...new Set(plan.filter(d => d.circuit && d.circuit.id && d.circuit.id !== 'city' && !/^Drive|^Fly|^Return|^Back/i.test(d.title)).map(d => d.title))].slice(0, 3);
+      const href = 'plan.html#' + new URLSearchParams({ d: pick, i: [...ALL_TAGS].join(','), s: '1' }).toString();
+      $('trip-plan').replaceChildren(el('div', { class: 'tp-card' }, [
+        el('div', { class: 'tp-head' }, [
           el('p', { class: 'tp-big' }, [el('strong', { text: String(pick) }), ' ' + (pick === 1 ? 'day' : 'days')]),
-          el('ul', { class: 'tp-facts' }, [
-            el('li', { text: (pick - away) + ' in Finfinnee' }), el('li', { text: away + ' out in Oromia' }),
-            el('li', { text: 'Avoids zones under travel advisories' })
-          ]),
-          el('a', { class: 'btn btn-red', href: 'plan.html#' + new URLSearchParams({ d: pick, i: [...ALL_TAGS].join(','), s: '1' }).toString(), text: 'Open and adjust this plan →' }),
-          el('a', { class: 'tb-more', href: 'travel.html', text: 'How to get around →' })
+          el('p', { class: 'tp-sub', text: (pick - away) + ' in Finfinnee · ' + away + ' out in Oromia · avoids zones under travel advisories' })
         ]),
-        el('ol', { class: 'tp-days-list' }, plan.map((d, i) => el('li', {}, [
-          el('span', { class: 'tp-n', text: 'Day ' + (i + 1) }),
-          el('div', {}, [el('strong', { text: d.title }), d.stops && d.stops.length ? el('small', { text: d.stops.map(x => pnames[x] || x).join(' · ') }) : null])
-        ])))
-      );
+        el('ol', { class: 'tp-route', 'aria-label': 'Where you stay' }, legs.map(l => el('li', {}, [
+          el('span', { class: 'tp-dot', 'aria-hidden': 'true' }),
+          el('strong', { text: cnames[l.city] || l.city }),
+          el('small', { text: l.days + (l.days === 1 ? ' day' : ' days') })
+        ]))),
+        highlights.length ? el('div', { class: 'tp-high' }, [el('p', { class: 'tp-label', text: 'Highlights' }), el('ul', {}, highlights.map(h => el('li', { text: h })))]) : null,
+        el('div', { class: 'tp-actions' }, [
+          el('a', { class: 'btn btn-red', href, text: 'See the day-by-day plan →' }),
+          el('a', { class: 'btn btn-line', href: 'travel.html', text: 'How to get around' })
+        ])
+      ].filter(Boolean)));
     };
     paint();
   }
