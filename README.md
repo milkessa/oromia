@@ -1,6 +1,6 @@
 # oromia.et — Little Oromia
 
-All of Oromia in one place: places to visit, the four seasons, Gadaa and culture, Afaan Oromoo, a map of every zone, and a directory of important addresses in Finfinnee and across the region. Built with the Visit Oromia team.
+All of Oromia in one place: places to visit, the four seasons, Gadaa and culture, Afaan Oromoo, a map of every zone, and a directory of important addresses in Finfinnee and across the region.
 
 The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves the files as they are, so anyone on the team can edit content straight on GitHub.
 

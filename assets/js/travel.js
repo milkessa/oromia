@@ -136,8 +136,6 @@
         ])
       ]),
       el('p', { class: 'note', style: { marginTop: '28px' } }, ['Sources: ',
-        el('a', { href: 'https://guide.et/getting-around', text: 'guide.et: getting around' }), ' · ',
-        el('a', { href: 'https://guide.et/beyond-addis', text: 'guide.et: beyond Addis' }), ' · ',
         el('a', { href: 'https://corporate.ethiopianairlines.com/Press-release-open-page/ethiopian-airlines-to-inaugurate-three-new-domestic-airports-and-commence-new-passenger-services', text: 'Ethiopian Airlines' }), ' · ',
         el('a', { href: 'https://www.ena.et/web/eng/w/eng_4614443', text: 'ENA: Nekemte flights' }),
         '. Fares and schedules change: check before you travel.'])

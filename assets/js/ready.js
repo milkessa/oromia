@@ -85,7 +85,7 @@
         ]),
         el('ul', { class: 'checklist' }, items)
       ]),
-      el('p', { class: 'note', style: { marginTop: '24px' } }, ['Sources: ', el('a', { href: 'https://guide.et/evisa', text: 'guide.et: e-visa' }), ' · ',
+      el('p', { class: 'note', style: { marginTop: '24px' } }, ['Sources: ', el('a', { href: 'https://www.evisa.gov.et', text: 'Ethiopia e-visa (official)' }), ' · ',
         el('a', { href: 'https://en.wikipedia.org/wiki/Ethiopian_Origin_ID_Card', text: 'Ethiopian Origin ID Card' }), '. Rules change: confirm fees and requirements on the official sites.'])
     ]));
   }
