@@ -1,10 +1,12 @@
 /* Place page: one page template filled from data/places.json, chosen by ?p=<id>. */
 (function () {
   const { el, loadJSON } = window.Oromia;
-  const todo = text => el('span', { class: 'todo', text: text || 'to be confirmed' });
+  let cur = null; // the place being shown, so each gap can ask for exactly what is missing
+  const todo = (text, field) => el('span', { class: 'todo-wrap' }, [el('span', { class: 'todo', text: text || 'to be confirmed' }), ' ', window.Oromia.tellUs({ type: 'place', item: cur ? cur.name : '', missing: field || '' }, 'Tell us')]);
   const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   function render(p, zone, all, advisory) {
+    cur = p;
     document.title = p.name + ' · oromia.et';
     const byId = id => all.find(x => x.id === id);
     const safe = zone && !zone.advisory;
@@ -19,7 +21,7 @@
       ])
     ]) : null;
 
-    const heroBox = el('div', { class: 'place-hero' }, [el('p', { class: 'photo-wait', style: { margin: 0, fontSize: '13px' }, text: 'Photo to come from the Visit Oromia library' })]);
+    const heroBox = el('div', { class: 'place-hero' }, [el('p', { class: 'photo-wait', style: { margin: 0, fontSize: '13px' } }, ['No photo yet. ', window.Oromia.tellUs({ type: 'photo', item: p.name, missing: 'a photo' }, 'Share yours')])]);
     window.Oromia.heroPhoto(heroBox, p).then(ok => { if (ok) { const w = heroBox.querySelector('.photo-wait'); if (w) w.remove(); } });
     main.replaceChildren(
       el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [
@@ -39,17 +41,17 @@
         ])
       ]),
       el('dl', { class: 'facts' }, [
-        el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo()])]),
-        el('div', {}, [el('dt', { text: 'Entry fee' }), el('dd', {}, [p.fee || todo()])]),
-        el('div', {}, [el('dt', { text: 'Best season' }), el('dd', {}, [p.season || todo()])]),
+        el('div', {}, [el('dt', { text: 'From Finfinnee' }), el('dd', {}, [p.distance || todo('', 'distance from Finfinnee')])]),
+        el('div', {}, [el('dt', { text: 'Entry fee' }), el('dd', {}, [p.fee || todo('', 'entry fee')])]),
+        el('div', {}, [el('dt', { text: 'Best season' }), el('dd', {}, [p.season || todo('', 'best season')])]),
         el('div', {}, [el('dt', { text: 'Safety' }), el('dd', { text: zone ? (safe ? 'Check locally' : 'Advisory') : '—', style: { color: safe ? '#1D5A3B' : '#6F1F14' } })])
       ]),
       el('div', { class: 'place-body' }, [
         el('div', { class: 'place-main' }, [
-          el('section', {}, [el('h2', { text: 'Why go' }), el('p', {}, [p.summary || todo('A local writer is preparing this description.')])]),
+          el('section', {}, [el('h2', { text: 'Why go' }), el('p', {}, [p.summary || todo('A local writer is preparing this description.', 'a description')])]),
           tour,
           el('section', {}, [el('h2', { text: 'Getting there' }),
-            p.getThere && p.getThere.length ? el('ol', {}, p.getThere.map(s => el('li', { text: s }))) : el('p', {}, [todo('Routes, travel times and road status are being added.')])]),
+            p.getThere && p.getThere.length ? el('ol', {}, p.getThere.map(s => el('li', { text: s }))) : el('p', {}, [todo('Routes, travel times and road status are being added.', 'how to get there')])]),
           el('section', {}, [el('h2', { text: 'Where to stay' }),
             p.stay && p.stay.length ? el('ul', {}, p.stay.map(s => el('li', {}, [el('a', { href: 'directory.html?q=' + encodeURIComponent(s), text: s })]))) : el('p', {}, [todo('Places to stay are being added.')])])
         ]),

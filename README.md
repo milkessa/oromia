@@ -29,7 +29,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Apps | `apps.html` | An “I want to…” picker (ride, pay, send money home, food, coach, flight, train, data, maps, translate), a phone home screen that lights up as you tick apps, the emergency numbers as a contact file, and every app to download (mobile money, banks, rides, delivery, travel, phone, messaging, maps, shopping, government) with Google Play and App Store links, a starter pack with progress, search and filters |
 | Tours and vlogs | `tours.html` | Tour operator finder (where, how long, budget, sort), trips with prices, compare up to three operators; a film explorer with a map of where each video was made, a player and a places-explored tracker |
 | Music | `music.html` | A full music player (play/pause, next, shuffle, repeat, seek, volume, track list, a mini bar that follows you down the page) playing songs from YouTube's official player; plus artists (`data/songs.json`, `data/music.json`) |
-| Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |
+| Contribute | `contribute.html` | Most-wanted board worked out from the data, a completeness score, three missions (translator, voice, local guide), an in-browser voice recorder, a suggestion form pre-filled from the page it was opened on, badges, guidelines and a thank-you wall |
+| Review translations | `review.html` | Native speakers mark each draft line correct or suggest a fix, then send the whole review |
 | About | `about.html` | How we keep it accurate, privacy, credits and licences |
 | Not found | `404.html` | Shown by GitHub Pages for any wrong address |
 
@@ -106,3 +107,17 @@ Then open http://localhost:8000.
 ## Credits
 
 Map data © OpenStreetMap contributors. Zone outlines: geoBoundaries (ODbL). Map library: Leaflet 1.9.4 (BSD-2-Clause), loaded from cdnjs with a local copy in `assets/vendor/leaflet` as a fallback.
+
+## Contributions (Tally setup, 10 minutes)
+
+Every gap on the site has a small **“Know this? Tell us”** link that opens the Contribute page already filled in with what is missing. To receive suggestions without anyone needing a GitHub account:
+
+1. Create a free account at [tally.so](https://tally.so) and a new form called “oromia.et suggestions”.
+2. Add these **hidden fields** (Tally: type `/hidden`): `type`, `item`, `missing`, `page`, `details`, `name`, `listme`.
+3. Add visible questions: a **long answer** (“Anything to add?”), a **file upload** (photos and voice recordings), and an optional **email** for follow-up.
+4. Turn on email notifications (Settings → Notifications) and, if you like, connect a Google Sheet.
+5. Publish, copy the form id (the part after `tally.so/r/`) and paste it into `tally_form` in `data/contribute.json`.
+
+From then on every suggestion opens your Tally form with the hidden fields filled in. Until `tally_form` is set, suggestions open as a pre-filled GitHub issue or can be copied. Add a Telegram group link or an email address to `telegram` / `email` to show those buttons too.
+
+**Reviewing:** check each suggestion, update the right data file, and set `checked` to today's date. If the person ticked “Thank me by name”, add them to `contributors` in `data/contribute.json`: `{ "name": "…", "city": "…", "helped": "Translations" }`.

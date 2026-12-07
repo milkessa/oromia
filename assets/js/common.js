@@ -453,10 +453,24 @@
     return box;
   }
 
+
+  /* ---------- "Tell us" links ----------
+   * tellUs({ type, item, missing, page }) gives a small link to the Contribute page, pre-filled with
+   * exactly what is missing, so people help right where the gap is. */
+  function tellHref(o) {
+    const q = new URLSearchParams();
+    Object.entries(o || {}).forEach(([k, v]) => { if (v) q.set(k, v); });
+    if (!q.has('page')) q.set('page', location.pathname.split('/').pop() + location.search);
+    return 'contribute.html?' + q.toString();
+  }
+  function tellUs(o, label) {
+    return el('a', { class: 'tell-us', href: tellHref(o), title: 'Know this? Tell us' }, [el('span', { 'aria-hidden': 'true', text: '＋ ' }), label || 'Know this? Tell us']);
+  }
+
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, appStrip, appTile, getApps,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, appStrip, appTile, getApps, tellUs, tellHref,
     onLang(fn) { listeners.push(fn); }
   };
 })();

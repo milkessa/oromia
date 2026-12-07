@@ -1,0 +1,7 @@
+{
+  "_howto": "Settings for the Contribute page. Create a free form at tally.so (see README: 'Contributions'), then paste its id (the part after tally.so/r/) into tally_form. Until then, suggestions open as a pre-filled GitHub issue or can be copied. 'contributors' is the public thank-you wall: add people only if they ticked 'list my name'.",
+  "tally_form": "",
+  "telegram": "",
+  "email": "",
+  "contributors": []
+}
