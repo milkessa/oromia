@@ -1,17 +1,21 @@
 /* Contribute: the most-wanted board (worked out from the data), three missions (translate, record, local guide),
  * a suggestion form pre-filled from wherever the visitor came from, badges, the thank-you wall and guidelines.
- * Suggestions go to the team's Tally form when data/contribute.json has one; otherwise GitHub, Telegram, email or copy. */
+ * Suggestions go to the team's Tally form when data/contribute.json has one; otherwise GitHub, Telegram, email or copy.
+ * Rewards in birr come from data/rewards.json. Payment details only go through the private form, Telegram or email,
+ * never into a public GitHub issue. */
 (function () {
   const O = window.Oromia;
   const { el } = O;
   const params = new URLSearchParams(location.search);
-  let cfg = {}, D = {};
+  let cfg = {}, D = {}, R = { rates: [], methods: [], rules: [] };
+  const rate = type => (R.rates.find(r => r.type === type) || {}).etb || 0;
+  const birr = n => n.toLocaleString('en-US') + ' ETB';
 
   const TYPES = [
     ['address', 'Fix or add an address', 'Name, city, street or landmark, phone, website, and how you know it is right.'],
     ['place', 'A place to visit', 'Name, zone, what makes it special, how to get there, best season, entry fee.'],
     ['photo', 'Share a photo', 'What it shows and who took it. You give permission to use it with credit.'],
-    ['translation', 'Improve a translation', 'Which words, and your better Afaan Oromoo or Amharic.'],
+    ['translation', 'Improve a translation', 'Which words, which language, and your better wording.'],
     ['voice', 'A voice recording', 'Which phrase or letter you recorded.'],
     ['proverb', 'A mammaaksa', 'The proverb in Afaan Oromoo, its meaning in English, and where it comes from.'],
     ['music', 'A song or film', 'The YouTube link, the artist or place, and whether it is the official upload.'],
@@ -20,7 +24,13 @@
   ];
   const BADGES = [[1, 'Jalqaba', 'First step'], [3, 'Gargaaraa', 'Helper'], [10, 'Hayyuu', 'Expert'], [25, 'Abbaa Gadaa', 'Pillar of the community']];
   const myCount = () => O.store.get('oromia.contribs', 0);
-  const bump = () => { O.store.set('oromia.contribs', myCount() + 1); drawBadges(); };
+  // Each send is remembered on this device, with the reward it could earn, so contributors can keep track.
+  const sent = () => O.store.get('oromia.sent', []);
+  const bump = o => {
+    O.store.set('oromia.contribs', myCount() + 1);
+    if (o) O.store.set('oromia.sent', sent().concat([{ type: o.type, item: o.item || '', date: new Date().toISOString().slice(0, 10), etb: o.reward ? rate(o.type) : 0, method: o.pay_method || '' }]).slice(-50));
+    drawBadges(); drawMine();
+  };
 
   /* ------------------------------------------------------------ sending */
   function send(o) {
@@ -32,11 +42,15 @@
       return 'Your suggestion is open in a new tab: add a photo or file there if you have one, then press Submit.';
     }
     const label = (TYPES.find(t => t[0] === o.type) || TYPES[0])[1];
-    const body = ['**Type:** ' + label, o.item ? '**About:** ' + o.item : '', o.missing ? '**Missing:** ' + o.missing : '', '', o.details || '', '', o.page ? '**Page:** ' + o.page : '', o.name ? '**From:** ' + o.name + (o.listme ? ' (happy to be thanked by name)' : '') : '', '_Sent from oromia.et_'].filter((x, i, a) => x || a[i - 1]).join('\n');
+    const method = (R.methods.find(m => m.id === o.pay_method) || {}).label;
+    const body = ['**Type:** ' + label, o.reward ? '**Reward requested:** ' + (method || 'yes') + ' (payment details shared privately with the team, not here)' : '', o.item ? '**About:** ' + o.item : '', o.missing ? '**Missing:** ' + o.missing : '', '', o.details || '', '', o.page ? '**Page:** ' + o.page : '', o.name ? '**From:** ' + o.name + (o.listme ? ' (happy to be thanked by name)' : '') : '', '_Sent from oromia.et_'].filter((x, i, a) => x || a[i - 1]).join('\n');
     window.open('https://github.com/milkessa/oromia/issues/new?title=' + encodeURIComponent('[' + o.type + '] ' + (o.item || o.details.slice(0, 60))) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
-    return 'Opened on GitHub. No account? Use “Copy” and send it to the team by email or Telegram.';
+    return o.reward
+      ? 'Opened on GitHub. For your privacy your payment details were left out; the team will ask for them if your contribution is accepted. Or use “Copy” and send everything by Telegram or email.'
+      : 'Opened on GitHub. No account? Use “Copy” and send it to the team by email or Telegram.';
   }
-  const plain = o => [o.item && 'About: ' + o.item, o.missing && 'Missing: ' + o.missing, o.details, o.page && 'Page: ' + o.page, o.name && 'From: ' + o.name].filter(Boolean).join('\n');
+  const plain = o => [o.item && 'About: ' + o.item, o.missing && 'Missing: ' + o.missing, o.details, o.page && 'Page: ' + o.page, o.name && 'From: ' + o.name,
+    o.reward && 'Reward: ' + ((R.methods.find(m => m.id === o.pay_method) || {}).label || '') + (o.pay_to ? ' · ' + o.pay_to : '')].filter(Boolean).join('\n');
 
   /* ------------------------------------------------------------ most wanted */
   function gaps() {
@@ -48,17 +62,17 @@
     const noPhoto = pl.filter(p => !p.photo && !p.wiki).length;
     const phrases = D.phrases.groups.flatMap(x => x.items);
     const unchecked = phrases.filter(p => !p.checked).length, noAudio = phrases.filter(p => !p.audio).length;
-    const trKeys = Object.keys(D.tr.om || {}).length + Object.keys(D.tr.am || {}).length;
+    const trKeys = Object.entries(D.tr).filter(([k]) => k !== '_howto').reduce((n, [, v]) => n + Object.keys(v || {}).length, 0);
     const reviewed = Object.keys(O.store.get('oromia.review', {})).length;
-    g.push({ n: noPhone, total: dir.length, what: 'phone numbers to confirm', where: 'Directory', href: 'directory.html', icon: '☎' });
-    g.push({ n: noAddr, total: dir.length, what: 'addresses to confirm', where: 'Directory', href: 'directory.html', icon: '⌖' });
-    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', where: 'Translators', href: 'review.html', icon: '✎', skipScore: true });
-    g.push({ n: unchecked, total: phrases.length, what: 'phrases need a native speaker', where: 'Phrasebook', href: 'words.html', icon: '✓' });
-    g.push({ n: noAudio, total: phrases.length, what: 'phrases need a voice', where: 'Record below', href: '#voice', icon: '🎙' });
-    g.push({ n: noSum, total: pl.length, what: 'places need a description', where: 'Places', href: 'map.html', icon: '✍' });
-    g.push({ n: noPhoto, total: pl.length, what: 'places need your photo', where: 'Places', href: 'map.html', icon: '📷' });
-    g.push({ n: noFee, total: pl.length, what: 'entry fees to confirm', where: 'Places', href: 'map.html', icon: '🎟' });
-    g.push({ n: noRoute, total: pl.length, what: 'places need directions', where: 'Places', href: 'map.html', icon: '➜' });
+    g.push({ n: noPhone, total: dir.length, what: 'phone numbers to confirm', reward: 'address', where: 'Directory', href: 'directory.html', icon: '☎' });
+    g.push({ n: noAddr, total: dir.length, what: 'addresses to confirm', reward: 'address', where: 'Directory', href: 'directory.html', icon: '⌖' });
+    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', reward: 'translation', where: 'Translators', href: 'review.html', icon: '✎', skipScore: true });
+    g.push({ n: unchecked, total: phrases.length, what: 'phrases need a native speaker', reward: 'translation', where: 'Phrasebook', href: 'words.html', icon: '✓' });
+    g.push({ n: noAudio, total: phrases.length, what: 'phrases need a voice', reward: 'voice', where: 'Record below', href: '#voice', icon: '🎙' });
+    g.push({ n: noSum, total: pl.length, what: 'places need a description', reward: 'place', where: 'Places', href: 'map.html', icon: '✍' });
+    g.push({ n: noPhoto, total: pl.length, what: 'places need your photo', reward: 'photo', where: 'Places', href: 'map.html', icon: '📷' });
+    g.push({ n: noFee, total: pl.length, what: 'entry fees to confirm', reward: 'error', where: 'Places', href: 'map.html', icon: '🎟' });
+    g.push({ n: noRoute, total: pl.length, what: 'places need directions', reward: 'place', where: 'Places', href: 'map.html', icon: '➜' });
     return g.filter(x => x.n > 0).sort((a, b) => b.n / b.total - a.n / a.total);
   }
   function completeness(list) {
@@ -99,7 +113,7 @@
           el('audio', { controls: true, src: url }),
           el('div', { class: 'row' }, [
             el('a', { class: 'btn btn-line', href: url, download: name, text: '1 · Save the file' }),
-            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { status.textContent = send({ type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words.html' }); bump(); } }, ['2 · Send it to us'])
+            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { const o = { type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words.html' }; status.textContent = send(o) + ' To be paid for it, send it with the form below and choose how to receive your reward.'; bump(o); } }, ['2 · Send it to us'])
           ])
         );
         status.textContent = 'Listen back. Happy? Save the file, then send it and attach the file. Not happy? Press the red button to record again.';
@@ -128,12 +142,56 @@
     const name = el('input', { id: 'c-name', class: 'select', placeholder: 'Your name (optional)', autocomplete: 'name' });
     const listme = el('input', { type: 'checkbox', id: 'c-list' });
     const msg = el('p', { class: 'note', 'aria-live': 'polite' });
+    // Reward: opt in, choose how to be paid, give the number or account.
+    let method = O.store.get('oromia.payMethod', (R.methods[0] || {}).id);
+    const wants = el('input', { type: 'checkbox', id: 'c-reward', checked: O.store.get('oromia.wantsReward', false) ? true : null });
+    const est = el('span', { class: 'reward-est' });
+    const payPills = el('div', { class: 'pill-group', role: 'group', 'aria-label': 'How should we pay you?' });
+    const payLabel = el('label', { for: 'c-pay', class: 'age-label' });
+    const payTo = el('input', { id: 'c-pay', class: 'select', autocomplete: 'off', value: O.store.get('oromia.payTo', '') });
+    const payNote = el('p', { class: 'note' });
+    const privacy = el('p', { class: 'note reward-private', text: cfg.tally_form
+      ? 'Your payment details go only to the team through the private form. They are never shown on the site.'
+      : 'Your payment details are never posted publicly. Sending opens a public GitHub note, so they are left out of it; use “Copy” and send by Telegram or email to include them.' });
+    const payBox = el('div', { class: 'reward-pay' }, [el('span', { class: 'age-label', text: 'How should we pay you?' }), payPills, payLabel, payTo, payNote, privacy]);
+    const drawPay = () => {
+      const m = R.methods.find(x => x.id === method) || R.methods[0]; if (!m) return;
+      payPills.replaceChildren(...R.methods.map(x => el('button', { type: 'button', class: 'pill', 'aria-pressed': String(x.id === m.id), onclick: () => { method = x.id; O.store.set('oromia.payMethod', method); drawPay(); } }, [x.label])));
+      payLabel.textContent = m.field; payTo.placeholder = m.placeholder; payTo.inputMode = m.kind === 'phone' ? 'tel' : 'text'; payNote.textContent = m.note;
+      payBox.hidden = !wants.checked;
+    };
+    const drawEst = () => {
+      const n = rate(type);
+      est.textContent = n ? (type === 'translation' ? birr(n) + ' for every 20 lines' : 'About ' + birr(n)) + ' if accepted' + (R.sample ? ' (sample amount)' : '') : '';
+    };
+    wants.addEventListener('change', () => { O.store.set('oromia.wantsReward', wants.checked); drawPay(); });
+    const rewardBox = R.methods.length ? el('fieldset', { class: 'reward-box' }, [
+      el('legend', { class: 'age-label', text: 'Reward' }),
+      el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, ['Pay me a reward in birr if this is accepted', el('br'), est])]),
+      payBox
+    ]) : null;
+    const phoneOk = v => /^(\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g, ''));
     const drawPills = () => {
       pills.replaceChildren(...TYPES.map(([id, label]) => el('button', { type: 'button', class: 'pill', 'aria-pressed': String(type === id), onclick: () => { type = id; drawPills(); } }, [label])));
       const t = TYPES.find(x => x[0] === type); hint.textContent = 'Please include: ' + t[2]; body.placeholder = t[2];
+      drawEst();
     };
-    drawPills();
-    const collect = () => ({ type, item: about.value.trim(), missing, page, details: body.value.trim(), name: name.value.trim(), listme: listme.checked ? 'yes' : '' });
+    drawPills(); drawPay();
+    const collect = () => {
+      const o = { type, item: about.value.trim(), missing, page, details: body.value.trim(), name: name.value.trim(), listme: listme.checked ? 'yes' : '' };
+      if (wants.checked) Object.assign(o, { reward: 'yes', reward_etb: String(rate(type)), pay_method: method, pay_to: payTo.value.trim() });
+      return o;
+    };
+    // Checks a reward request is complete; returns a message, or '' when fine.
+    const payProblem = o => {
+      if (!o.reward) return '';
+      const m = R.methods.find(x => x.id === o.pay_method) || {};
+      if (!o.name) return 'Add your name so the team knows who to pay.';
+      if (!o.pay_to) return 'Add your ' + (m.field || 'payment details') + ', or untick the reward.';
+      if (m.kind === 'phone' && !phoneOk(o.pay_to)) return 'That doesn’t look like an Ethiopian mobile number. Use 09… or 07… (10 digits).';
+      O.store.set('oromia.payTo', o.pay_to);
+      return '';
+    };
     const f = el('form', { class: 'contrib', id: 'suggest' }, [
       item || missing ? el('div', { class: 'helping' }, [el('small', { text: 'You’re helping with' }), el('strong', { text: item || 'this page' }), missing ? el('span', { text: 'Missing: ' + missing }) : null]) : null,
       el('label', { class: 'age-label', text: 'What is it about?' }), pills, hint,
@@ -143,11 +201,13 @@
         el('div', {}, [el('label', { for: 'c-name', class: 'age-label', text: 'Name' }), name]),
         el('label', { class: 'check-line', for: 'c-list' }, [listme, el('span', { text: 'Thank me by name on the contributors’ wall' })])
       ]),
+      rewardBox,
       el('div', { class: 'row' }, [
         el('button', { class: 'btn btn-red', type: 'submit', text: cfg.tally_form ? 'Send to the team' : 'Send (opens GitHub)' }),
         el('button', { class: 'btn btn-line', type: 'button', onclick: () => {
           const o = collect(); if (!o.details) { msg.textContent = 'Add some details first.'; return; }
-          (navigator.clipboard ? navigator.clipboard.writeText(plain(o)) : Promise.reject()).then(() => { msg.textContent = 'Copied. Paste it to the team on Telegram or by email.'; bump(); }, () => { msg.textContent = 'Select the text and copy it.'; });
+          const bad = payProblem(o); if (bad) { msg.textContent = bad; return; }
+          (navigator.clipboard ? navigator.clipboard.writeText(plain(o)) : Promise.reject()).then(() => { msg.textContent = 'Copied. Paste it to the team on Telegram or by email.'; bump(o); }, () => { msg.textContent = 'Select the text and copy it.'; });
         } }, ['Copy']),
         cfg.telegram ? el('a', { class: 'btn btn-line', href: cfg.telegram, target: '_blank', rel: 'noopener', text: 'Telegram' }) : null,
         cfg.email ? el('a', { class: 'btn btn-line', href: 'mailto:' + cfg.email, text: 'Email' }) : null
@@ -158,7 +218,8 @@
       e.preventDefault();
       const o = collect();
       if (!o.details && !o.item) { msg.textContent = 'Please tell us what it is about and add a few details.'; return; }
-      msg.textContent = send(o); bump();
+      const bad = payProblem(o); if (bad) { msg.textContent = bad; return; }
+      msg.textContent = send(o); bump(o);
     });
     return f;
   }
@@ -173,11 +234,61 @@
     ])).concat([el('p', { class: 'note', style: { flexBasis: '100%' }, text: n ? 'You have sent ' + n + (n === 1 ? ' contribution' : ' contributions') + ' from this device. Galatoomi!' : 'Send your first suggestion to earn Jalqaba.' })]));
   }
 
+  /* ------------------------------------------------------------ rewards */
+  function drawMine() {
+    const box = document.getElementById('my-rewards'); if (!box) return;
+    const list = sent().filter(x => x.etb);
+    if (!list.length) { box.replaceChildren(el('p', { class: 'note', text: 'Nothing yet. When you send a contribution and tick “Pay me a reward”, it shows here while the team reviews it.' })); return; }
+    const total = list.reduce((s, x) => s + x.etb, 0);
+    box.replaceChildren(
+      el('p', { class: 'mine-total' }, [el('strong', { text: 'Up to ' + birr(total) }), el('span', { text: ' waiting for review · ' + list.length + (list.length === 1 ? ' contribution' : ' contributions') })]),
+      el('ul', { class: 'mine-list' }, list.slice(-6).reverse().map(x => el('li', {}, [
+        el('span', { text: ((TYPES.find(t => t[0] === x.type) || [])[1] || x.type) + (x.item ? ': ' + x.item : '') }),
+        el('small', { text: x.date + ' · ' + birr(x.etb) })
+      ]))),
+      el('p', { class: 'note', text: 'This list lives only on this device. The team confirms the final amount when it accepts your contribution.' })
+    );
+  }
+  function rewards() {
+    const min = R.min_payout ? 'Paid once your accepted total reaches ' + birr(R.min_payout) + '.' : '';
+    const when = R.pay_within ? ' Usually within ' + R.pay_within + ' of approval.' : ' Payment timing: to confirm.';
+    return el('section', { class: 'section', id: 'rewards' }, [el('div', { class: 'wrap' }, [
+      el('p', { class: 'kicker', text: 'Badhaasa · Rewards in birr' }),
+      el('h2', { class: 'section-title', text: 'Earn birr for what you add' }),
+      el('p', { class: 'lede-sm', text: 'Your knowledge is worth something. When the team accepts your contribution, you can be paid in birr by telebirr, CBE Birr, bank transfer or airtime.' }),
+      R.sample ? el('p', { class: 'sample-flag', role: 'note' }, [el('strong', { text: 'Sample amounts. ' }), 'These figures are placeholders while the team agrees the real ones. They are not a promise of payment yet.']) : null,
+      el('div', { class: 'reward-grid' }, [
+        el('div', {}, [
+          el('h3', { class: 'reward-h', text: 'What each contribution earns' }),
+          el('ul', { class: 'rate-list' }, R.rates.map(r => el('li', {}, [
+            el('span', { class: 'rate-what' }, [el('strong', { text: r.label }), el('small', { text: r.unit })]),
+            el('span', { class: 'rate-etb' }, [el('strong', { text: r.etb.toLocaleString('en-US') }), el('small', { text: 'ETB' })])
+          ])))
+        ]),
+        el('div', { class: 'reward-side' }, [
+          el('h3', { class: 'reward-h', text: 'How it works' }),
+          el('ol', { class: 'steps' }, [
+            el('li', {}, [el('strong', { text: 'Send' }), el('span', { text: 'Use the form below and tick “Pay me a reward”.' })]),
+            el('li', {}, [el('strong', { text: 'We check' }), el('span', { text: 'The team checks every fact, photo and translation.' })]),
+            el('li', {}, [el('strong', { text: 'Accepted' }), el('span', { text: 'It goes live on the site, and the reward is added to your total.' })]),
+            el('li', {}, [el('strong', { text: 'Paid' }), el('span', { text: (min + when).trim() })])
+          ]),
+          el('h3', { class: 'reward-h', text: 'How you get paid' }),
+          el('ul', { class: 'pay-list' }, R.methods.map(m => el('li', { text: m.label }))),
+          el('h3', { class: 'reward-h', text: 'Your rewards on this device' }),
+          el('div', { id: 'my-rewards' })
+        ])
+      ]),
+      el('details', { class: 'fine' }, [el('summary', { text: 'The fine print' }), el('ul', { class: 'rules' }, R.rules.map(r => el('li', { text: r }))),
+        R.contact ? el('p', { class: 'note', text: 'Questions about a payment: ' + R.contact }) : null])
+    ])]);
+  }
+
   /* ------------------------------------------------------------ page */
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      const [c, dir, pl, ph, tr] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/translations.json'].map(u => O.loadJSON(u)));
-      cfg = c; D = { directory: dir, places: pl, phrases: ph, tr };
+      const [c, dir, pl, ph, tr, rw] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/translations.json', 'data/rewards.json'].map(u => O.loadJSON(u)));
+      cfg = c; D = { directory: dir, places: pl, phrases: ph, tr }; R = rw;
     } catch (e) { document.getElementById('page').replaceChildren(el('p', { class: 'empty', text: 'This page could not load: ' + e.message })); return; }
     const g = gaps(), pct = completeness(g);
     const people = (cfg.contributors || []);
@@ -186,8 +297,8 @@
         el('div', {}, [
           el('p', { class: 'kicker', text: 'Gumaacha · Contribute' }),
           el('h1', { text: 'Little Oromia is built by all of us' }),
-          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice. The team reviews everything before it goes live.' }),
-          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#suggest', text: 'Send a suggestion' })])
+          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice, and earn birr for what the team accepts.' }),
+          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: 'How rewards work' })])
         ]),
         el('div', { class: 'complete', role: 'img', 'aria-label': 'Little Oromia is ' + pct + ' percent complete', style: '--p:' + pct }, [el('strong', { text: pct + '%' }), el('small', { text: 'of the facts filled in' })])
       ])]),
@@ -199,24 +310,26 @@
           el('span', { class: 'want-n', text: String(x.n) }),
           el('span', { class: 'want-what', text: x.what }),
           el('span', { class: 'want-bar', 'aria-hidden': 'true' }, [el('i', { style: '--w:' + Math.round((1 - x.n / x.total) * 100) + '%' })]),
-          el('span', { class: 'want-where', text: x.where + ' →' })
+          el('span', { class: 'want-where', text: x.where + ' →' }),
+          rate(x.reward) ? el('span', { class: 'want-etb', text: (x.reward === 'translation' ? '' : '+') + birr(rate(x.reward)) + (x.reward === 'translation' ? ' / 20 lines' : '') }) : null
         ])))
       ])]),
-      el('section', { class: 'section' }, [el('div', { class: 'wrap' }, [
+      rewards(),
+      el('section', { class: 'section deep' }, [el('div', { class: 'wrap' }, [
         el('p', { class: 'kicker', text: 'Ergamoota · Missions' }),
         el('h2', { class: 'section-title', text: 'Pick a mission' }),
         el('div', { class: 'missions' }, [
-          el('a', { class: 'mission', href: 'review.html', style: '--c:#1D5A3B' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo or Amharic, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
+          el('a', { class: 'mission', href: 'review.html', style: '--c:#1D5A3B' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
           el('a', { class: 'mission', href: '#voice', style: '--c:#8C2A1C' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '🎙' }), el('h3', { text: 'Voice' }), el('p', { text: 'Record how a phrase really sounds, right here in your browser, so learners hear a native speaker.' }), el('span', { class: 'mission-go', text: 'Record a phrase →' })]),
           el('a', { class: 'mission', href: '#suggest', style: '--c:#7A4A0E' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '⌖' }), el('h3', { text: 'Local guide' }), el('p', { text: 'Add an address, a place, a photo, a proverb or a song from your town, or fix something that’s wrong.' }), el('span', { class: 'mission-go', text: 'Add something →' })])
         ])
       ])]),
-      el('section', { class: 'section deep', id: 'voice' }, [el('div', { class: 'wrap' }, [
+      el('section', { class: 'section', id: 'voice' }, [el('div', { class: 'wrap' }, [
         el('p', { class: 'kicker', text: 'Sagalee · Voice' }),
         el('h2', { class: 'section-title', text: 'Lend your voice' }),
         recorder()
       ])]),
-      el('section', { class: 'section' }, [el('div', { class: 'wrap contrib-grid' }, [
+      el('section', { class: 'section deep' }, [el('div', { class: 'wrap contrib-grid' }, [
         el('div', {}, [
           el('p', { class: 'kicker', text: 'Yaada kee · Your suggestion' }),
           el('h2', { class: 'section-title', text: 'Tell the team' }),
@@ -233,7 +346,7 @@
           ])])
         ])
       ])]),
-      el('section', { class: 'section deep' }, [el('div', { class: 'wrap' }, [
+      el('section', { class: 'section' }, [el('div', { class: 'wrap' }, [
         el('p', { class: 'kicker', text: 'Galata · Thank you' }),
         el('h2', { class: 'section-title', text: 'The people building Little Oromia' }),
         people.length
@@ -241,7 +354,7 @@
           : el('div', { class: 'wall-empty' }, [el('p', { text: 'This wall is waiting for its first names. Send a suggestion and tick “Thank me by name” to be one of them.' })])
       ])])
     );
-    drawBadges();
+    drawBadges(); drawMine();
     if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   });
 })();

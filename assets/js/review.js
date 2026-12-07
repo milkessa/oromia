@@ -91,7 +91,7 @@
     const langPills = el('div', { class: 'pill-group', role: 'group', 'aria-label': 'Language' });
     const filterPills = el('div', { class: 'pill-group', role: 'group', 'aria-label': 'Show' });
     const drawPills = () => {
-      langPills.replaceChildren(...[['om', 'Afaan Oromoo'], ['am', 'Amharic']].map(([k, l]) => el('button', { class: 'pill', 'aria-pressed': String(lang === k), onclick: () => { lang = k; O.store.set('oromia.reviewLang', k); i = 0; drawPills(); draw(); } }, [l])));
+      langPills.replaceChildren(...[['om', 'Afaan Oromoo'], ['am', 'Amharic'], ['ar', 'Arabic'], ['zh', 'Chinese'], ['fr', 'French']].map(([k, l]) => el('button', { class: 'pill', 'aria-pressed': String(lang === k), onclick: () => { lang = k; O.store.set('oromia.reviewLang', k); i = 0; drawPills(); draw(); } }, [l])));
       filterPills.replaceChildren(...[['todo', 'Not reviewed'], ['done', 'Reviewed'], ['all', 'All']].map(([k, l]) => el('button', { class: 'pill', 'aria-pressed': String(filter === k), onclick: () => { filter = k; i = 0; drawPills(); draw(); } }, [l])));
     };
     drawPills();

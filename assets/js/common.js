@@ -1,7 +1,8 @@
 /* oromia.et: shared behaviour for every page.
  * - Draws the header (full menu, phone menu, language switch) and footer into
  *   <div id="site-header"> and <div id="site-footer">, so the menu is edited in one place.
- * - Language switch (Afaan Oromoo, English, Amharic), remembered in the browser.
+ * - Language switch (Afaan Oromoo, English, Amharic, plus Arabic, Chinese and French), remembered in the browser.
+ *   Arabic switches the page to right-to-left.
  * - Helpers: JSON loading, element building, saved places, live weather, Ethiopian calendar and time.
  */
 (function () {
@@ -29,6 +30,30 @@
       'menu': 'ማውጫ', 'search': 'ፈልግ',
       'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።', 'footer.made': 'በጃለላ (በፍቅር) የተሰራ ❤',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
+    },
+    ar: {
+      'nav.cities': 'المدن', 'nav.map': 'الخريطة', 'nav.plan': 'خطّط لرحلة', 'nav.directory': 'الدليل',
+      'nav.events': 'الفعاليات', 'nav.words': 'كتاب العبارات', 'nav.tools': 'أدوات', 'nav.saved': 'المحفوظات',
+      'nav.travel': 'التنقل', 'nav.culture': 'الثقافة', 'nav.more': 'المزيد', 'nav.irreecha': 'إريتشا', 'nav.qubee': 'تعلّم كوبي', 'nav.ready': 'استعد', 'nav.cominghome': 'العودة إلى الوطن', 'nav.tours': 'الجولات والفيديو', 'nav.apps': 'تطبيقات للتنزيل', 'nav.emergency': 'أرقام الطوارئ', 'nav.music': 'الموسيقى', 'nav.contribute': 'ساهم',
+      'menu': 'القائمة', 'search': 'بحث',
+      'footer.tag': 'أوروميا الصغيرة: كل أوروميا في مكان واحد.', 'footer.made': 'صُنع بـ«جالالا» ❤ (أي بالحب)',
+      'footer.report': 'أبلغ عن تغيير', 'save': 'احفظ', 'saved': 'محفوظ'
+    },
+    zh: {
+      'nav.cities': '城市', 'nav.map': '地图', 'nav.plan': '规划行程', 'nav.directory': '通讯录',
+      'nav.events': '活动', 'nav.words': '常用语', 'nav.tools': '工具', 'nav.saved': '收藏',
+      'nav.travel': '交通出行', 'nav.culture': '文化', 'nav.more': '更多', 'nav.irreecha': '伊雷查节', 'nav.qubee': '学习 Qubee', 'nav.ready': '出行准备', 'nav.cominghome': '回家', 'nav.tours': '旅游与视频', 'nav.apps': '必备应用', 'nav.emergency': '紧急电话', 'nav.music': '音乐', 'nav.contribute': '参与贡献',
+      'menu': '菜单', 'search': '搜索',
+      'footer.tag': '小奥罗米亚：整个奥罗米亚，尽在一处。', 'footer.made': '用 jaalala ❤ 制作（意思是“爱”）',
+      'footer.report': '报告更正', 'save': '收藏', 'saved': '已收藏'
+    },
+    fr: {
+      'nav.cities': 'Villes', 'nav.map': 'Carte', 'nav.plan': 'Préparer un voyage', 'nav.directory': 'Annuaire',
+      'nav.events': 'Événements', 'nav.words': 'Guide de conversation', 'nav.tools': 'Outils', 'nav.saved': 'Enregistrés',
+      'nav.travel': 'Se déplacer', 'nav.culture': 'Culture', 'nav.more': 'Plus', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Apprendre le Qubee', 'nav.ready': 'Se préparer', 'nav.cominghome': 'Le retour au pays', 'nav.tours': 'Circuits et vidéos', 'nav.apps': 'Applis à télécharger', 'nav.emergency': 'Numéros d’urgence', 'nav.music': 'Musique', 'nav.contribute': 'Contribuer',
+      'menu': 'Menu', 'search': 'Rechercher',
+      'footer.tag': 'La petite Oromia : toute l’Oromia en un seul endroit.', 'footer.made': 'Fait avec jaalala ❤ (c’est-à-dire avec amour)',
+      'footer.report': 'Signaler un changement', 'save': 'Enregistrer', 'saved': 'Enregistré'
     }
   };
   const NAV = [
@@ -36,7 +61,10 @@
     ['culture', 'culture.html'], ['directory', 'directory.html'], ['events', 'events.html']
   ];
   const MORE = [['tours', 'tours.html'], ['apps', 'apps.html'], ['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['cominghome', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
-  const LANGS = ['om', 'en', 'am'];
+  const LANGS = ['om', 'en', 'am', 'ar', 'zh', 'fr'];
+  // The three languages after Amharic sit in a small "more languages" menu: [code, own name, short, English name].
+  const MORE_LANGS = [['ar', 'العربية', 'ع', 'Arabic'], ['zh', '中文', '中', 'Chinese'], ['fr', 'Français', 'FR', 'French']];
+  const RTL = ['ar'];
   const listeners = [];
 
   const store = {
@@ -48,7 +76,7 @@
     const v = store.get('oromia.lang', null);
     if (LANGS.includes(v)) return v;
     const nav = (navigator.language || 'en').slice(0, 2);
-    return nav === 'om' ? 'om' : nav === 'am' ? 'am' : 'en';
+    return LANGS.includes(nav) ? nav : 'en';
   }
   let lang = firstLang();
 
@@ -79,16 +107,16 @@
   /* ---------- Header and footer ---------- */
   /* Navigation, grouped the way visitors think: explore, plan, culture, practical. */
   const GROUPS = [
-    { id: 'explore', om: 'Daawwannaa', en: 'Explore', am: 'ያስሱ', items: [
+    { id: 'explore', om: 'Daawwannaa', en: 'Explore', am: 'ያስሱ', ar: 'استكشف', zh: '探索', fr: 'Explorer', items: [
       ['cities', 'cities.html', 'Finfinnee and the main cities'], ['map', 'map.html', 'Every zone and place, with safety status'],
       ['tours', 'tours.html', 'Tour operators, trips and travel films'], ['events', 'events.html', 'Holidays and festivals this year'] ] },
-    { id: 'plan', om: 'Karoora', en: 'Plan', am: 'ዕቅድ', items: [
+    { id: 'plan', om: 'Karoora', en: 'Plan', am: 'ዕቅድ', ar: 'خطّط', zh: '规划', fr: 'Préparer', items: [
       ['plan', 'plan.html', 'A day-by-day plan in seconds'], ['travel', 'travel.html', 'Flights, coaches, train and ride apps'],
       ['ready', 'ready.html', 'Visa, SIM, money: the checklist'], ['cominghome', 'coming-home.html', 'For the diaspora coming back'], ['apps', 'apps.html', 'Every app to download'] ] },
-    { id: 'culture', om: 'Aadaa', en: 'Culture', am: 'ባህል', items: [
+    { id: 'culture', om: 'Aadaa', en: 'Culture', am: 'ባህል', ar: 'الثقافة', zh: '文化', fr: 'Culture', items: [
       ['culture', 'culture.html', 'Gadaa, food, dress and proverbs'], ['irreecha', 'irreecha.html', 'The festival of thanksgiving'],
       ['qubee', 'qubee.html', 'Learn to read Afaan Oromoo'], ['words', 'words.html', 'Phrasebook and quiz'], ['music', 'music.html', 'The Oromo music player'] ] },
-    { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', items: [
+    { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', ar: 'معلومات عملية', zh: '实用', fr: 'Pratique', items: [
       ['directory', 'directory.html', 'Hospitals, offices, hotels, banks'], ['tools', 'tools.html', 'Calendar, prayer times, birr'],
       ['emergency', 'tools.html#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute.html', 'Help fill the gaps'] ] }
   ];
@@ -104,6 +132,7 @@
     // Mark: an odaa (sycamore) tree inside a ring, the emblem of Oromo gathering.
     const MARK = '<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
     const SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    const GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     const langBtn = (code, full, short, label) => el('button', { class: 'lang', 'data-lang': code, 'aria-label': label }, [el('span', { class: 'full', text: full }), el('span', { class: 'short', text: short })]);
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -132,7 +161,14 @@
         el('a', { class: 'top-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907']),
         el('a', { class: 'top-weather', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
         el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, [
-          langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic')
+          langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic'),
+          el('div', { class: 'lang-more-wrap' }, [
+            el('button', { class: 'lang lang-more', id: 'lang-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'lang-menu', 'aria-label': 'More languages: Arabic, Chinese, French' }, [
+              el('span', { class: 'globe', 'aria-hidden': 'true', html: GLOBE }), el('span', { class: 'lang-cur', id: 'lang-cur' }), el('span', { class: 'chev', 'aria-hidden': 'true' })
+            ]),
+            el('div', { class: 'lang-menu', id: 'lang-menu', hidden: true }, MORE_LANGS.map(([code, own, , en]) =>
+              el('button', { class: 'lang-opt', type: 'button', 'data-lang': code }, [el('span', { lang: code, dir: RTL.includes(code) ? 'rtl' : null, text: own }), el('small', { lang: 'en', text: en })])))
+          ])
         ])
       ])]),
       el('div', { class: 'mainbar' }, [el('div', { class: 'wrap' }, [
@@ -158,7 +194,7 @@
     const triggers = [...header.querySelectorAll('.nav-trigger')];
     const closeAll = except => triggers.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
     triggers.forEach(b => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; closeAll(b); b.setAttribute('aria-expanded', String(open)); }));
-    header.addEventListener('keydown', e => { if (e.key === 'Escape') { const open = triggers.find(b => b.getAttribute('aria-expanded') === 'true'); closeAll(); if (open) open.focus(); } });
+    header.addEventListener('keydown', e => { if (e.key === 'Escape') { const lm = document.getElementById('lang-menu'); if (lm && !lm.hidden) { lm.hidden = true; const mb = document.getElementById('lang-more'); mb.setAttribute('aria-expanded', 'false'); mb.focus(); return; } const open = triggers.find(b => b.getAttribute('aria-expanded') === 'true'); closeAll(); if (open) open.focus(); } });
     document.addEventListener('click', e => { if (!header.contains(e.target)) closeAll(); });
     header.querySelectorAll('.nav-group').forEach(g => g.addEventListener('focusout', e => { if (!g.contains(e.relatedTarget) && !mq.matches) g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false'); }));
 
@@ -231,7 +267,7 @@
       node.dataset.biOm = txt.slice(0, i).trim();
       node.dataset.biEn = txt.slice(i + 3).trim();
     }
-    node.textContent = lang === 'om' ? node.dataset.biOm : (lang === 'am' && TR.am && TR.am[node.dataset.biEn]) || node.dataset.biEn;
+    node.textContent = lang === 'om' ? node.dataset.biOm : (lang !== 'en' && TR[lang] && TR[lang][node.dataset.biEn]) || node.dataset.biEn;
   }
   function applyBi(root) {
     if (root.nodeType !== 1) return;
@@ -266,14 +302,17 @@
   }
   const TR_NOTE = {
     om: ['Hiikkaan kun qophii duraati; dubbattoota afaanichaatiin hin mirkanoofne. ', 'Fooyyessuuf gargaari'],
-    am: ['ይህ ትርጉም ረቂቅ ነው፤ በአፍ መፍቻ ተናጋሪዎች ገና አልተገመገመም። ', 'ለማሻሻል ያግዙ']
+    am: ['ይህ ትርጉም ረቂቅ ነው፤ በአፍ መፍቻ ተናጋሪዎች ገና አልተገመገመም። ', 'ለማሻሻል ያግዙ'],
+    ar: ['هذه الترجمة مسودة، ولم يراجعها متحدثون أصليون بعد. بعض النصوص ما زالت بالإنجليزية. ', 'ساعد في تحسينها'],
+    zh: ['此译文为草稿，尚未经母语人士审校，部分内容仍为英文。', '帮助改进'],
+    fr: ['Cette traduction est un brouillon, pas encore relu par des locuteurs natifs. Certains textes restent en anglais. ', 'Aidez à l’améliorer']
   };
   function trNote() {
     const main = document.querySelector('main');
     if (!main) return;
     let note = main.querySelector('.tr-note');
     if (lang === 'en' || !TR.om) { if (note) note.remove(); return; }
-    const [txt, link] = TR_NOTE[lang];
+    const [txt, link] = TR_NOTE[lang] || TR_NOTE.am;
     const fresh = el('p', { class: 'tr-note', role: 'note' }, [txt, el('a', { href: 'contribute.html?type=translation', text: link })]);
     note ? note.replaceWith(fresh) : main.prepend(fresh);
   }
@@ -289,6 +328,10 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+    const extra = MORE_LANGS.find(x => x[0] === lang), cur = document.getElementById('lang-cur'), more = document.getElementById('lang-more');
+    if (cur) cur.textContent = extra ? extra[2] : '';
+    if (more) more.classList.toggle('on', !!extra);
     applyBi(document.body);
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-glabel]').forEach(n => { const g = GROUPS.find(x => x.id === n.dataset.glabel); if (g) n.textContent = gLabel(g); });
@@ -305,8 +348,15 @@
   }
 
   document.addEventListener('click', e => {
+    const menu = document.getElementById('lang-menu'), more = document.getElementById('lang-more');
     const b = e.target.closest('[data-lang]');
     if (b) setLang(b.dataset.lang);
+    if (menu && more) {
+      const open = e.target.closest('#lang-more') ? menu.hidden : false;
+      if (open || !e.target.closest('#lang-menu') || b) { menu.hidden = !open; more.setAttribute('aria-expanded', String(open)); }
+      if (open) { const first = menu.querySelector('[aria-pressed="true"]') || menu.querySelector('button'); if (first) first.focus(); }
+      else if (b && menu.contains(b)) more.focus();
+    }
   });
 
   /* ---------- Saved places and cities ---------- */
@@ -371,6 +421,8 @@
   const ET_MONTHS = {
     om: ['Fulbaana', 'Onkololeessa', 'Sadaasa', 'Muddee', 'Amajjii', 'Guraandhala', 'Bitootessa', 'Ebla', 'Caamsaa', 'Waxabajjii', 'Adoolessa', 'Hagayya', 'Qaammee'],
     am: ['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜን'],
+    ar: ['مسكرم', 'تقمت', 'هدار', 'تاهساس', 'تير', 'يكاتيت', 'مجابيت', 'ميازيا', 'جنبوت', 'سني', 'حملي', 'نهاسي', 'باجمي'],
+    fr: ['Mäskäräm', 'Teqemt', 'Hedar', 'Tahsas', 'Ter', 'Yäkatit', 'Mägabit', 'Miyazya', 'Guenbot', 'Säné', 'Hamlé', 'Nähasé', 'Pagumé'],
     en: ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit', 'Miyazya', 'Ginbot', 'Sene', 'Hamle', 'Nehase', 'Pagume']
   };
   const ethiopian = {

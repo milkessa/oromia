@@ -49,7 +49,7 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/circuits.json`** — the routes the trip planner builds plans from.
 - **`data/events.json`** — holidays. Add Irreecha's date each year once it is announced.
 - **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase. Add `"audio": "assets/audio/akkam.mp3"` to show a play button (see `assets/audio/README.md`).
-- **`data/translations.json`** — Afaan Oromoo and Amharic for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
+- **`data/translations.json`** — Afaan Oromoo, Amharic, Arabic (`ar`), Chinese (`zh`) and French (`fr`) for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
 - **`data/apps.json`** — the apps: store links, category, who it is for, and `essential: true` for the starter pack. Icons are letter tiles; add an official icon only with the company's permission.
 - **`data/operators.json`** — tour operators and their trips (from their SafariBookings profiles; update `checked` when you re-check). Add phone numbers only once confirmed.
 - **`data/videos.json`** — films and vlogs: the YouTube id (after `watch?v=`), a place id, and `official: true` for Visit Oromia's own films.
@@ -113,7 +113,7 @@ Map data © OpenStreetMap contributors. Zone outlines: geoBoundaries (ODbL). Map
 Every gap on the site has a small **“Know this? Tell us”** link that opens the Contribute page already filled in with what is missing. To receive suggestions without anyone needing a GitHub account:
 
 1. Create a free account at [tally.so](https://tally.so) and a new form called “oromia.et suggestions”.
-2. Add these **hidden fields** (Tally: type `/hidden`): `type`, `item`, `missing`, `page`, `details`, `name`, `listme`.
+2. Add these **hidden fields** (Tally: type `/hidden`): `type`, `item`, `missing`, `page`, `details`, `name`, `listme`, plus for rewards `reward`, `reward_etb`, `pay_method`, `pay_to`. Keep the Tally form's responses private: `pay_to` holds phone or bank numbers.
 3. Add visible questions: a **long answer** (“Anything to add?”), a **file upload** (photos and voice recordings), and an optional **email** for follow-up.
 4. Turn on email notifications (Settings → Notifications) and, if you like, connect a Google Sheet.
 5. Publish, copy the form id (the part after `tally.so/r/`) and paste it into `tally_form` in `data/contribute.json`.
@@ -121,6 +121,16 @@ Every gap on the site has a small **“Know this? Tell us”** link that opens t
 From then on every suggestion opens your Tally form with the hidden fields filled in. Until `tally_form` is set, suggestions open as a pre-filled GitHub issue or can be copied. Add a Telegram group link or an email address to `telegram` / `email` to show those buttons too.
 
 **Reviewing:** check each suggestion, update the right data file, and set `checked` to today's date. If the person ticked “Thank me by name”, add them to `contributors` in `data/contribute.json`: `{ "name": "…", "city": "…", "helped": "Translations" }`.
+
+## Languages
+
+Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chinese and French in the globe menu next to them. Arabic turns the page right-to-left. Interface words (menus, footer) are in `assets/js/common.js` (`STRINGS`, `GROUPS`, `ET_MONTHS`, `TR_NOTE`); page text is in `data/translations.json`. Everything in Arabic, Chinese and French is an AI draft for native-speaker review, like the Afaan Oromoo and Amharic. Translators can check any of the five on `review.html`.
+
+## Contributor rewards in birr
+
+`data/rewards.json` sets what each kind of contribution earns, how people can be paid (telebirr, CBE Birr, bank transfer, airtime top-up) and the rules shown on the Contribute page. While `"sample": true` the page says the amounts are placeholders. When the team agrees real figures, change each `etb`, fill `min_payout`, `pay_within` and `contact`, then set `sample` to `false`.
+
+How a reward request travels: the contributor ticks "Pay me a reward", picks a method and types their number or account. With a Tally form, it goes privately to the team. Without one, the public GitHub note says only that a reward was requested and which method; the number is left out, and the team asks for it on acceptance (or the contributor uses Copy and sends it by Telegram or email). Payouts are made by the team by hand after review. Each browser keeps its own list of what it sent and the estimated amounts; the site itself never stores or pays money.
 
 ## Navigation, search and guides (v12)
 
