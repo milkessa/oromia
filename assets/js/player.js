@@ -30,30 +30,32 @@
 
   function ui() {
     const seek = el('input', { type: 'range', id: 'mp-seek', min: '0', max: '1000', value: '0', 'aria-label': 'Seek' });
-    seek.addEventListener('input', () => { if (ready && yt.getDuration) yt.seekTo(yt.getDuration() * seek.value / 1000, true); });
-    const vol = el('input', { type: 'range', id: 'mp-vol', min: '0', max: '100', value: String(O.store.get('oromia.vol', 80)), 'aria-label': 'Volume' });
-    vol.addEventListener('input', () => { O.store.set('oromia.vol', Number(vol.value)); if (ready) yt.setVolume(Number(vol.value)); });
+    seek.addEventListener('input', () => { setFill(seek); if (ready && yt.getDuration) yt.seekTo(yt.getDuration() * seek.value / 1000, true); });
     const btn = (id, label, html, fn, cls) => el('button', { id, class: 'mp-btn' + (cls ? ' ' + cls : ''), type: 'button', 'aria-label': label, html, onclick: fn });
     return el('div', { class: 'mp' }, [
       el('div', { class: 'mp-deck' }, [
         el('div', { class: 'mp-screen' }, [el('div', { id: 'mp-yt' }), el('div', { class: 'mp-fallback', id: 'mp-fallback', hidden: true })]),
-        el('div', { class: 'mp-now' }, [
-          el('div', { class: 'mp-eq', id: 'mp-eq', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i'), el('i'), el('i')]),
-          el('div', { class: 'mp-meta' }, [el('p', { class: 'mp-artist', id: 'mp-artist' }), el('h2', { class: 'mp-title', id: 'mp-title' }), el('p', { class: 'mp-note', id: 'mp-note' })])
-        ]),
-        el('div', { class: 'mp-progress' }, [el('span', { id: 'mp-t', text: '0:00' }), seek, el('span', { id: 'mp-d', text: '0:00' })]),
-        el('div', { class: 'mp-controls' }, [
-          btn('mp-shuffle', 'Shuffle', ICON.shuffle, () => { shuffle = !shuffle; reorder(); paint(); }, 'small'),
-          btn('mp-prev', 'Previous song', ICON.prev, () => go(-1)),
-          btn('mp-play', 'Play', ICON.play, toggle, 'big'),
-          btn('mp-next', 'Next song', ICON.next, () => go(1)),
-          btn('mp-repeat', 'Repeat this song', ICON.repeat, () => { repeat = !repeat; paint(); }, 'small')
-        ]),
-        el('label', { class: 'mp-vol' }, [el('span', { 'aria-hidden': 'true', text: '🔈' }), vol])
+        el('div', { class: 'mp-side' }, [
+          el('div', { class: 'mp-now' }, [
+            el('p', { class: 'mp-label' }, [el('span', { class: 'mp-eq', id: 'mp-eq', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]), 'Now playing']),
+            el('h2', { class: 'mp-title', id: 'mp-title' }),
+            el('p', { class: 'mp-artist', id: 'mp-artist' }),
+            el('p', { class: 'mp-note', id: 'mp-note' })
+          ]),
+          el('div', { class: 'mp-progress' }, [seek, el('div', { class: 'mp-times' }, [el('span', { id: 'mp-t', text: '0:00' }), el('span', { id: 'mp-d', text: '0:00' })])]),
+          el('div', { class: 'mp-controls' }, [
+            btn('mp-shuffle', 'Shuffle', ICON.shuffle, () => { shuffle = !shuffle; reorder(); paint(); }, 'ghost'),
+            btn('mp-prev', 'Previous song', ICON.prev, () => go(-1)),
+            btn('mp-play', 'Play', ICON.play, toggle, 'big'),
+            btn('mp-next', 'Next song', ICON.next, () => go(1)),
+            btn('mp-repeat', 'Repeat this song', ICON.repeat, () => { repeat = !repeat; paint(); }, 'ghost')
+          ])
+        ])
       ]),
-      el('ol', { class: 'mp-list', id: 'mp-list' })
+      el('ol', { class: 'mp-list', id: 'mp-list', 'aria-label': 'Songs' })
     ]);
   }
+  function setFill(r) { r.style.setProperty('--fill', (r.value / 10) + '%'); }
 
   function reorder() {
     const id = cur() && cur().id;
@@ -66,6 +68,7 @@
     const s = cur(); if (!s) return;
     $('mp-title').textContent = s.title;
     $('mp-artist').textContent = s.artist + (s.year ? ' · ' + s.year : '');
+    document.querySelector('.mp-deck').classList.toggle('is-playing', playing);
     $('mp-note').textContent = s.note || '';
     $('mp-play').innerHTML = playing ? ICON.pause : ICON.play;
     $('mp-play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
@@ -75,9 +78,9 @@
     $('mp-list').replaceChildren(...order.map((i, n) => {
       const t = songs[i];
       return el('li', { class: n === idx ? 'now' : '' }, [el('button', { type: 'button', onclick: () => { idx = n; load(true); }, 'aria-current': n === idx ? 'true' : null }, [
-        el('span', { class: 'mp-n', text: n === idx && playing ? '♪' : String(n + 1) }),
-        el('img', { src: 'https://i.ytimg.com/vi/' + t.id + '/default.jpg', alt: '', loading: 'lazy' }),
-        el('span', { class: 'mp-li' }, [el('strong', { text: t.title }), el('small', { text: t.artist })])
+        el('span', { class: 'mp-n' }, [n === idx && playing ? el('span', { class: 'mp-eq on', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]) : String(n + 1).padStart(2, '0')]),
+        el('span', { class: 'mp-li' }, [el('strong', { text: t.title }), el('small', { text: t.artist })]),
+        el('span', { class: 'mp-yr', text: t.year ? String(t.year) : '' })
       ])]);
     }));
     const mini = $('mp-mini');
@@ -111,7 +114,7 @@
     if (!ready || !yt.getDuration) return;
     const d = yt.getDuration() || 0, t = yt.getCurrentTime() || 0;
     $('mp-t').textContent = fmt(t); $('mp-d').textContent = fmt(d);
-    if (document.activeElement !== $('mp-seek')) $('mp-seek').value = d ? String(Math.round(t / d * 1000)) : '0';
+    if (document.activeElement !== $('mp-seek')) { $('mp-seek').value = d ? String(Math.round(t / d * 1000)) : '0'; setFill($('mp-seek')); }
     const bar = document.querySelector('#mp-mini .mini-bar span'); if (bar) bar.style.width = (d ? t / d * 100 : 0) + '%';
   }
 
@@ -145,7 +148,7 @@
           playerVars: { rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
           host: 'https://www.youtube-nocookie.com',
           events: {
-            onReady: () => { ready = true; yt.setVolume(Number($('mp-vol').value)); clearInterval(timer); timer = setInterval(tick, 500); if (want) yt.playVideo(); },
+            onReady: () => { ready = true; yt.setVolume(O.store.get('oromia.vol', 90)); clearInterval(timer); timer = setInterval(tick, 500); if (want) yt.playVideo(); },
             onStateChange: e => {
               playing = e.data === YT.PlayerState.PLAYING;
               const mini = $('mp-mini'); if (mini && !playing && e.data !== YT.PlayerState.BUFFERING) { /* keep showing paused state */ }
@@ -159,7 +162,7 @@
         });
       } catch (e) {
         showFallback(cur(), false);
-        document.querySelectorAll('.mp-progress, .mp-vol').forEach(n => { n.hidden = true; });
+        document.querySelectorAll('.mp-progress').forEach(n => { n.hidden = true; });
       }
     }
   };
