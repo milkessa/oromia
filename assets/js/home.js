@@ -87,10 +87,10 @@
 
   /* ---------- Season ring ---------- */
   const SEASONS = [
-    { id: 'birra', name: 'Birra', months: 'Sep – Nov', color: '#1D5A3B', what: 'The rains end and the hills turn green and gold. Irreecha opens the season at Hora Arsadi. The best time for crater lakes.', go: [['Irreecha at Hora Arsadi', 'bishoftu-lakes'], ['Wanchi–Dandi', 'wanchi-dandi'], ['Dendi crater lake', 'dendi']] },
-    { id: 'bona', name: 'Bona', months: 'Dec – Feb', color: '#8C2A1C', what: 'The dry season: clear skies, cold nights in the highlands and easier roads. The best time to trek and to see wildlife.', go: [['Bale Mountains', 'bale-mountains'], ['Babile Elephant Sanctuary', 'babile'], ['Awash National Park', 'awash']] },
-    { id: 'arfaasaa', name: 'Arfaasaa', months: 'Mar – May', color: '#A4521C', what: 'The short rains. Planting begins, the Rift Valley lakes fill with birds and the lowlands come alive.', go: [['Abijata-Shalla', 'abijata-shalla'], ['Lake Batu', 'batu'], ['Arsi Mountains', 'arsi-mountains']] },
-    { id: 'ganna', name: 'Ganna', months: 'Jun – Aug', color: '#234E70', what: 'The long rains. Coffee forests are at their greenest and some roads are hard going. A good time for towns, culture and museums.', go: [['Abba Jifar palace', 'abba-jifar'], ['Nekemte museum', 'nekemte-museum'], ['Sof Umar cave', 'sof-umar']] }
+    { id: 'birra', name: 'Birra', months: 'Sep – Nov', color: '#2A2018', what: 'The rains end and the hills turn green and gold. Irreecha opens the season at Hora Arsadi. The best time for crater lakes.', go: [['Irreecha at Hora Arsadi', 'bishoftu-lakes'], ['Wanchi–Dandi', 'wanchi-dandi'], ['Dendi crater lake', 'dendi']] },
+    { id: 'bona', name: 'Bona', months: 'Dec – Feb', color: '#3D3026', what: 'The dry season: clear skies, cold nights in the highlands and easier roads. The best time to trek and to see wildlife.', go: [['Bale Mountains', 'bale-mountains'], ['Babile Elephant Sanctuary', 'babile'], ['Awash National Park', 'awash']] },
+    { id: 'arfaasaa', name: 'Arfaasaa', months: 'Mar – May', color: '#2A2018', what: 'The short rains. Planting begins, the Rift Valley lakes fill with birds and the lowlands come alive.', go: [['Abijata-Shalla', 'abijata-shalla'], ['Lake Batu', 'batu'], ['Arsi Mountains', 'arsi-mountains']] },
+    { id: 'ganna', name: 'Ganna', months: 'Jun – Aug', color: '#3D3026', what: 'The long rains. Coffee forests are at their greenest and some roads are hard going. A good time for towns, culture and museums.', go: [['Abba Jifar palace', 'abba-jifar'], ['Nekemte museum', 'nekemte-museum'], ['Sof Umar cave', 'sof-umar']] }
   ];
   const month = new Date().getMonth(); // 0 = Jan
   let season = [8, 9, 10].includes(month) ? 'birra' : [11, 0, 1].includes(month) ? 'bona' : [2, 3, 4].includes(month) ? 'arfaasaa' : 'ganna';
@@ -113,9 +113,9 @@
         class: 'arc', role: 'button', tabindex: '0', 'aria-pressed': String(on), 'aria-label': s.name + ', ' + s.months,
         style: `transform: translate(${push * Math.cos(mid)}px, ${push * Math.sin(mid)}px)`
       }, [
-        svg('path', { d: arcPath(cx, cy, 92, 160, a0, a1), fill: s.color, opacity: on ? 1 : 0.8 }),
-        Object.assign(svg('text', { x: cx + 126 * Math.cos(mid), y: cy + 126 * Math.sin(mid) + 4, 'text-anchor': 'middle', fill: '#fff', 'font-family': 'Fraunces, Georgia, serif', 'font-weight': 800, 'font-size': 20 }), { textContent: s.name }),
-        Object.assign(svg('text', { x: cx + 126 * Math.cos(mid), y: cy + 126 * Math.sin(mid) + 22, 'text-anchor': 'middle', fill: '#fff', opacity: .85, 'font-family': 'Source Sans 3, sans-serif', 'font-size': 11 }), { textContent: s.months })
+        svg('path', { d: arcPath(cx, cy, 92, 160, a0, a1), fill: on ? '#C98A2B' : s.color, opacity: 1 }),
+        Object.assign(svg('text', { x: cx + 126 * Math.cos(mid), y: cy + 126 * Math.sin(mid) + 4, 'text-anchor': 'middle', fill: on ? '#17120D' : '#fff', 'font-family': 'Fraunces, Georgia, serif', 'font-weight': 800, 'font-size': 20 }), { textContent: s.name }),
+        Object.assign(svg('text', { x: cx + 126 * Math.cos(mid), y: cy + 126 * Math.sin(mid) + 22, 'text-anchor': 'middle', fill: on ? '#17120D' : '#fff', opacity: .85, 'font-family': 'Source Sans 3, sans-serif', 'font-size': 11 }), { textContent: s.months })
       ]);
       const choose = () => { season = s.id; renderRing(); renderSeasonPanel(); };
       g.addEventListener('click', choose);
@@ -130,14 +130,14 @@
     ];
     // A small marker for the current season on the outside of the ring
     const nowMid = -Math.PI / 2 + nowIdx * Math.PI / 2 + Math.PI / 4;
-    const marker = svg('circle', { cx: cx + 172 * Math.cos(nowMid), cy: cy + 172 * Math.sin(nowMid), r: 5, fill: '#8C2A1C' });
+    const marker = svg('circle', { cx: cx + 172 * Math.cos(nowMid), cy: cy + 172 * Math.sin(nowMid), r: 5, fill: '#C98A2B' });
     ring.replaceChildren(...kids, ...center, marker);
   }
 
   function renderSeasonPanel() {
     const s = SEASONS.find(x => x.id === season);
     const panel = document.getElementById('season-panel');
-    panel.style.background = s.color;
+    panel.style.background = '#17120D';
     panel.replaceChildren(
       el('h3', { text: s.name + ' · ' + s.months }),
       el('p', { text: s.what }),
@@ -240,7 +240,7 @@
     c1.textContent = '40';
     const c2 = svg('text', { x: 160, y: 180, 'text-anchor': 'middle', 'font-family': 'Source Sans 3, sans-serif', 'font-size': 13, fill: '#6B5D4C' });
     c2.textContent = 'year cycle';
-    const pointer = svg('path', { d: 'M160 6L170 24H150Z', fill: '#8C2A1C' });
+    const pointer = svg('path', { d: 'M160 6L170 24H150Z', fill: '#C98A2B' });
     box.replaceChildren(svg('circle', { cx: 160, cy: 160, r: 150, fill: 'none', stroke: '#D6C2A2', 'stroke-width': 2 }), ring, c1, c2, pointer);
   }
 
@@ -251,8 +251,8 @@
       const on = Number(g.dataset.i) === lead;
       const c = g.querySelector('circle'), t = g.querySelector('text');
       c.setAttribute('r', on ? 38 : 26);
-      c.setAttribute('fill', on ? '#8C2A1C' : '#FFFFFF');
-      t.setAttribute('fill', on ? '#fff' : '#6B5D4C');
+      c.setAttribute('fill', on ? '#17120D' : '#FFFFFF');
+      t.setAttribute('fill', on ? '#C98A2B' : '#6B5D4C');
       t.setAttribute('font-size', on ? 30 : 20);
       // keep numbers upright while the ring turns
       const x = t.getAttribute('x'), y = Number(t.getAttribute('y')) - 8;

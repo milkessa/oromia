@@ -939,3 +939,4 @@ body { background: var(--bg); }
 .city-card:hover .swatch { background: var(--ochre) !important; }
 .surprise { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
 .surprise:hover { background: var(--ochre) !important; color: var(--ink) !important; border-color: var(--ochre) !important; }
+.years-fill { background: var(--ochre) !important; } .years { background: var(--line) !important; }
