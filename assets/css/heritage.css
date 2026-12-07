@@ -1140,3 +1140,10 @@ img.img-missing { visibility: hidden; }
 [id] { scroll-margin-top: 128px; } @media (max-width: 1100px) { [id] { scroll-margin-top: 120px; } } html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .mp-screen { width: 100%; max-width: 100%; }
 @media (max-width: 380px) { .mp-deck { padding: 12px; } .mp-controls { gap: 6px; } .mp-btn { width: 44px; height: 44px; } .mp-btn.big { width: 60px; height: 60px; } .mp-btn.small { width: 44px; height: 44px; } }
+@media (max-width: 720px) {
+  .mood-tabs { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-left: -16px; margin-right: -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+  .mood-tabs::-webkit-scrollbar { display: none; }
+  .mood-tab { flex: 0 0 auto; scroll-snap-align: start; }
+}
+.glance-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (pointer: coarse) { .hero-search kbd, .st-kbd, .pal-foot span { display: none; } }
