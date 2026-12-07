@@ -121,3 +121,10 @@ Every gap on the site has a small **“Know this? Tell us”** link that opens t
 From then on every suggestion opens your Tally form with the hidden fields filled in. Until `tally_form` is set, suggestions open as a pre-filled GitHub issue or can be copied. Add a Telegram group link or an email address to `telegram` / `email` to show those buttons too.
 
 **Reviewing:** check each suggestion, update the right data file, and set `checked` to today's date. If the person ticked “Thank me by name”, add them to `contributors` in `data/contribute.json`: `{ "name": "…", "city": "…", "helped": "Translations" }`.
+
+## Navigation, search and guides (v12)
+
+- **Navigation** has four groups (Explore, Plan, Culture, Practical), defined once in `GROUPS` in `assets/js/common.js`. On desktop each opens a small panel; on phones and tablets the menu button opens a drawer with every group. A skip link, keyboard support (Enter, Tab, Escape) and a Finfinnee weather chip are built in.
+- **Search palette**: press **Ctrl K** (⌘K on Mac) or **/** on any page, or tap the search button. It finds pages, cities, places, addresses, apps, songs, phrases, holidays and zones, and copes with different spellings. The code (`assets/js/palette.js`) and the fuzzy matcher load only when it is first opened.
+- **Essentials**: the ten practical guides listed in `ESSENTIALS` in `common.js`. Each ends with “3 of 10”, previous/next links, “Was this guide useful?” and a report link.
+- **Libraries**: [Fuse.js 7.1.0](https://www.fusejs.io/) (Apache-2.0, kept in `assets/vendor/fuse`) for fuzzy search, and Leaflet for maps. Everything else is plain HTML, CSS and JavaScript with no build step; page transitions use the browser's own View Transitions where supported.

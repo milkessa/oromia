@@ -214,7 +214,8 @@
     Object.values(places).forEach(p => { if (p.lat == null) return; const [x, y] = P(p.lon, p.lat); pin(x, y, GROUPS.culture.includes(p.id) ? 'culture' : 'nature', p.name, { type: p.type, sum: p.summary }, 'place.html?p=' + p.id, GROUPS.culture.includes(p.id) ? 'culture' : 'nature'); });
     Object.values(cities).forEach(c => { if (c.lat == null) return; const [x, y] = P(c.lon, c.lat); pin(x, y, 'city' + (c.featured ? ' capital' : ''), c.name, { id: c.id, type: c.role || 'City', sum: c.summary }, 'city.html?c=' + c.id, 'city'); });
     host.replaceChildren(svg);
-    $('glance-card').replaceChildren(el('p', { class: 'note', text: 'Hover or tap a pin.' }));
+    const cap = pinsList.find(p => p.classList.contains('capital'));
+    if (cap) cap.dispatchEvent(new Event('focus')); else $('glance-card').replaceChildren(el('p', { class: 'note', text: 'Hover or tap a pin.' }));
     const filters = [['all', 'Everything'], ['city', 'Cities'], ['nature', 'Nature'], ['culture', 'Culture']];
     const drawF = () => $('glance-filter').replaceChildren(...filters.map(([id, label]) => el('button', { class: 'pill', 'aria-pressed': String(glanceFilter === id), onclick: () => { glanceFilter = id; drawF(); pinsList.forEach(p => p.classList.toggle('dim', id !== 'all' && p.dataset.group !== id)); } }, [label])));
     drawF();

@@ -406,6 +406,9 @@
     nodes.forEach(n => io.observe(n));
   }
 
+  // A thumbnail that fails to load leaves its frame empty (with its own background) instead of a broken-image icon.
+  document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG') { t.classList.add('img-missing'); t.removeAttribute('src'); } }, true);
+
   document.addEventListener('DOMContentLoaded', () => {
     drawHeader();
     drawFooter();
@@ -563,7 +566,7 @@
     const voted = store.get(key, '');
     const ask = el('div', { class: 'gf-useful', 'aria-live': 'polite' });
     const drawAsk = v => {
-      if (v) { ask.replaceChildren(el('p', { class: 'gf-thanks', text: v === 'yes' ? 'Galatoomi! Glad it helped.' : 'Thanks for telling us. What was missing?' }), v === 'no' ? el('a', { class: 'btn btn-line', href: tellHref({ type: 'error', item: ESSENTIALS[i][0], missing: 'This guide did not help' }), text: 'Tell us what to fix' }) : null); return; }
+      if (v) { ask.replaceChildren(...[el('p', { class: 'gf-thanks', text: v === 'yes' ? 'Galatoomi! Glad it helped.' : 'Thanks for telling us. What was missing?' }), v === 'no' ? el('a', { class: 'btn btn-line', href: tellHref({ type: 'error', item: ESSENTIALS[i][0], missing: 'This guide did not help' }), text: 'Tell us what to fix' }) : null].filter(Boolean)); return; }
       ask.replaceChildren(el('p', { text: 'Was this guide useful?' }), el('div', { class: 'row' }, ['yes', 'no'].map(v2 => el('button', { class: 'btn btn-line gf-vote', type: 'button', onclick: () => { store.set(key, v2); drawAsk(v2); } }, [v2 === 'yes' ? '👍 Yes' : '👎 Not really']))));
     };
     drawAsk(voted);
