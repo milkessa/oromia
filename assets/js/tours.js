@@ -257,6 +257,8 @@
       return;
     }
     ops = opData.operators; vids = vidData.videos;
+    const askPlace = new URLSearchParams(location.search).get('place');
+    if (askPlace && ops.some(o => o.trips.some(t => t.places.includes(askPlace)))) state.place = askPlace;
     document.getElementById('page').replaceChildren(
       el('div', { class: 'wrap' }, [el('div', { class: 'page-head' }, [
         el('p', { class: 'kicker', text: 'Imala · Tours and vlogs' }),

@@ -28,7 +28,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step: GitHub Pages
 | Coming home | `coming-home.html` | Diaspora guide: find your home zone (status, weather, places), countdown to landing in the Ethiopian calendar, Yellow Card, money, investing, a 7-day language plan for children, Irreecha |
 | Apps | `apps.html` | An “I want to…” picker (ride, pay, send money home, food, coach, flight, train, data, maps, translate), a phone home screen that lights up as you tick apps, the emergency numbers as a contact file, and every app to download (mobile money, banks, rides, delivery, travel, phone, messaging, maps, shopping, government) with Google Play and App Store links, a starter pack with progress, search and filters |
 | Tours and vlogs | `tours.html` | Tour operator finder (where, how long, budget, sort), trips with prices, compare up to three operators; a film explorer with a map of where each video was made, a player and a places-explored tracker |
-| Music | `music.html` | Oromo artists with links to listen (from `data/music.json`) |
+| Music | `music.html` | A full music player (play/pause, next, shuffle, repeat, seek, volume, track list, a mini bar that follows you down the page) playing songs from YouTube's official player; plus artists (`data/songs.json`, `data/music.json`) |
 | Contribute | `contribute.html` | Suggestion form that opens a pre-filled GitHub issue |
 | About | `about.html` | How we keep it accurate, privacy, credits and licences |
 | Not found | `404.html` | Shown by GitHub Pages for any wrong address |
@@ -52,6 +52,7 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/apps.json`** — the apps: store links, category, who it is for, and `essential: true` for the starter pack. Icons are letter tiles; add an official icon only with the company's permission.
 - **`data/operators.json`** — tour operators and their trips (from their SafariBookings profiles; update `checked` when you re-check). Add phone numbers only once confirmed.
 - **`data/videos.json`** — films and vlogs: the YouTube id (after `watch?v=`), a place id, and `official: true` for Visit Oromia's own films.
+- **`data/songs.json`** — the music player's playlist (YouTube ids). Never put MP3 files of other people's songs on the site; YouTube keeps the licence with the artist.
 - **`data/music.json`** — artists. Replace the search links with official channels in `links` once confirmed: `[{"label": "YouTube", "url": "https://..."}]`.
 - **Photos** — places and cities with a `wiki` title show that Wikipedia article's lead photo, only when it is freely licensed on Wikimedia Commons, with author and licence. To use a Visit Oromia photo instead, see `assets/photos/README.md`.
 - **`data/oromia-zones.geojson`** — zone outlines from geoBoundaries (2016, ODbL). Zones created since 2016 (Buno Bedele, West Guji, East Bale, East Borena, Sheger City) appear as pins only until newer outlines are added.

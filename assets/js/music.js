@@ -27,7 +27,13 @@
       el('div', { class: 'wrap' }, [el('div', { class: 'page-head' }, [
         el('p', { class: 'kicker', text: 'Muuziqaa · Music' }),
         el('h1', { text: 'The sound of Oromia' }),
-        el('p', { text: 'From the voices that carried the language through hard decades to the singers filling stadiums today. Tap an artist to listen.' })
+        el('p', { text: 'From the voices that carried the language through hard decades to the singers filling stadiums today. Press play and keep exploring: the music follows you down the page.' })
+      ])]),
+      el('section', { class: 'section deep', id: 'player' }, [el('div', { class: 'wrap' }, [
+        el('p', { class: 'kicker', text: 'Dhaggeeffadhu · Listen now' }),
+        el('h2', { class: 'section-title', text: 'Oromo music player' }),
+        el('div', { id: 'music-player' }),
+        el('p', { class: 'note', style: { marginTop: '14px' }, text: 'Songs play from YouTube, so the artists keep their views and their rights. Have a song we should add? Use the Tell us link below.' })
       ])]),
       el('section', { class: 'section' }, [el('div', { class: 'wrap' }, [
         el('div', { class: 'artists' }, data.artists.map(artist)),
@@ -43,5 +49,6 @@
       ])])
     );
     O.watchReveals();
+    window.OromiaPlayer.mount(document.getElementById('music-player'));
   });
 })();

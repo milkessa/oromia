@@ -1,0 +1,104 @@
+{
+ "_howto": "Songs for the music player. Each plays from YouTube through YouTube's own player, so the artist keeps the views and the licence stays with them; never upload MP3 files of other people's music here. 'id' is the part after watch?v=. Prefer the artist's official upload.",
+ "checked": "2026-12-06",
+ "songs": [
+  {
+   "id": "gliv_skuGL8",
+   "title": "Maalan Jira",
+   "artist": "Haacaaluu Hundeessaa",
+   "year": 2015,
+   "note": "One of the best-known Oromo songs of the last decade."
+  },
+  {
+   "id": "Q7Efy_k0AfU",
+   "title": "Jirra",
+   "artist": "Haacaaluu Hundeessaa",
+   "year": 2017,
+   "note": ""
+  },
+  {
+   "id": "-81LMwY7d6Y",
+   "title": "Maasaan Gamaa",
+   "artist": "Haacaaluu Hundeessaa",
+   "year": 2020,
+   "note": ""
+  },
+  {
+   "id": "5r0JjR2C5v4",
+   "title": "Ushuruururuu",
+   "artist": "Ali Birra",
+   "year": 2018,
+   "note": "A new recording from the voice who has sung since the 1960s."
+  },
+  {
+   "id": "UWTLan8OkMA",
+   "title": "Irreecha",
+   "artist": "Galaanaa Gaaromsaa",
+   "year": 2021,
+   "note": "A song for the festival of thanksgiving."
+  },
+  {
+   "id": "isaZSb7E5zY",
+   "title": "Amala Kee",
+   "artist": "Galaanaa Gaaromsaa",
+   "year": null,
+   "note": ""
+  },
+  {
+   "id": "x3MuCHWYsvw",
+   "title": "Oromummaa",
+   "artist": "Galaanaa Gaaromsaa",
+   "year": 2025,
+   "note": ""
+  },
+  {
+   "id": "QY5bZ9q5a3Y",
+   "title": "Belba",
+   "artist": "Jambo Jote",
+   "year": 2018,
+   "note": ""
+  },
+  {
+   "id": "2-Ji3tAVNsQ",
+   "title": "Faaruu Farrisaa",
+   "artist": "Kemer Yousuf",
+   "year": 2026,
+   "note": ""
+  },
+  {
+   "id": "PrqBAqd3vlI",
+   "title": "Oromiyaa",
+   "artist": "Elemo Ali",
+   "year": 2025,
+   "note": ""
+  },
+  {
+   "id": "QUrnk6XMsSg",
+   "title": "Kaarrooyyee",
+   "artist": "Leencoo Guddinaa",
+   "year": 2025,
+   "note": ""
+  },
+  {
+   "id": "4BUK-PRrXck",
+   "title": "Lattuu",
+   "artist": "Guutamaa Dheeressaa",
+   "year": null,
+   "note": ""
+  },
+  {
+   "id": "iue-_LX-lXA",
+   "title": "Icciitii",
+   "artist": "Faayoo Mootii",
+   "year": null,
+   "note": ""
+  },
+  {
+   "id": "rx4MglpAbL4",
+   "title": "Haarrii",
+   "artist": "Gammachiis Gurmeessaa",
+   "year": 2025,
+   "note": ""
+  }
+ ]
+}

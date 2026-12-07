@@ -50,6 +50,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#120F0C" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#120F0C" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </form>
+        <div class="hero-live" id="hero-live" aria-live="polite"></div>
       </div>
 
       <div class="odaa" id="odaa">
@@ -350,6 +351,18 @@
 
   <div class="beads" aria-hidden="true"></div>
 
+  <section class="section moods-sec" id="moods">
+    <div class="wrap">
+      <p class="kicker">Maal si gammachiisa? · Choose your Oromia</p>
+      <div class="moods-head">
+        <h2 class="section-title">What are you in the mood for?</h2>
+        <button class="btn btn-red surprise" id="surprise" type="button"><span aria-hidden="true">✦</span> Surprise me</button>
+      </div>
+      <div class="mood-tabs" id="mood-tabs" role="tablist" aria-label="Moods"></div>
+      <div class="mood-stage" id="mood-stage" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="section" id="cities" style="padding-bottom:40px">
     <div class="wrap reveal">
       <p class="kicker">Magaalota · Cities</p>
@@ -360,6 +373,19 @@
         <a href="cities.html" style="font-weight:600">All cities →</a>
       </div>
       <div class="city-strip" id="home-cities"></div>
+    </div>
+  </section>
+
+  <section class="section deep" id="glance">
+    <div class="wrap glance">
+      <div class="glance-text reveal">
+        <p class="kicker">Oromiyaa · At a glance</p>
+        <h2 class="section-title">A region the size of a country</h2>
+        <p class="lead">Tap a pin. Mountains in the south-east, coffee forests in the west, Rift Valley lakes down the middle, and Finfinnee at the heart of it all.</p>
+        <div class="pill-group" id="glance-filter" role="group" aria-label="Show on map"></div>
+        <div class="glance-card" id="glance-card" aria-live="polite"></div>
+      </div>
+      <div class="glance-map" id="glance-map"></div>
     </div>
   </section>
 
@@ -394,6 +420,18 @@
       <div><strong class="count-up" data-to="4">0</strong><span>seasons: Birra, Bona, Arfaasaa, Ganna</span></div>
     </div>
     <p class="wrap numbers-source">Area and population: <a href="https://en.wikipedia.org/wiki/Regions_of_Ethiopia">Regions of Ethiopia</a>.</p>
+  </section>
+
+  <section class="section watch" id="watch">
+    <div class="wrap">
+      <p class="kicker">Ilaali, dhaggeeffadhu · Watch and listen</p>
+      <div class="moods-head">
+        <h2 class="section-title">Oromia on screen and in song</h2>
+        <a class="btn btn-line" href="tours.html#vlogs">All films</a>
+      </div>
+      <div class="home-reel" id="home-reel"></div>
+      <div class="home-music" id="home-music"></div>
+    </div>
   </section>
 
   <section class="section deep" id="gadaa">
@@ -456,5 +494,6 @@
 <script src="assets/js/common.js"></script>
 <script src="assets/js/art.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/home2.js"></script>
 </body>
 </html>
