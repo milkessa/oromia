@@ -860,3 +860,82 @@ kbd { font: 700 12px var(--font-body); padding: 2px 6px; border: 1px solid var(-
 .mood-type { color: var(--ochre-deep); }
 .tb-count .mood-type, .home-music .mood-type { color: var(--ochre); }
 .tb-today .mood-type { color: #FFD48A; }
+
+/* =====================================================================
+   CALM LAYER (v11): fewer colours, more space, quieter surfaces.
+   One accent (ochre) on ink and parchment; green only for success.
+   The beaded band stays as a thin signature in the header and footer.
+   ===================================================================== */
+:root {
+  --bg: #FAF7F1; --surface: #FFFFFF; --surface-2: #F3EEE5; --paper: #FCFAF6;
+  --line: #E7DFD2; --line-2: #D3C7B4;
+  --shadow: 0 1px 2px rgba(23,18,13,.04), 0 12px 32px -20px rgba(23,18,13,.22);
+}
+body { background: var(--bg); }
+
+/* quieter surfaces: no hard offset shadows, no bead caps */
+.finder, .tile-b, .glance-card, .task-answer, .journey, .recorder, .stage, .rv-card, .starter, .starter-wrap .starter, .compare,
+.home-music, .mp-deck, .branch-card, .site-header .more-menu, .suggest-list, .contrib, .mood-pick.on, .task[aria-selected="true"], .dock-item:hover {
+  box-shadow: var(--shadow) !important;
+}
+.finder, .tile-b, .glance-card, .task-answer, .journey, .recorder, .rv-card, .starter, .compare, .contrib, .leaflet-box, .vid-map, .mp-list, .suggest-list, .site-header .more-menu {
+  border: 1px solid var(--line) !important;
+}
+.card::before, .op::before, .mission::after { display: none !important; }
+.card, .op, .app, .want, .entry, .event, .tool { box-shadow: var(--shadow); }
+.section-title::after, .page-head::after { display: none !important; }
+.section.deep, .section.light { background: var(--surface-2) !important; background-image: none !important; border: 0 !important; }
+.section { padding-top: clamp(64px, 9vw, 112px); padding-bottom: clamp(64px, 9vw, 112px); }
+.section-title { letter-spacing: -0.02em; }
+.kicker::before { width: 6px; height: 6px; }
+.kumaa { height: 8px; background-size: 8px 8px, 8px 8px, auto; }
+.beads { display: none !important; }
+
+/* home: one rich moment (the hero), then calm */
+.mood-tab { border-color: var(--line); }
+.mood-tab[aria-selected="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff; }
+.mood-dot { background: var(--line-2); }
+.mood-tab[aria-selected="true"] .mood-dot { background: var(--ochre); }
+.mood-hero { background: linear-gradient(160deg, #3A2C20 0%, #17120D 100%) !important; }
+.mood-hero::before { display: none; }
+.mood-pick { border-left-width: 1px; }
+.mood-pick:hover, .mood-pick.on { border-color: var(--ink); border-left-color: var(--ink); background: var(--surface); box-shadow: none !important; transform: none; }
+.mood-pick.on { outline: 2px solid var(--ochre); outline-offset: -2px; }
+.tb-count, .tb-today, .tb-quiz, .tb-gadaa, .tb-trip { grid-column: span 3; }
+.tb-today, .tb-gadaa { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+.tb-today .mood-type { color: var(--ochre-deep) !important; }
+.td-conv strong { color: var(--ochre-deep); }
+.tb-today .select { background: var(--surface); }
+.tb-count { border-color: var(--ink) !important; }
+.tp-chip[aria-pressed="true"], .pill[aria-pressed="true"], .pill[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.home-music { box-shadow: none !important; }
+.g-pin.nature .g-dot, .g-pin.culture .g-dot { fill: var(--ink); }
+.g-pin.city .g-dot, .g-pin.capital .g-dot { fill: var(--ochre); }
+.g-pin.capital .g-dot { stroke: var(--ink); }
+.g-pulse { stroke: var(--ochre); }
+.glance-svg { filter: none; }
+.help-row { gap: 12px; }
+
+/* missions and app tiles: one colour */
+.mission { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.mission h3 { color: var(--ink) !important; }
+.mission p { color: var(--text-soft) !important; }
+.mission-go { color: var(--ochre-deep) !important; }
+.mission:hover { transform: translateY(-3px); border-color: var(--ink); }
+.app-icon.mono { background: var(--ink) !important; color: var(--ochre); box-shadow: none; }
+.app-icon.mono::after { display: none; }
+.app-group-title { border-bottom: 1px solid var(--line) !important; }
+.app-cat { color: var(--muted) !important; }
+.badge-official { background: var(--ink); color: var(--ochre); }
+.want-n { color: var(--ink); }
+.want-bar i { background: var(--ochre); }
+.op-mono { background: var(--surface-2); color: var(--ink); }
+.trips li { border-left-color: var(--ink); }
+/* calm: cities */
+#home-capital .capital, .capital { background: linear-gradient(160deg, #2A2018 0%, #17120D 100%) !important; box-shadow: var(--shadow) !important; border: 0 !important; }
+.capital .label, .capital .meta { color: var(--ochre) !important; }
+.city-card .swatch { background: var(--line) !important; height: 3px !important; }
+.city-card .meta, .city-card .km { color: var(--muted) !important; }
+.city-card:hover .swatch { background: var(--ochre) !important; }
+.surprise { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
+.surprise:hover { background: var(--ochre) !important; color: var(--ink) !important; border-color: var(--ochre) !important; }

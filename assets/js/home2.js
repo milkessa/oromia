@@ -371,8 +371,8 @@
   ];
   async function playSection() {
     const bento = $('bento'); if (!bento) return;
-    bento.replaceChildren(await countdownTile(), todayTile(), await quizTile(), gadaaTile(), tripTile());
-    $('dock').replaceChildren(...DOCK.map(([l, h, p], i) => el('a', { class: 'dock-item', href: h, style: '--i:' + i }, [el('span', { class: 'dock-ico', html: ICO(p) }), el('span', { class: 'dock-l', text: l })])));
+    bento.replaceChildren(await countdownTile(), todayTile(), await quizTile(), tripTile());
+    if ($('dock')) $('dock').replaceChildren(...DOCK.map(([l, h, p], i) => el('a', { class: 'dock-item', href: h, style: '--i:' + i }, [el('span', { class: 'dock-ico', html: ICO(p) }), el('span', { class: 'dock-l', text: l })])));
   }
 
   /* ------------------------------------------------------------ start */

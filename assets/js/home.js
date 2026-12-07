@@ -373,13 +373,15 @@
   document.addEventListener('DOMContentLoaded', () => {
     ['sun', 'sun-glow'].forEach(id => { const c = document.getElementById(id); c.setAttribute('cx', 0); c.setAttribute('cy', 0); });
     renderGreeting(); makeLeaves(); renderBranches();
-    renderRing(); renderSeasonPanel(); renderLands();
-    buildWheel(); renderWheel(); renderWords();
-    renderCities(); renderExtras();
-    document.getElementById('pass').addEventListener('click', () => { step++; renderWheel(); });
-    document.getElementById('autoplay').addEventListener('click', toggleAutoplay);
+    const has = id => !!document.getElementById(id);
+    if (has('season-ring')) { renderRing(); renderSeasonPanel(); }
+    if (has('land-tabs')) renderLands();
+    if (has('wheel')) { buildWheel(); renderWheel(); document.getElementById('pass').addEventListener('click', () => { step++; renderWheel(); }); document.getElementById('autoplay').addEventListener('click', toggleAutoplay); }
+    if (has('word-cards')) renderWords();
+    if (has('home-cities')) renderCities();
+    renderExtras();
     if ('IntersectionObserver' in window) watchReveals();
     else document.querySelectorAll('.reveal').forEach(n => { n.classList.add('in'); n.querySelectorAll('.count-up').forEach(countUp); });
   });
-  onLang(() => { if (document.getElementById('greeting')) { renderGreeting(); renderWords(); renderBranches(); } });
+  onLang(() => { if (document.getElementById('greeting')) { renderGreeting(); if (document.getElementById('word-cards')) renderWords(); renderBranches(); } });
 })();
