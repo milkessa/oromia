@@ -205,7 +205,7 @@
       add(a, 'circle', { cx: x, cy: y, r: 16, class: 'g-hit' });
       add(a, 'circle', { cx: x, cy: y, r: cls.includes('capital') ? 9 : cls.includes('city') ? 6.5 : 5.5, class: 'g-dot' });
       if (cls.includes('capital')) add(a, 'circle', { cx: x, cy: y, r: 9, class: 'g-pulse' });
-      if (cls.includes('city') && !NOLABEL.includes(info.id)) { const t = add(a, 'text', { x: x + 10, y: y + 4, class: 'g-label' + (cls.includes('capital') ? ' cap' : '') }); t.textContent = label; }
+      if (cls.includes('city') && !NOLABEL.includes(info.id)) { const left = ['ambo', 'shashamane'].includes(info.id); const t = add(a, 'text', { x: left ? x - 10 : x + 12, y: y + 4, 'text-anchor': left ? 'end' : 'start', class: 'g-label' + (cls.includes('capital') ? ' cap' : '') }); t.textContent = label; }
       const show = () => { $('glance-card').replaceChildren(el('p', { class: 'mood-type', text: info.type }), el('h3', { text: label }), info.sum ? el('p', { text: info.sum }) : null, el('a', { class: 'btn btn-red', href, text: 'Open →' })); pinsList.forEach(p => p.classList.toggle('on', p === a)); };
       a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
       a.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !a.classList.contains('on')) { e.preventDefault(); show(); } });
