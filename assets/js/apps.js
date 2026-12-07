@@ -14,8 +14,7 @@
 
   function tile(a) {
     const c = cats[a.cat] || { color: '#3D453F' };
-    if (a.icon) return el('img', { class: 'app-icon', src: a.icon, alt: '', width: '64', height: '64' });
-    return el('span', { class: 'app-icon mono', style: '--c:' + c.color, 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
+    return O.appTile(a, { [a.cat]: c });
   }
 
   function storeButtons(a) {

@@ -239,6 +239,7 @@ collections:
               - { label: "App Store link", name: ios, widget: string, required: false }
               - { label: "Essential", name: essential, widget: boolean, required: false }
               - { label: "Icon letters", name: mono, widget: string, required: false }
+              - { label: "Icon image link (optional)", name: icon, widget: string, required: false, hint: "Only for apps with no App Store listing: a link to the official icon. Apps with an App Store link get their icon automatically." }
 
       - name: phrases
         label: "Phrasebook"
