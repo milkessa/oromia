@@ -430,14 +430,30 @@
 
   /* ------------------------------------------------------------ essentials */
   const ESSENTIALS = O.ESSENTIALS;
+  // Compact tiles: an icon and a title (plus a short line on wide screens), like an app's home screen.
+  const ESS_ICONS = {
+    'travel.html': ['<rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>', '#E6EEFA', '#2457A6'],
+    'apps.html': ['<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>', '#EEEAF8', '#5B4BA8'],
+    'ready.html': ['<path d="M5 12.5l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="4"/>', '#E3F1E8', '#0B5D3B'],
+    'coming-home.html': ['<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', '#FBEEDB', '#8A5A12'],
+    'directory.html': ['<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', '#E2F2F1', '#12706A'],
+    'tools.html#emergency': ['<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>', '#FCEDEB', '#9E2A20'],
+    'tools.html': ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '#E6EEFA', '#2457A6'],
+    'words.html': ['<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/>', '#E2F2F1', '#12706A'],
+    'events.html': ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '#FBEEDB', '#8A5A12'],
+    'irreecha.html': ['<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6M9 11h6"/>', '#E3F1E8', '#0B5D3B']
+  };
   function essentials() {
     const list = $('essentials-list'); if (!list) return;
-    list.replaceChildren(...ESSENTIALS.map(([t, h, d], i) => el('li', {}, [el('a', { class: 'ess', href: h }, [
-      el('span', { class: 'ess-n', text: String(i + 1).padStart(2, '0') }),
-      el('span', { class: 'ess-t' }, [el('strong', { text: t }), el('small', { text: d })]),
-      el('span', { class: 'ess-go', 'aria-hidden': 'true', text: '→' })
-    ])])));
-    const b = $('ess-search'); if (b) b.addEventListener('click', () => O.openSearch());
+    list.className = 'ess-grid';
+    list.replaceChildren(...ESSENTIALS.map(([t, h, d]) => {
+      const [ic, bg, fg] = ESS_ICONS[h] || ESS_ICONS['ready.html'];
+      return el('li', {}, [el('a', { class: 'ess-tile', href: h }, [
+        el('span', { class: 'q-ico', style: '--qb:' + bg + ';--qc:' + fg, html: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + '</svg>' }),
+        el('span', { class: 'ess-t' }, [el('strong', { text: t }), el('small', { text: d })])
+      ])]);
+    }));
+    const b = $('ess-search'); if (b) { b.className = 'ess-search-link'; b.textContent = 'Search everything →'; b.addEventListener('click', () => O.openSearch()); }
   }
 
   /* ------------------------------------------------------------ install (add to home screen) */
