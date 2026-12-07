@@ -371,13 +371,98 @@
   ];
   async function playSection() {
     const bento = $('bento'); if (!bento) return;
-    bento.replaceChildren(await countdownTile(), todayTile(), await quizTile(), tripTile());
+    bento.replaceChildren(await countdownTile(), todayTile(), await quizTile());
     if ($('dock')) $('dock').replaceChildren(...DOCK.map(([l, h, p], i) => el('a', { class: 'dock-item', href: h, style: '--i:' + i }, [el('span', { class: 'dock-ico', html: ICO(p) }), el('span', { class: 'dock-l', text: l })])));
+  }
+
+
+  /* ------------------------------------------------------------ how long do you have? */
+  const LENGTHS = [[1, 'One day', 'A stopover or a free day in Finfinnee'], [3, 'A weekend', 'The city and one escape'], [7, 'A week', 'Lakes, mountains and the city'], [14, 'Two weeks', 'The south-east, coffee country and more']];
+  const ALL_TAGS = new Set(['lakes', 'culture', 'mountains', 'wildlife', 'coffee', 'hiking', 'city']);
+  function tripPlan(days, circuits, zoneAdv) {
+    const flagged = c => c.zones.some(z => zoneAdv[z]);
+    const pool = circuits.filter(c => !flagged(c)).map(c => ({ c, score: c.tags.filter(t => ALL_TAGS.has(t)).length })).sort((a, b) => b.score - a.score || a.c.days.length - b.c.days.length);
+    const city = circuits.find(c => c.id === 'city');
+    const plan = []; let left = days;
+    if (days >= 3) { plan.push({ ...city.days[0], circuit: city }); left--; }
+    for (const { c } of pool) { if (left <= 0) break; if (c.id === 'city' || c.days.length > left) continue; c.days.forEach(d => plan.push({ ...d, circuit: c })); left -= c.days.length; }
+    const extra = city.days.slice(days >= 3 ? 1 : 0);
+    while (left > 0) { const d = extra.shift(); plan.push(d ? { ...d, circuit: city } : { title: 'Free day in Finfinnee', stops: ['Your choice: markets, cafés, a museum'], circuit: { name: 'Your choice' } }); left--; }
+    return plan;
+  }
+  async function tripSection() {
+    if (!$('trip-tabs')) return;
+    let circuits = [], zoneAdv = {};
+    let pnames = {};
+    try { const [c, z, pl] = await Promise.all([O.loadJSON('data/circuits.json'), O.loadJSON('data/zones.json'), O.loadJSON('data/places.json')]); circuits = c.circuits; z.zones.forEach(x => { zoneAdv[x.id] = x.advisory; }); pl.places.forEach(x => { pnames[x.id] = x.name; }); }
+    catch (e) { $('trip-plan').replaceChildren(el('p', { class: 'empty', text: 'Trip ideas could not load. Try the planner instead.' }), el('a', { class: 'btn btn-red', href: 'plan.html', text: 'Open the planner' })); return; }
+    let pick = O.store.get('oromia.tripLen', 3);
+    const paint = () => {
+      O.store.set('oromia.tripLen', pick);
+      $('trip-tabs').replaceChildren(...LENGTHS.map(([d, label, hint]) => el('button', { class: 'trip-tab', role: 'tab', 'aria-selected': String(d === pick), onclick: () => { pick = d; paint(); } }, [el('strong', { text: label }), el('small', { text: hint })])));
+      const plan = tripPlan(pick, circuits, zoneAdv);
+      const away = plan.filter(p => p.circuit && p.circuit.id && p.circuit.id !== 'city').length;
+      $('trip-plan').replaceChildren(
+        el('div', { class: 'tp-summary' }, [
+          el('p', { class: 'tp-big' }, [el('strong', { text: String(pick) }), ' ' + (pick === 1 ? 'day' : 'days')]),
+          el('ul', { class: 'tp-facts' }, [
+            el('li', { text: (pick - away) + ' in Finfinnee' }), el('li', { text: away + ' out in Oromia' }),
+            el('li', { text: 'Avoids zones under travel advisories' })
+          ]),
+          el('a', { class: 'btn btn-red', href: 'plan.html#' + new URLSearchParams({ d: pick, i: [...ALL_TAGS].join(','), s: '1' }).toString(), text: 'Open and adjust this plan →' }),
+          el('a', { class: 'tb-more', href: 'travel.html', text: 'How to get around →' })
+        ]),
+        el('ol', { class: 'tp-days-list' }, plan.map((d, i) => el('li', {}, [
+          el('span', { class: 'tp-n', text: 'Day ' + (i + 1) }),
+          el('div', {}, [el('strong', { text: d.title }), d.stops && d.stops.length ? el('small', { text: d.stops.map(x => pnames[x] || x).join(' · ') }) : null])
+        ])))
+      );
+    };
+    paint();
+  }
+
+  /* ------------------------------------------------------------ essentials */
+  const ESSENTIALS = O.ESSENTIALS;
+  function essentials() {
+    const list = $('essentials-list'); if (!list) return;
+    list.replaceChildren(...ESSENTIALS.map(([t, h, d], i) => el('li', {}, [el('a', { class: 'ess', href: h }, [
+      el('span', { class: 'ess-n', text: String(i + 1).padStart(2, '0') }),
+      el('span', { class: 'ess-t' }, [el('strong', { text: t }), el('small', { text: d })]),
+      el('span', { class: 'ess-go', 'aria-hidden': 'true', text: '→' })
+    ])])));
+    const b = $('ess-search'); if (b) b.addEventListener('click', () => O.openSearch());
+  }
+
+  /* ------------------------------------------------------------ install (add to home screen) */
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; drawInstall(); });
+  function drawInstall() {
+    const box = $('install-actions'), note = $('install-note'); if (!box) return;
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (standalone) { box.replaceChildren(el('span', { class: 'done-chip', text: '✓ Installed on this device' })); note.textContent = ''; return; }
+    if (deferredInstall) {
+      box.replaceChildren(el('button', { class: 'btn btn-red', type: 'button', onclick: async () => {
+        deferredInstall.prompt(); const r = await deferredInstall.userChoice; deferredInstall = null;
+        note.textContent = r.outcome === 'accepted' ? 'Installed. Look for oromia.et on your home screen.' : 'No problem: you can install it any time from your browser menu.';
+        drawInstall();
+      } }, ['Add to home screen']));
+      note.textContent = '';
+    } else {
+      box.replaceChildren();
+      note.textContent = ios ? 'On iPhone: tap the Share button in Safari, then “Add to Home Screen”.' : 'Open your browser menu and choose “Install app” or “Add to Home screen”.';
+    }
+  }
+
+  /* ------------------------------------------------------------ hero search opens the palette */
+  function heroSearch() {
+    const b = $('hero-search'); if (!b) return;
+    b.addEventListener('click', () => O.openSearch());
   }
 
   /* ------------------------------------------------------------ start */
   document.addEventListener('DOMContentLoaded', async () => {
-    heroLive();
+    heroLive(); heroSearch(); essentials(); drawInstall(); tripSection();
     let apps = [];
     try {
       const [p, c, v, o, s, a] = await Promise.all([

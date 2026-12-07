@@ -409,6 +409,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     drawHeader();
     drawFooter();
+    guideFooter();
     applyLang();
     watchReveals();
   });
@@ -536,10 +537,51 @@
     return el('a', { class: 'tell-us', href: tellHref(o), title: 'Know this? Tell us' }, [el('span', { 'aria-hidden': 'true', text: '＋ ' }), label || 'Know this? Tell us']);
   }
 
+
+  /* ---------- Essentials: the ten practical guides, read in order ----------
+   * Each guide page ends with where you are in the series, the previous and next guide,
+   * a "was this useful?" question and a way to report a mistake. */
+  const ESSENTIALS = [
+    ['Getting around', 'travel.html', 'Flights, coaches, the train, ride apps and minibuses'],
+    ['Apps to download', 'apps.html', 'Mobile money, banks, rides and delivery, with links'],
+    ['Get ready', 'ready.html', 'Visa, SIM, money and safety: the checklist'],
+    ['Coming home', 'coming-home.html', 'Yellow Card, money and your home zone, for the diaspora'],
+    ['Directory', 'directory.html', 'Hospitals, offices, hotels, banks and universities'],
+    ['Emergency numbers', 'tools.html#emergency', 'Police 991 · Ambulance 907 · and what to do'],
+    ['Calendar and time', 'tools.html', 'Ethiopian date and time, prayer times, birr converter'],
+    ['Phrasebook', 'words.html', 'Words that open every door, with a quiz'],
+    ['Festivals and holidays', 'events.html', 'Every holiday this year, with countdowns'],
+    ['Irreecha', 'irreecha.html', 'What happens, what to bring, how to take part']
+  ];
+  function guideFooter() {
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const i = ESSENTIALS.findIndex(e => e[1] === file);
+    const main = document.querySelector('main');
+    if (i < 0 || !main || document.querySelector('.guide-foot')) return;
+    const prev = ESSENTIALS[i - 1], next = ESSENTIALS[i + 1];
+    const key = 'oromia.useful.' + file;
+    const voted = store.get(key, '');
+    const ask = el('div', { class: 'gf-useful', 'aria-live': 'polite' });
+    const drawAsk = v => {
+      if (v) { ask.replaceChildren(el('p', { class: 'gf-thanks', text: v === 'yes' ? 'Galatoomi! Glad it helped.' : 'Thanks for telling us. What was missing?' }), v === 'no' ? el('a', { class: 'btn btn-line', href: tellHref({ type: 'error', item: ESSENTIALS[i][0], missing: 'This guide did not help' }), text: 'Tell us what to fix' }) : null); return; }
+      ask.replaceChildren(el('p', { text: 'Was this guide useful?' }), el('div', { class: 'row' }, ['yes', 'no'].map(v2 => el('button', { class: 'btn btn-line gf-vote', type: 'button', onclick: () => { store.set(key, v2); drawAsk(v2); } }, [v2 === 'yes' ? '👍 Yes' : '👎 Not really']))));
+    };
+    drawAsk(voted);
+    const nav = (e, dir) => e ? el('a', { class: 'gf-link ' + dir, href: e[1] }, [el('small', { text: dir === 'prev' ? '← Previous' : 'Next →' }), el('strong', { text: e[0] })]) : el('span');
+    main.after(el('aside', { class: 'guide-foot', 'aria-label': 'More essentials' }, [el('div', { class: 'wrap' }, [
+      el('div', { class: 'gf-top' }, [
+        el('a', { class: 'gf-progress', href: 'index.html#essentials' }, [el('strong', { text: (i + 1) + ' of ' + ESSENTIALS.length }), ' essentials']),
+        el('a', { class: 'tell-us', href: tellHref({ type: 'error', item: ESSENTIALS[i][0] }) }, ['Notice something wrong? Tell us'])
+      ]),
+      ask,
+      el('nav', { class: 'gf-nav', 'aria-label': 'Previous and next guide' }, [nav(prev, 'prev'), nav(next, 'next')])
+    ])]));
+  }
+
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, ESSENTIALS,
     onLang(fn) { listeners.push(fn); }
   };
 })();

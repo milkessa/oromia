@@ -42,14 +42,16 @@
         <div class="pill-group" role="group" aria-label="Time of day" id="times"></div>
         <h1 class="greeting" id="greeting">Akkam bultan?</h1>
         <p class="gloss" id="gloss">Good morning: literally, how did you spend the night?</p>
-        <p class="lead" id="hero-sub" style="margin:0;max-width:520px">All of Oromia under one tree: places, seasons, culture and language. Pick a branch of the odaa to begin.</p>
-        <form class="search" role="search" action="search.html">
-          <label class="sr-only" for="q">Search</label>
-          <input id="q" name="q" type="search" placeholder="Search Bale, Irreecha, hospital…">
-          <button class="icon-btn" type="submit" aria-label="Search">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#120F0C" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#120F0C" stroke-width="2.2" stroke-linecap="round"/></svg>
-          </button>
-        </form>
+        <p class="lead hero-sub" id="hero-sub">All of Oromia in one place: where to go, how to get there, what it means, and who to call.</p>
+        <div class="hero-cta">
+          <a class="btn btn-paper btn-lg" href="#moods">Start exploring</a>
+          <a class="btn btn-glass btn-lg" href="#trip">Plan a trip</a>
+        </div>
+        <button class="hero-search" type="button" id="hero-search" aria-label="Search oromia.et">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Search Bale, Irreecha, a hospital…</span>
+          <kbd>/</kbd>
+        </button>
         <div class="hero-live" id="hero-live" aria-live="polite"></div>
       </div>
 
@@ -363,6 +365,15 @@
     </div>
   </section>
 
+  <section class="section" id="trip">
+    <div class="wrap">
+      <p class="kicker">Yeroo meeqa qabda? · How long do you have?</p>
+      <h2 class="section-title">Where to go, and how to fit it in</h2>
+      <div class="trip-tabs" id="trip-tabs" role="tablist" aria-label="Trip length"></div>
+      <div class="trip-plan" id="trip-plan" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="section" id="cities" style="padding-bottom:40px">
     <div class="wrap reveal">
       <p class="kicker">Magaalota · Cities</p>
@@ -386,6 +397,17 @@
         <div class="glance-card" id="glance-card" aria-live="polite"></div>
       </div>
       <div class="glance-map" id="glance-map"></div>
+    </div>
+  </section>
+
+  <section class="section" id="essentials">
+    <div class="wrap">
+      <p class="kicker">Barbaachisoo · Essentials</p>
+      <div class="moods-head">
+        <h2 class="section-title">The practical answers, in ten guides</h2>
+        <button class="btn btn-line" type="button" id="ess-search">Search everything</button>
+      </div>
+      <ol class="essentials" id="essentials-list"></ol>
     </div>
   </section>
 
@@ -449,6 +471,18 @@
     </div>
   </section>
 
+  <section class="section install-sec" id="install">
+    <div class="wrap install">
+      <div>
+        <p class="kicker">Bilbila kee irratti · On your phone</p>
+        <h2 class="section-title">Keep Little Oromia on your home screen</h2>
+        <p class="lead">It opens like an app, and the emergency numbers, directory and phrasebook keep working when the signal drops between towns.</p>
+        <div class="row" id="install-actions"></div>
+        <p class="note" id="install-note"></p>
+      </div>
+      <div class="install-phone" aria-hidden="true"><div class="ip-screen"><span class="ip-mark">oromia<em>.et</em></span><span class="ip-row"></span><span class="ip-row short"></span><span class="ip-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer"></div>

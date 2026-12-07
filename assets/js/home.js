@@ -22,11 +22,11 @@
       gloss: { en: 'Good evening.', om: 'Galgala gaarii.', am: 'እንደምን አመሻችሁ?' } }
   };
   const SUB = {
-    om: 'Oromiyaa guutuu bakka tokkotti: iddoowwan, yeroo, aadaa fi afaan. Damee muka odaa filadhu.',
-    en: 'All of Oromia under one tree: places, seasons, culture and language. Pick a branch of the odaa to begin.',
-    am: 'ኦሮሚያ በአንድ ዛፍ ሥር፦ ቦታዎች፣ ወቅቶች፣ ባህል እና ቋንቋ። ለመጀመር የኦዳ ቅርንጫፍ ይምረጡ።'
+    om: 'Oromiyaa guutuu bakka tokkotti: eessa deemtu, akkamitti geessu, hiikni isaa maal akka ta’e, eenyuunis bilbiltu.',
+    en: 'All of Oromia in one place: where to go, how to get there, what it means, and who to call.',
+    am: 'መላው ኦሮሚያ በአንድ ቦታ፦ የት እንደሚሄዱ፣ እንዴት እንደሚደርሱ፣ ትርጉሙ እና ማንን እንደሚደውሉ።'
   };
-  const PLACEHOLDER = { om: 'Barbaadi…', en: 'Search Bale, Irreecha, hospital…', am: 'ፈልግ…' };
+  const PLACEHOLDER = { om: 'Barbaadi: Baalee, Irreecha, hospitaala…', en: 'Search Bale, Irreecha, a hospital…', am: 'ፈልግ፦ ባሌ፣ ኢሬቻ፣ ሆስፒታል…' };
   const hour = new Date().getHours();
   let time = hour < 12 ? 'ganama' : hour < 18 ? 'guyyaa' : 'galgala';
 
@@ -38,7 +38,7 @@
     document.getElementById('greeting').textContent = g.hello;
     document.getElementById('gloss').textContent = g.gloss[lang] || g.gloss.en;
     document.getElementById('hero-sub').textContent = SUB[lang];
-    document.getElementById('q').placeholder = PLACEHOLDER[lang];
+    const hs = document.querySelector('#hero-search span'); if (hs) hs.textContent = PLACEHOLDER[lang];
     document.getElementById('hero').dataset.time = time;
     ['sun', 'sun-glow'].forEach(id => {
       document.getElementById(id).style.transform = `translate(${g.sun[0]}px, ${g.sun[1]}px)`;
