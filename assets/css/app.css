@@ -1094,10 +1094,11 @@ a.card:hover { border-color: var(--ink); transform: translateY(-2px); }
 .app.got .got-it span { color: var(--forest); }
 .app-what { margin: 0; color: var(--text-soft); font-size: 15.5px; line-height: 1.5; }
 .stores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
-.store { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; padding: 7px 14px 7px 11px; border-radius: 8px; min-height: 44px; border: 1.5px solid var(--ink); }
-.store span { display: flex; flex-direction: column; font-weight: 700; font-size: 14.5px; line-height: 1.1; }
-.store small { font-size: 10px; font-weight: 600; opacity: .8; letter-spacing: .02em; }
-.store:hover { background: var(--forest); border-color: var(--forest); }
+.store { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--ink); text-decoration: none; padding: 4px 10px 4px 8px; border-radius: 8px; min-height: 34px; border: 1px solid var(--line); }
+.store svg { width: 14px; height: 14px; }
+.store span { display: flex; flex-direction: column; font-weight: 700; font-size: 12.5px; line-height: 1.1; }
+.store small { font-size: 9px; font-weight: 600; opacity: .7; letter-spacing: .02em; }
+.store:hover { background: transparent; color: var(--forest); border-color: var(--forest); }
 .store-note { margin: 0; font-size: 12.5px; }
 @media (max-width: 560px) {
   .starter { grid-template-columns: 1fr; justify-items: start; }
