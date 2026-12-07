@@ -70,6 +70,51 @@
       "checked": "2026-12-05"
     },
     {
+      "cat": "emergency",
+      "name": "M-PESA help (Safaricom Ethiopia)",
+      "city": "All of Ethiopia",
+      "address": "Customer support line, free from a Safaricom line",
+      "phone": "733",
+      "web": "https://m-pesa.safaricom.et/contact-us",
+      "checked": "2026-12-07"
+    },
+    {
+      "cat": "emergency",
+      "name": "Fire and rescue",
+      "city": "All of Ethiopia",
+      "address": "",
+      "phone": "939",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "emergency",
+      "name": "Traffic police",
+      "city": "All of Ethiopia",
+      "address": "",
+      "phone": "945",
+      "web": "",
+      "checked": ""
+    },
+    {
+      "cat": "emergency",
+      "name": "Ethio telecom help",
+      "city": "All of Ethiopia",
+      "address": "Lost or blocked SIM, network problems",
+      "phone": "994",
+      "web": "https://www.ethiotelecom.et",
+      "checked": ""
+    },
+    {
+      "cat": "emergency",
+      "name": "Safaricom Ethiopia help",
+      "city": "All of Ethiopia",
+      "address": "Lost or blocked SIM, network problems",
+      "phone": "700",
+      "web": "https://www.safaricom.et",
+      "checked": ""
+    },
+    {
       "cat": "gov",
       "name": "Visit Oromia (Oromia tourism)",
       "city": "Finfinnee",

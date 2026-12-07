@@ -182,6 +182,7 @@
           ...GROUPS.map(groupEl)
         ]),
         el('div', { class: 'bar-tools' }, [
+          el('a', { class: 'wx-chip', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
           el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromia.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
             el('span', { html: SEARCH }), el('span', { class: 'st-text', 'data-i18n': 'search', text: t('search') }), el('kbd', { class: 'st-kbd', text: isMac ? '⌘K' : 'Ctrl K' })
           ]),
@@ -236,6 +237,15 @@
     nav.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); opener.focus(); } });
     const sync = () => { if (!mq.matches) setMenu(false); };
     if (mq.addEventListener) mq.addEventListener('change', sync);
+
+    // Small live weather chip for Finfinnee (wide screens only).
+    weather(9.03, 38.74).then(w => {
+      const chip = document.getElementById('top-weather'); if (!chip || !w || !w.current) return;
+      const d = describeWeather(w.current.weather_code), tc = Math.round(w.current.temperature_2m);
+      chip.replaceChildren(el('span', { html: d.svg(16) }), el('span', { text: tc + '°C Finfinnee' }));
+      chip.setAttribute('aria-label', 'Weather in Finfinnee: ' + tc + ' degrees, ' + d.text);
+      chip.hidden = false;
+    }).catch(() => {});
   }
 
   /* ---------- Search palette (Ctrl/⌘ K or /) ----------
@@ -264,7 +274,10 @@
           el('a', { class: 'foot-sos', href: 'tools.html#emergency', text: 'Emergency · 991 · 907' })
         ]),
         ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
-        col('oromia.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']])
+        col('oromia.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']]),
+        el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: 'Official' }), el('ul', {}, [
+          ['Ethiopia e-Visa', 'https://www.evisa.gov.et'], ['National Bank of Ethiopia', 'https://nbe.gov.et'], ['Ethiopian Airlines', 'https://www.ethiopianairlines.com']
+        ].map(([label, href]) => el('li', {}, [el('a', { href, target: '_blank', rel: 'noopener', text: label })])))])
       ]),
       el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' }), el('span', { class: 'made-with', 'data-i18n': 'footer.made', text: t('footer.made') })])
     ]);

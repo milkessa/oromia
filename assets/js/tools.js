@@ -112,3 +112,16 @@
   });
   O.onLang(() => { if (document.getElementById('em')) { fillMonths(); renderToday(); convertG(); } });
 })();
+
+/* Emergency: save the numbers to the phone's contacts as a vCard, so they work with no signal or browser. */
+(function () {
+  const btn = document.getElementById('save-contacts'); if (!btn) return;
+  const CONTACTS = [['Police (Ethiopia)', '991'], ['Ambulance (Ethiopia)', '907']];
+  btn.addEventListener('click', () => {
+    const vcf = CONTACTS.map(([n, tel]) => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + n, 'N:' + n + ';;;;', 'ORG:Emergency · oromia.et', 'TEL;TYPE=VOICE:' + tel, 'END:VCARD'].join('\r\n')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'oromia-emergency-numbers.vcf'; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    const note = document.getElementById('save-contacts-note'); if (note) note.textContent = 'Downloaded. Open the file to add the numbers to your contacts.';
+  });
+})();

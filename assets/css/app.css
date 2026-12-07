@@ -2031,7 +2031,7 @@ textarea.select, textarea { min-height: 120px; }
 }
 /* ---------- Footer ---------- */
 .site-footer { margin-top: 0; background: var(--paper); border-top: 1px solid var(--line); color: var(--text-soft); font-size: 15px; }
-.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); gap: 32px; padding-block: 56px 32px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr repeat(6, minmax(0, 1fr)); gap: 32px; padding-block: 56px 32px; }
 .foot-logo { margin: 0 0 8px; font: 800 22px/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
 .foot-logo em { font-style: normal; font-weight: 600; color: var(--green-600); }
 .foot-brand p { margin: 0 0 14px; max-width: 30ch; }
@@ -2193,3 +2193,9 @@ svg text { font-family: var(--font-body) !important; font-style: normal !importa
 .city-hero h1, .capital h2, .capital h3 { overflow-wrap: anywhere; font-size: clamp(40px, 13vw, 96px); }
 .hh-text { grid-template-columns: minmax(0, 1fr); }
 .next-event .kicker, .irreecha-hero .kicker, .city-hero .kicker { color: rgba(255, 255, 255, .96) !important; }
+.wx-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; color: var(--text-soft); font: 600 13px/1 var(--font-body); text-decoration: none; white-space: nowrap; }
+.wx-chip:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 1279px) { .wx-chip { display: none !important; } }
+.gf-progress { gap: 5px; }
+.tell-us { border: 1px solid var(--line-2) !important; background: var(--surface) !important; color: var(--text-soft) !important; font-weight: 600 !important; min-height: 36px; padding: 0 12px !important; }
+.tell-us:hover { border-color: var(--ink) !important; background: var(--surface) !important; color: var(--ink) !important; }
