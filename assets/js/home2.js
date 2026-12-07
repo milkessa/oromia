@@ -62,7 +62,7 @@
     }));
     data.dated.filter(e => e.date).forEach(e => { const d = new Date(e.date + 'T00:00:00'); if (d >= start) list.push({ name: e.name, date: d }); });
     list.sort((a, b) => a.date - b.date);
-    return list[0] ? { name: list[0].name, days: Math.ceil((list[0].date - start) / 864e5) } : null;
+    return list[0] ? { name: list[0].name, date: list[0].date, days: Math.ceil((list[0].date - start) / 864e5) } : null;
   }
 
   /* ------------------------------------------------------------ hero: instant search */
@@ -244,6 +244,137 @@
     );
   }
 
+
+  /* ------------------------------------------------------------ play with Oromia (bento) */
+  const GRADES = [['Daballe', 0, 8, 'Childhood, free of duties'], ['Junior Gaammee', 9, 16, 'The years of learning'], ['Foollee', 17, 24, 'Training as a young defender'], ['Kuusaa', 25, 32, 'Serving in defence'], ['Raabaa Doorii', 33, 40, 'Preparing to lead'], ['Gadaa', 41, 48, 'The years of leadership'], ['Yuuba I', 49, 56, 'Advising those in power'], ['Yuuba II–III', 57, 72, 'Keepers of the law'], ['Gadaamoojjii', 73, 80, 'Conducting the rites'], ['Jaarsa', 81, 120, 'Honoured elders']];
+  const INTERESTS = [['lakes', 'Lakes'], ['mountains', 'Mountains'], ['wildlife', 'Wildlife'], ['culture', 'Culture'], ['coffee', 'Coffee'], ['hiking', 'Hiking'], ['city', 'City life'], ['hot springs', 'Hot springs']];
+  const ICO = p => '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function tile(cls, kicker, title, body, more) {
+    return el('article', { class: 'tile-b ' + cls }, [
+      el('header', { class: 'tb-head' }, [el('p', { class: 'mood-type', text: kicker }), more ? el('a', { class: 'tb-more', href: more[1], text: more[0] + ' →' }) : null]),
+      title ? el('h3', { class: 'tb-title', text: title }) : null
+    ].concat(body).filter(Boolean));
+  }
+
+  async function countdownTile() {
+    const n = await nextHoliday().catch(() => null);
+    const digits = el('div', { class: 'cd' });
+    const name = el('h3', { class: 'tb-title', text: n ? n.name : 'Holidays' });
+    const when = el('p', { class: 'tb-sub', text: n ? n.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '' });
+    const unit = (v, l) => el('div', { class: 'cd-u' }, [el('strong', { text: String(v).padStart(2, '0') }), el('small', { text: l })]);
+    const paint = () => {
+      if (!n) return;
+      // count to midnight at the start of the holiday, Ethiopia time (UTC+3)
+      const target = Date.UTC(n.date.getFullYear(), n.date.getMonth(), n.date.getDate()) - 3 * 3600e3;
+      let ms = Math.max(0, target - Date.now());
+      const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+      const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+      const m = Math.floor(ms / 6e4); const sec = Math.floor((ms - m * 6e4) / 1000);
+      digits.replaceChildren(unit(d, 'days'), unit(h, 'hours'), unit(m, 'min'), unit(sec, 'sec'));
+    };
+    paint(); setInterval(paint, 1000);
+    return tile('tb-count', 'Ayyaana itti aanu · Next holiday', null, [name, when, digits], ['All holidays', 'events.html']);
+  }
+
+  function todayTile() {
+    const clock = el('div', { class: 'td-clock' });
+    const conv = el('p', { class: 'td-conv', 'aria-live': 'polite' });
+    const input = el('input', { type: 'date', class: 'select', 'aria-label': 'Pick a date to convert' });
+    const paint = () => {
+      const t = O.ethiopian.time(), [ey, em, ed] = O.ethiopian.today();
+      clock.replaceChildren(
+        el('div', {}, [el('strong', { class: 'td-big', text: ed + ' ' + O.ethiopian.monthName(em, 'om') }), el('span', { class: 'td-year', text: String(ey) })]),
+        el('div', { class: 'td-time' }, [el('strong', { text: t.hour + ':' + String(t.minute).padStart(2, '0') }), el('small', { text: 'sa’aatii ' + t.part.om })])
+      );
+    };
+    input.addEventListener('input', () => {
+      if (!input.value) { conv.textContent = ''; return; }
+      const [y, m, d] = input.value.split('-').map(Number);
+      const [ey, em, ed] = O.ethiopian.fromGregorian(y, m, d);
+      conv.replaceChildren('In the Ethiopian calendar: ', el('strong', { text: ed + ' ' + O.ethiopian.monthName(em, 'om') + ' ' + ey }));
+    });
+    paint(); setInterval(paint, 30000);
+    return tile('tb-today', 'Har’a · Today in Ethiopia', null, [clock, el('label', { class: 'td-label', text: 'Your birthday, or any date:' }), input, conv], ['Calendar tools', 'tools.html']);
+  }
+
+  async function quizTile() {
+    let all = [];
+    try { all = (await O.loadJSON('data/phrases.json')).groups.flatMap(g => g.items).filter(p => p.om && p.en); } catch (e) { /* none */ }
+    const box = el('div', { class: 'qz' });
+    let streak = 0, best = O.store.get('oromia.homeBest', 0);
+    const ask = () => {
+      if (all.length < 4) return;
+      const pick = all.slice().sort(() => Math.random() - .5);
+      const q = pick[0], opts = pick.slice(0, 3).sort(() => Math.random() - .5);
+      box.replaceChildren(
+        el('p', { class: 'qz-q' }, ['What does ', el('strong', { text: '“' + q.om + '”' }), ' mean?']),
+        el('div', { class: 'qz-opts' }, opts.map(o => el('button', { class: 'qz-opt', type: 'button', onclick: ev => {
+          const right = o === q;
+          box.querySelectorAll('.qz-opt').forEach(b => { b.disabled = true; if (b.textContent === q.en) b.classList.add('right'); });
+          if (!right) ev.currentTarget.classList.add('wrong');
+          streak = right ? streak + 1 : 0; if (streak > best) { best = streak; O.store.set('oromia.homeBest', best); }
+          box.append(el('div', { class: 'qz-foot' }, [el('span', { class: right ? 'qz-yes' : 'qz-no', text: right ? 'Sirrii! Correct.' : 'Not quite.' }), el('span', { class: 'qz-streak', text: '🔥 ' + streak + ' · best ' + best }), el('button', { class: 'btn btn-red', type: 'button', onclick: ask }, ['Next'])]));
+        } }, [o.en])))
+      );
+    };
+    ask();
+    return tile('tb-quiz', 'Afaan Oromoo · Quick quiz', null, [box], ['Phrasebook', 'words.html']);
+  }
+
+  function gadaaTile() {
+    const age = O.store.get('oromia.age', 30);
+    const slider = el('input', { type: 'range', min: '0', max: '95', value: String(age), 'aria-label': 'Your age', class: 'gd-range' });
+    const out = el('div', { class: 'gd-out', 'aria-live': 'polite' });
+    const segs = el('div', { class: 'gd-segs', 'aria-hidden': 'true' }, GRADES.map(() => el('i')));
+    const paint = () => {
+      const a = Number(slider.value); O.store.set('oromia.age', a);
+      const i = GRADES.findIndex(g => a >= g[1] && a <= g[2]); const g = GRADES[i];
+      [...segs.children].forEach((s, j) => s.classList.toggle('on', j <= i));
+      out.replaceChildren(el('span', { class: 'gd-age', text: 'Age ' + a }), el('strong', { class: 'gd-name', text: g[0] }), el('span', { class: 'gd-role', text: g[3] + (a < 41 ? ' · ' + (41 - a) + ' years to leadership' : '') }));
+    };
+    slider.addEventListener('input', paint); paint();
+    return tile('tb-gadaa', 'Sirna Gadaa · Your life stage', 'Where would you stand?', [out, segs, slider], ['Gadaa explained', 'culture.html']);
+  }
+
+  function tripTile() {
+    let days = 4; const picked = new Set(['lakes', 'culture']);
+    const num = el('strong', { class: 'tp-days' });
+    const chips = el('div', { class: 'tp-chips' });
+    const go = el('a', { class: 'btn btn-red tp-go' });
+    const paint = () => {
+      num.textContent = String(days);
+      chips.replaceChildren(...INTERESTS.map(([id, l]) => el('button', { type: 'button', class: 'tp-chip', 'aria-pressed': String(picked.has(id)), onclick: () => { picked.has(id) ? picked.delete(id) : picked.add(id); paint(); } }, [l])));
+      go.href = 'plan.html#' + new URLSearchParams({ d: days, i: [...picked].join(','), s: '1' }).toString();
+      go.textContent = 'Build my ' + days + '-day plan →';
+    };
+    const step = d => () => { days = Math.min(14, Math.max(1, days + d)); paint(); };
+    paint();
+    return tile('tb-trip', 'Karoora · Trip builder', null, [
+      el('div', { class: 'tp-row' }, [el('span', { text: 'I have' }), el('button', { class: 'tp-step', type: 'button', 'aria-label': 'One day less', onclick: step(-1), text: '−' }), num, el('button', { class: 'tp-step', type: 'button', 'aria-label': 'One day more', onclick: step(1), text: '+' }), el('span', { text: 'days and I love…' })]),
+      chips, go
+    ]);
+  }
+
+  const DOCK = [
+    ['Irreecha', 'irreecha.html', 'M12 21V9M12 9c0-3 2-5 5-6-1 3-2 5-5 6zM12 12c0-3-2-5-5-6 1 3 2 5 5 6zM6 21h12'],
+    ['Getting around', 'travel.html', 'M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7a2 2 0 0 0-1.9 1.4zM7 17v2M17 17v2'],
+    ['Map', 'map.html', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
+    ['Apps', 'apps.html', 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2'],
+    ['Tours and vlogs', 'tours.html', 'M3 7h13v10H3zM16 10l5-3v10l-5-3'],
+    ['Music', 'music.html', 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],
+    ['Coming home', 'coming-home.html', 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5'],
+    ['Get ready', 'ready.html', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'],
+    ['Learn Qubee', 'qubee.html', 'M4 19V5h6a3 3 0 0 1 0 6H4M14 19l3-8 3 8M15 16h4'],
+    ['Directory', 'directory.html', 'M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2zM18 8h2M18 12h2M8 9h6M8 13h6'],
+    ['Contribute', 'contribute.html', 'M12 5v14M5 12h14']
+  ];
+  async function playSection() {
+    const bento = $('bento'); if (!bento) return;
+    bento.replaceChildren(await countdownTile(), todayTile(), await quizTile(), gadaaTile(), tripTile());
+    $('dock').replaceChildren(...DOCK.map(([l, h, p], i) => el('a', { class: 'dock-item', href: h, style: '--i:' + i }, [el('span', { class: 'dock-ico', html: ICO(p) }), el('span', { class: 'dock-l', text: l })])));
+  }
+
   /* ------------------------------------------------------------ start */
   document.addEventListener('DOMContentLoaded', async () => {
     heroLive();
@@ -258,7 +389,7 @@
     } catch (e) { return; }
     buildIndex(apps); suggest();
     if ($('mood-tabs')) { drawTabs(); drawStage(); $('surprise').addEventListener('click', surprise); }
-    glance(); watch();
+    glance(); watch(); playSection();
     O.onLang(() => { drawTabs(); });
   });
 })();
