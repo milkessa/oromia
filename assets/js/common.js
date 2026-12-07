@@ -11,7 +11,7 @@
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
       'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
-      'footer.tag': 'Oromiyaa xiqqoo: Oromiyaa guutuu bakka tokkotti.',
+      'footer.tag': 'Oromiyaa xiqqoo: Oromiyaa guutuu bakka tokkotti.', 'footer.made': 'Jaalalaan hojjetame ❤',
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
     },
     en: {
@@ -19,7 +19,7 @@
       'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
       'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.tours': 'Tours and vlogs', 'nav.apps': 'Apps to download', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
       'menu': 'Menu', 'search': 'Search',
-      'footer.tag': 'Little Oromia: all of Oromia in one place.',
+      'footer.tag': 'Little Oromia: all of Oromia in one place.', 'footer.made': 'Made with jaalala ❤ (that’s love)',
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
     },
     am: {
@@ -27,7 +27,7 @@
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
       'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
       'menu': 'ማውጫ', 'search': 'ፈልግ',
-      'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።',
+      'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።', 'footer.made': 'በጃለላ (በፍቅር) የተሰራ ❤',
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
     }
   };
@@ -88,7 +88,6 @@
     const header = el('header', { class: 'site-header' }, [
       el('div', { class: 'topbar' }, [el('div', { class: 'wrap' }, [
         el('a', { class: 'top-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907']),
-        el('a', { class: 'top-link', href: 'https://visitoromia.org/', text: 'Visit Oromia' }),
         el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, [
           langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic')
         ])
@@ -144,9 +143,9 @@
         ]),
         col('Explore', NAV.map(([k, h]) => [k, h, 'nav.' + k])),
         col('Learn and prepare', MORE.map(([k, h]) => [k, h, 'nav.' + k])),
-        col('oromia.et', [['Visit Oromia', 'https://visitoromia.org/'], ['Report a change', 'contribute.html', 'footer.report'], ['About and privacy', 'about.html'], ['Search', 'search.html', 'search']])
+        col('oromia.et', [['Report a change', 'contribute.html', 'footer.report'], ['About and privacy', 'about.html'], ['Search', 'search.html', 'search']])
       ]),
-      el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' })])
+      el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' }), el('span', { class: 'made-with', 'data-i18n': 'footer.made', text: t('footer.made') })])
     ]);
     host.replaceWith(footer);
   }

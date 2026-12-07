@@ -703,3 +703,4 @@ a.live-chip:hover { border-color: var(--ochre); }
 .g-label.cap { font-size: 14px; font-family: var(--font-display); }
 .mp-mini[hidden], .suggest-list[hidden], .compare[hidden] { display: none !important; }
 .g-hit { fill: transparent; }
+.made-with { color: var(--ochre) !important; font-weight: 700; }
