@@ -1,0 +1,313 @@
+# oromia.et content editor (Sveltia CMS). Each "file" below is one file in data/.
+# Every field that a data file has is listed here, so saving from the editor never drops anything.
+# If you add a new field to a data file, add it here too.
+# Not editable here on purpose: zones.json (travel safety: change only with a source),
+# cities.json (nested lists), circuits.json and translations.json. Edit those on GitHub.
+
+backend:
+  name: github
+  repo: milkessa/oromia
+  branch: main
+  commit_messages:
+    update: "Editor: update {{slug}}"
+
+media_folder: assets/img/uploads
+public_folder: assets/img/uploads
+
+editor:
+  preview: false
+
+collections:
+  - name: content
+    label: "Site content"
+    format: json
+    files:
+
+      - name: directory
+        label: "Directory (addresses and phone numbers)"
+        file: data/directory.json
+        fields:
+          - &notes { label: "Notes for editors", name: _howto, widget: text, required: false }
+          - label: "Entries"
+            name: entries
+            widget: list
+            summary: "{{fields.name}} · {{fields.city}}"
+            fields:
+              - { label: "Category", name: cat, widget: select, options: [emergency, gov, hotel, health, travel, bank, edu, culture] }
+              - { label: "Name", name: name, widget: string }
+              - { label: "City", name: city, widget: string, required: false }
+              - { label: "Address", name: address, widget: string, required: false, hint: "Leave empty rather than guess." }
+              - { label: "Phone", name: phone, widget: string, required: false, hint: "Only numbers confirmed by phone or visit." }
+              - { label: "Website", name: web, widget: string, required: false }
+              - &checked { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
+          - label: "Category names"
+            name: categories
+            widget: object
+            collapsed: true
+            fields:
+              - label: "Emergency"
+                name: emergency
+                widget: object
+                fields: &catlabel
+                  - { label: "English", name: en, widget: string }
+                  - { label: "Afaan Oromoo", name: om, widget: string }
+                  - { label: "Amharic", name: am, widget: string }
+                  - { label: "Colour", name: color, widget: string }
+              - { label: "Government", name: gov, widget: object, fields: *catlabel }
+              - { label: "Hotels", name: hotel, widget: object, fields: *catlabel }
+              - { label: "Health", name: health, widget: object, fields: *catlabel }
+              - { label: "Travel", name: travel, widget: object, fields: *catlabel }
+              - { label: "Banks", name: bank, widget: object, fields: *catlabel }
+              - { label: "Education", name: edu, widget: object, fields: *catlabel }
+              - { label: "Culture", name: culture, widget: object, fields: *catlabel }
+
+      - name: places
+        label: "Places to visit"
+        file: data/places.json
+        fields:
+          - *notes
+          - label: "Places"
+            name: places
+            widget: list
+            summary: "{{fields.name}} · {{fields.zone}}"
+            fields:
+              - { label: "ID (lowercase, no spaces)", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Zone", name: zone, widget: string }
+              - { label: "Type", name: type, widget: string }
+              - { label: "Summary", name: summary, widget: text, required: false }
+              - { label: "Distance from Finfinnee", name: distance, widget: string, required: false }
+              - { label: "Entry fee", name: fee, widget: string, required: false }
+              - { label: "Best season", name: season, widget: string, required: false }
+              - { label: "Tour", name: tour, widget: text, required: false }
+              - { label: "Tour stops", name: tourStops, widget: list, required: false, field: &strings { label: "Item", name: item, widget: string } }
+              - { label: "How to get there (one step each)", name: getThere, widget: list, required: false, field: *strings }
+              - { label: "Where to stay", name: stay, widget: list, required: false, field: *strings }
+              - { label: "Nearby", name: nearby, widget: list, required: false, field: *strings }
+              - { label: "Source", name: source, widget: string, required: false }
+              - { label: "Latitude", name: lat, widget: number, value_type: float, required: false }
+              - { label: "Longitude", name: lon, widget: number, value_type: float, required: false }
+              - { label: "Wikipedia page title", name: wiki, widget: string, required: false }
+
+      - name: events
+        label: "Festivals and holidays"
+        file: data/events.json
+        fields:
+          - *notes
+          - label: "Same date every year (Ethiopian calendar)"
+            name: fixed
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Afaan Oromoo name", name: om, widget: string, required: false }
+              - { label: "Month (1-13)", name: month, widget: number, value_type: int, min: 1, max: 13 }
+              - { label: "Day", name: day, widget: number, value_type: int, min: 1, max: 30 }
+              - { label: "Type", name: type, widget: string }
+              - { label: "About", name: about, widget: text, required: false }
+          - label: "Changes every year (Gregorian date)"
+            name: dated
+            widget: list
+            summary: "{{fields.name}} · {{fields.date}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Afaan Oromoo name", name: om, widget: string, required: false }
+              - { label: "Date (YYYY-MM-DD)", name: date, widget: string }
+              - { label: "Type", name: type, widget: string }
+              - { label: "About", name: about, widget: text, required: false }
+
+      - name: operators
+        label: "Tour operators"
+        file: data/operators.json
+        fields:
+          - *notes
+          - *checked
+          - { label: "Source", name: source, widget: string, required: false }
+          - { label: "Source link", name: source_url, widget: string, required: false }
+          - label: "Operators"
+            name: operators
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Founded (year)", name: founded, widget: number, value_type: int, required: false }
+              - { label: "Team", name: team, widget: string, required: false }
+              - { label: "Office", name: office, widget: string, required: false }
+              - { label: "Website", name: web, widget: string, required: false }
+              - { label: "Profile link", name: profile, widget: string, required: false }
+              - { label: "Rating", name: rating, widget: number, value_type: float, required: false }
+              - { label: "Number of reviews", name: reviews, widget: number, value_type: int, required: false }
+              - { label: "Tours in total", name: tours_total, widget: number, value_type: int, required: false }
+              - label: "Trips in Oromia"
+                name: trips
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Days", name: days, widget: number, value_type: int, required: false }
+                  - { label: "From (USD)", name: from_usd, widget: number, value_type: int, required: false }
+                  - { label: "Places", name: places, widget: list, required: false, field: *strings }
+
+      - name: songs
+        label: "Music player songs"
+        file: data/songs.json
+        fields:
+          - *notes
+          - *checked
+          - label: "Songs"
+            name: songs
+            widget: list
+            summary: "{{fields.title}} · {{fields.artist}}"
+            fields:
+              - { label: "YouTube video ID", name: id, widget: string, hint: "The part after watch?v= in an official upload's link." }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Artist", name: artist, widget: string }
+              - { label: "Year", name: year, widget: number, value_type: int, required: false }
+              - { label: "Note", name: note, widget: text, required: false }
+
+      - name: music
+        label: "Music artists"
+        file: data/music.json
+        fields:
+          - *notes
+          - label: "Artists"
+            name: artists
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Note", name: note, widget: text, required: false }
+              - { label: "Wikipedia page title", name: wiki, widget: string, required: false }
+              - label: "Official links"
+                name: links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "Link", name: url, widget: string }
+
+      - name: videos
+        label: "Travel films"
+        file: data/videos.json
+        fields:
+          - *notes
+          - *checked
+          - label: "Videos"
+            name: videos
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "YouTube video ID", name: id, widget: string }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Place", name: place, widget: string, required: false }
+              - { label: "Official upload", name: official, widget: boolean, required: false }
+              - { label: "Kind", name: kind, widget: string, required: false }
+
+      - name: apps
+        label: "Apps to download"
+        file: data/apps.json
+        fields:
+          - *notes
+          - *checked
+          - label: "Categories"
+            name: categories
+            widget: list
+            collapsed: true
+            summary: "{{fields.en}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "English", name: en, widget: string }
+              - { label: "Afaan Oromoo", name: om, widget: string, required: false }
+              - { label: "Colour", name: color, widget: string, required: false }
+          - label: "Apps"
+            name: apps
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Made by", name: by, widget: string, required: false }
+              - { label: "Category ID", name: cat, widget: string }
+              - { label: "What it does", name: what, widget: text, required: false }
+              - { label: "Who it's for", name: who, widget: list, required: false, field: *strings }
+              - { label: "Google Play link", name: android, widget: string, required: false }
+              - { label: "App Store link", name: ios, widget: string, required: false }
+              - { label: "Essential", name: essential, widget: boolean, required: false }
+              - { label: "Icon letters", name: mono, widget: string, required: false }
+
+      - name: phrases
+        label: "Phrasebook"
+        file: data/phrases.json
+        fields:
+          - *notes
+          - label: "Groups"
+            name: groups
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - label: "Phrases"
+                name: items
+                widget: list
+                summary: "{{fields.om}} · {{fields.en}}"
+                fields:
+                  - { label: "Afaan Oromoo", name: om, widget: string }
+                  - { label: "English", name: en, widget: string }
+                  - { label: "Amharic", name: am, widget: string, required: false }
+                  - { label: "Checked by a native speaker", name: checked, widget: boolean, required: false }
+
+      - name: rewards
+        label: "Contributor rewards (birr)"
+        file: data/rewards.json
+        fields:
+          - *notes
+          - { label: "Sample amounts (untick once the team agrees the real ones)", name: sample, widget: boolean }
+          - { label: "Currency", name: currency, widget: string }
+          - { label: "Minimum payout (ETB)", name: min_payout, widget: number, value_type: int }
+          - { label: "Usually paid within (e.g. 14 days)", name: pay_within, widget: string, required: false }
+          - { label: "Contact for payment questions", name: contact, widget: string, required: false }
+          - label: "Rates"
+            name: rates
+            widget: list
+            summary: "{{fields.label}}: {{fields.etb}} ETB"
+            fields:
+              - { label: "Contribution type", name: type, widget: select, options: [address, place, photo, translation, voice, proverb, music, operator, error] }
+              - { label: "ETB", name: etb, widget: number, value_type: int, min: 0 }
+              - { label: "Label", name: label, widget: string }
+              - { label: "Paid per", name: unit, widget: string }
+          - label: "Payment methods"
+            name: methods
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Name", name: label, widget: string }
+              - { label: "What to ask for", name: field, widget: string }
+              - { label: "Example in the box", name: placeholder, widget: string, required: false }
+              - { label: "Kind", name: kind, widget: select, options: [phone, text] }
+              - { label: "Note", name: note, widget: string, required: false }
+          - { label: "Rules", name: rules, widget: list, field: *strings }
+
+      - name: contribute
+        label: "Contribute settings and thank-you wall"
+        file: data/contribute.json
+        fields:
+          - *notes
+          - { label: "Tally form ID", name: tally_form, widget: string, required: false, hint: "The part after tally.so/r/" }
+          - { label: "Telegram link", name: telegram, widget: string, required: false }
+          - { label: "Email", name: email, widget: string, required: false }
+          - label: "Thank-you wall (only people who ticked 'Thank me by name')"
+            name: contributors
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "City", name: city, widget: string, required: false }
+              - { label: "What they helped with", name: helped, widget: string, required: false }

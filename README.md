@@ -132,6 +132,23 @@ Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chi
 
 How a reward request travels: the contributor ticks "Pay me a reward", picks a method and types their number or account. With a Tally form, it goes privately to the team. Without one, the public GitHub note says only that a reward was requested and which method; the number is left out, and the team asks for it on acceptance (or the contributor uses Copy and sends it by Telegram or email). Payouts are made by the team by hand after review. Each browser keeps its own list of what it sent and the estimated amounts; the site itself never stores or pays money.
 
+## Content editor (`/admin`)
+
+A form-based editor for the team, so nobody has to edit JSON on GitHub. It runs on GitHub Pages with no server: [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (free, MIT licence), set up in `admin/config.yml`.
+
+**Give someone access (once per person):**
+1. They need a GitHub account, added as a collaborator on `milkessa/oromia` (repo Settings → Collaborators).
+2. They create a fine-grained personal access token at github.com/settings/personal-access-tokens: Repository access → Only `milkessa/oromia`; Permissions → Contents: Read and write. Give it an expiry date (90 days is sensible).
+3. They open `https://<site>/admin/`, choose **Sign in with Token** and paste it. The token stays in their own browser.
+
+**What they can edit:** directory, places, festivals, tour operators, songs, music artists, travel films, apps, phrasebook, reward amounts and the contribute settings with the thank-you wall. Each Save is a commit on `main`, and the live site updates within a couple of minutes.
+
+**Deliberately not in the editor:** `zones.json` (travel safety: change only with an official source), `cities.json`, `circuits.json` and `translations.json`. Edit those on GitHub.
+
+If you add a field to a data file, add it to `admin/config.yml` as well, or the editor will not show it. The editor's script is pinned to one version in `admin/index.html`; update the number there to upgrade.
+
+**Rewards payouts** are tracked outside the site, in the team's "oromia.et Rewards Payouts" spreadsheet: one row per contribution, its status, the ETB it earns (worked out from the Rates tab), how and when it was paid, and a Contributors tab with what each person is owed. Keep the Rates tab and `data/rewards.json` in step.
+
 ## Navigation, search and guides (v12)
 
 - **Navigation** has four groups (Explore, Plan, Culture, Practical), defined once in `GROUPS` in `assets/js/common.js`. On desktop each opens a small panel; on phones and tablets the menu button opens a drawer with every group. A skip link, keyboard support (Enter, Tab, Escape) and a Finfinnee weather chip are built in.
