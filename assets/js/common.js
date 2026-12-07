@@ -8,6 +8,7 @@
 (function () {
   const STRINGS = {
     om: {
+      'tab.home': 'Mana', 'tab.explore': 'Daawwannaa', 'tab.plan': 'Karoora',
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
       'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.emergency': 'Lakkoofsota balaa', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
@@ -16,6 +17,7 @@
       'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
     },
     en: {
+      'tab.home': 'Home', 'tab.explore': 'Explore', 'tab.plan': 'Plan',
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
       'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
       'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.tours': 'Tours and vlogs', 'nav.apps': 'Apps to download', 'nav.emergency': 'Emergency numbers', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
@@ -24,6 +26,7 @@
       'footer.report': 'Report a change', 'save': 'Save', 'saved': 'Saved'
     },
     am: {
+      'tab.home': 'መነሻ', 'tab.explore': 'ያስሱ', 'tab.plan': 'ዕቅድ',
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
       'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.emergency': 'የአደጋ ጊዜ ቁጥሮች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
@@ -32,6 +35,7 @@
       'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
     },
     ar: {
+      'tab.home': 'الرئيسية', 'tab.explore': 'استكشف', 'tab.plan': 'خطّط',
       'nav.cities': 'المدن', 'nav.map': 'الخريطة', 'nav.plan': 'خطّط لرحلة', 'nav.directory': 'الدليل',
       'nav.events': 'الفعاليات', 'nav.words': 'كتاب العبارات', 'nav.tools': 'أدوات', 'nav.saved': 'المحفوظات',
       'nav.travel': 'التنقل', 'nav.culture': 'الثقافة', 'nav.more': 'المزيد', 'nav.irreecha': 'إريتشا', 'nav.qubee': 'تعلّم كوبي', 'nav.ready': 'استعد', 'nav.cominghome': 'العودة إلى الوطن', 'nav.tours': 'الجولات والفيديو', 'nav.apps': 'تطبيقات للتنزيل', 'nav.emergency': 'أرقام الطوارئ', 'nav.music': 'الموسيقى', 'nav.contribute': 'ساهم',
@@ -40,6 +44,7 @@
       'footer.report': 'أبلغ عن تغيير', 'save': 'احفظ', 'saved': 'محفوظ'
     },
     zh: {
+      'tab.home': '首页', 'tab.explore': '探索', 'tab.plan': '规划',
       'nav.cities': '城市', 'nav.map': '地图', 'nav.plan': '规划行程', 'nav.directory': '通讯录',
       'nav.events': '活动', 'nav.words': '常用语', 'nav.tools': '工具', 'nav.saved': '收藏',
       'nav.travel': '交通出行', 'nav.culture': '文化', 'nav.more': '更多', 'nav.irreecha': '伊雷查节', 'nav.qubee': '学习 Qubee', 'nav.ready': '出行准备', 'nav.cominghome': '回家', 'nav.tours': '旅游与视频', 'nav.apps': '必备应用', 'nav.emergency': '紧急电话', 'nav.music': '音乐', 'nav.contribute': '参与贡献',
@@ -48,6 +53,7 @@
       'footer.report': '报告更正', 'save': '收藏', 'saved': '已收藏'
     },
     fr: {
+      'tab.home': 'Accueil', 'tab.explore': 'Explorer', 'tab.plan': 'Préparer',
       'nav.cities': 'Villes', 'nav.map': 'Carte', 'nav.plan': 'Préparer un voyage', 'nav.directory': 'Annuaire',
       'nav.events': 'Événements', 'nav.words': 'Guide de conversation', 'nav.tools': 'Outils', 'nav.saved': 'Enregistrés',
       'nav.travel': 'Se déplacer', 'nav.culture': 'Culture', 'nav.more': 'Plus', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Apprendre le Qubee', 'nav.ready': 'Se préparer', 'nav.cominghome': 'Le retour au pays', 'nav.tours': 'Circuits et vidéos', 'nav.apps': 'Applis à télécharger', 'nav.emergency': 'Numéros d’urgence', 'nav.music': 'Musique', 'nav.contribute': 'Contribuer',
@@ -62,8 +68,9 @@
   ];
   const MORE = [['tours', 'tours.html'], ['apps', 'apps.html'], ['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['cominghome', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
   const LANGS = ['om', 'en', 'am', 'ar', 'zh', 'fr'];
-  // The three languages after Amharic sit in a small "more languages" menu: [code, own name, short, English name].
-  const MORE_LANGS = [['ar', 'العربية', 'ع', 'Arabic'], ['zh', '中文', '中', 'Chinese'], ['fr', 'Français', 'FR', 'French']];
+  // Every language, in the header's language menu: [code, own name, short, English name].
+  const ALL_LANGS = [['om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'], ['en', 'English', 'EN', 'English'], ['am', 'አማርኛ', 'አማ', 'Amharic'],
+    ['ar', 'العربية', 'ع', 'Arabic'], ['zh', '中文', '中', 'Chinese'], ['fr', 'Français', 'FR', 'French']];
   const RTL = ['ar'];
   const listeners = [];
 
@@ -133,7 +140,6 @@
     const MARK = '<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
     const SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     const GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-    const langBtn = (code, full, short, label) => el('button', { class: 'lang', 'data-lang': code, 'aria-label': label }, [el('span', { class: 'full', text: full }), el('span', { class: 'short', text: short })]);
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
     const groupEl = g => {
@@ -155,70 +161,81 @@
       return el('div', { class: 'nav-group' + (current ? ' current' : '') }, [btn, panel]);
     };
 
+    const ICONS = {
+      home: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+      explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+      map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+      plan: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+      more: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    };
+    const icon = n => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+    const cur = ALL_LANGS.find(x => x[0] === lang) || ALL_LANGS[1];
+
     const header = el('header', { class: 'site-header' }, [
       el('a', { class: 'skip-link', href: '#main', text: 'Skip to content' }),
-      el('div', { class: 'topbar' }, [el('div', { class: 'wrap' }, [
-        el('a', { class: 'top-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907']),
-        el('a', { class: 'top-weather', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
-        el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Language' }, [
-          langBtn('om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'), langBtn('en', 'English', 'EN', 'English'), langBtn('am', 'አማርኛ', 'አማ', 'Amharic'),
-          el('div', { class: 'lang-more-wrap' }, [
-            el('button', { class: 'lang lang-more', id: 'lang-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'lang-menu', 'aria-label': 'More languages: Arabic, Chinese, French' }, [
-              el('span', { class: 'globe', 'aria-hidden': 'true', html: GLOBE }), el('span', { class: 'lang-cur', id: 'lang-cur' }), el('span', { class: 'chev', 'aria-hidden': 'true' })
-            ]),
-            el('div', { class: 'lang-menu', id: 'lang-menu', hidden: true }, MORE_LANGS.map(([code, own, , en]) =>
-              el('button', { class: 'lang-opt', type: 'button', 'data-lang': code }, [el('span', { lang: code, dir: RTL.includes(code) ? 'rtl' : null, text: own }), el('small', { lang: 'en', text: en })])))
-          ])
-        ])
-      ])]),
-      el('div', { class: 'mainbar' }, [el('div', { class: 'wrap' }, [
+      el('div', { class: 'wrap ab-row' }, [
         el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromia.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromia<em>.et</em></span>' }),
-        el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, GROUPS.map(groupEl)),
+        el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
+          el('div', { class: 'drawer-top' }, [
+            el('a', { class: 'drawer-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907'])
+          ]),
+          ...GROUPS.map(groupEl)
+        ]),
         el('div', { class: 'bar-tools' }, [
           el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromia.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
             el('span', { html: SEARCH }), el('span', { class: 'st-text', 'data-i18n': 'search', text: t('search') }), el('kbd', { class: 'st-kbd', text: isMac ? '⌘K' : 'Ctrl K' })
           ]),
-          el('a', { href: 'plan.html#saved', class: 'saved-link', 'aria-label': 'Saved places' }, [
+          el('div', { class: 'lang-more-wrap' }, [
+            el('button', { class: 'icon-btn lang-more', id: 'lang-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'lang-menu', 'aria-label': 'Language: ' + cur[3] }, [
+              el('span', { class: 'globe', 'aria-hidden': 'true', html: GLOBE }), el('span', { class: 'lang-cur', id: 'lang-cur', text: cur[2] })
+            ]),
+            el('div', { class: 'lang-menu', id: 'lang-menu', hidden: true }, ALL_LANGS.map(([code, own, , en]) =>
+              el('button', { class: 'lang-opt', type: 'button', 'data-lang': code }, [el('span', { lang: code, dir: RTL.includes(code) ? 'rtl' : null, text: own }), el('small', { lang: 'en', text: en })])))
+          ]),
+          el('a', { href: 'plan.html#saved', class: 'icon-btn saved-link', 'aria-label': 'Saved places' }, [
             el('span', { html: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
           ]),
-          el('button', { class: 'menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'main-nav', 'aria-label': 'Menu' }, [el('span', { class: 'bars', 'aria-hidden': 'true' })])
+          el('a', { class: 'sos-pill', href: 'tools.html#emergency', 'aria-label': 'Emergency numbers: police 991, ambulance 907' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'SOS']),
+          el('button', { class: 'icon-btn menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'main-nav', 'aria-label': 'Menu' }, [el('span', { html: icon('more') })])
         ])
-      ])]),
-      el('div', { class: 'kumaa', 'aria-hidden': 'true' })
+      ])
     ]);
     host.replaceWith(header);
     { const m = document.querySelector('main'); if (m) { if (!m.id) m.id = 'main'; m.setAttribute('tabindex', '-1'); header.querySelector('.skip-link').href = '#' + m.id; } }
+
+    // Phones: an app-style tab bar along the bottom. "More" opens the full menu.
+    const TABS = [['home', 'index.html', 'tab.home', p => p === 'home'], ['explore', 'cities.html', 'tab.explore', p => ['cities', 'city', 'visit', 'tours', 'events', 'place'].includes(p)],
+      ['map', 'map.html', 'nav.map', p => p === 'map'], ['plan', 'plan.html', 'tab.plan', p => PAGE_GROUP[p] === 'plan']];
+    const moreTab = el('button', { class: 'tab', type: 'button', 'aria-controls': 'main-nav', 'aria-expanded': 'false' }, [el('span', { html: icon('more') }), el('span', { class: 'tab-l', 'data-i18n': 'nav.more', text: t('nav.more') })]);
+    const tabbar = el('nav', { class: 'tabbar', 'aria-label': 'Quick links' }, TABS.map(([ic, href, key, on]) =>
+      el('a', { class: 'tab', href, 'aria-current': on(page) ? 'page' : null }, [el('span', { html: icon(ic) }), el('span', { class: 'tab-l', 'data-i18n': key, text: t(key) })])).concat([moreTab]));
+    document.body.append(tabbar);
+    document.body.classList.add('has-tabbar');
 
     // Desktop: one panel open at a time, closes on Escape, outside click or leaving the menu.
     const triggers = [...header.querySelectorAll('.nav-trigger')];
     const closeAll = except => triggers.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
     triggers.forEach(b => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; closeAll(b); b.setAttribute('aria-expanded', String(open)); }));
     header.addEventListener('keydown', e => { if (e.key === 'Escape') { const lm = document.getElementById('lang-menu'); if (lm && !lm.hidden) { lm.hidden = true; const mb = document.getElementById('lang-more'); mb.setAttribute('aria-expanded', 'false'); mb.focus(); return; } const open = triggers.find(b => b.getAttribute('aria-expanded') === 'true'); closeAll(); if (open) open.focus(); } });
-    document.addEventListener('click', e => { if (!header.contains(e.target)) closeAll(); });
+    document.addEventListener('click', e => { if (!header.contains(e.target) && !tabbar.contains(e.target)) closeAll(); });
     header.querySelectorAll('.nav-group').forEach(g => g.addEventListener('focusout', e => { if (!g.contains(e.relatedTarget) && !mq.matches) g.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false'); }));
 
-    // Phone and tablet: the menu button opens a full-height drawer with every group open.
-    const mq = window.matchMedia('(max-width: 1100px)');
+    // Phone and tablet: the menu button (or the More tab) opens a full-height sheet with every group open.
+    const mq = window.matchMedia('(max-width: 1023px)');
     const menuBtn = header.querySelector('.menu-btn');
     const nav = header.querySelector('#main-nav');
+    let opener = menuBtn;
     const setMenu = open => {
-      menuBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
+      [menuBtn, moreTab].forEach(b => b.setAttribute('aria-expanded', String(open)));
+      nav.classList.toggle('open', open); document.body.classList.toggle('menu-open', open);
       if (open) { const first = nav.querySelector('a'); if (first) first.focus(); }
     };
-    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    menuBtn.addEventListener('click', () => { opener = menuBtn; setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    moreTab.addEventListener('click', () => { opener = moreTab; setMenu(moreTab.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); opener.focus(); } });
     const sync = () => { if (!mq.matches) setMenu(false); };
     if (mq.addEventListener) mq.addEventListener('change', sync);
-
-    // Small weather chip, as on a good city guide: one glance, one tap to more.
-    weather(9.03, 38.74).then(w => {
-      const chip = document.getElementById('top-weather'); if (!chip || !w || !w.current) return;
-      const d = describeWeather(w.current.weather_code);
-      chip.replaceChildren(el('span', { html: d.svg(16) }), el('span', { text: Math.round(w.current.temperature_2m) + '°C Finfinnee' }));
-      chip.setAttribute('aria-label', 'Weather in Finfinnee: ' + Math.round(w.current.temperature_2m) + ' degrees, ' + d.text);
-      chip.hidden = false;
-    }).catch(() => {});
   }
 
   /* ---------- Search palette (Ctrl/⌘ K or /) ----------
@@ -240,7 +257,6 @@
     if (!host) return;
     const col = (title, links) => el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: title }), el('ul', {}, links.map(([label, href, key]) => el('li', {}, [el('a', { href, 'data-i18n': key || null, text: key ? t(key) : label })])))]);
     const footer = el('footer', { class: 'site-footer' }, [
-      el('div', { class: 'kumaa', 'aria-hidden': 'true' }),
       el('div', { class: 'wrap foot-grid' }, [
         el('div', { class: 'foot-brand' }, [
           el('p', { class: 'foot-logo', html: 'oromia<em>.et</em>' }),
@@ -329,9 +345,9 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
-    const extra = MORE_LANGS.find(x => x[0] === lang), cur = document.getElementById('lang-cur'), more = document.getElementById('lang-more');
-    if (cur) cur.textContent = extra ? extra[2] : '';
-    if (more) more.classList.toggle('on', !!extra);
+    const cl = ALL_LANGS.find(x => x[0] === lang), cur = document.getElementById('lang-cur'), more = document.getElementById('lang-more');
+    if (cur && cl) cur.textContent = cl[2];
+    if (more && cl) more.setAttribute('aria-label', 'Language: ' + cl[3]);
     applyBi(document.body);
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-glabel]').forEach(n => { const g = GROUPS.find(x => x.id === n.dataset.glabel); if (g) n.textContent = gLabel(g); });
@@ -390,10 +406,10 @@
   const ICONS = {
     sun: '<circle cx="12" cy="12" r="4.5" fill="#F2B544"/><g stroke="#F2B544" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',
     partly: '<circle cx="9" cy="9" r="4" fill="#F2B544"/><path d="M8 19h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 19z" fill="#A9A091"/>',
-    cloud: '<path d="M6.5 19h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 19z" fill="#9E9585"/>',
+    cloud: '<path d="M6.5 19h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 19z" fill="#8A928B"/>',
     rain: '<path d="M6.5 15h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 15z" fill="#8E8676"/><g stroke="#6FA8DC" stroke-width="2" stroke-linecap="round"><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></g>',
     storm: '<path d="M6.5 14h11a4 4 0 0 0 .3-8 6 6 0 0 0-11.5 1.8A3.1 3.1 0 0 0 6.5 14z" fill="#9C958A"/><path d="M12 14l-2.5 4.5h3L11 23l4.5-6h-3l1.5-3z" fill="#F2B544"/>',
-    fog: '<g stroke="#9E9585" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></g>'
+    fog: '<g stroke="#8A928B" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M3 13h18M5 17h14"/></g>'
   };
   function describeWeather(code) {
     const w = WEATHER.find(x => x[0] === code) || WEATHER.filter(x => x[0] <= code).pop() || WEATHER[0];
@@ -554,7 +570,7 @@
   function appTile(a, cats) {
     if (a.icon) return el('img', { class: 'app-icon', src: a.icon, alt: '' });
     const c = cats && cats[a.cat];
-    return el('span', { class: 'app-icon mono', style: '--c:' + (c ? c.color : '#46392B'), 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
+    return el('span', { class: 'app-icon mono', style: '--c:' + (c ? c.color : '#3D453F'), 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
   }
   function appStrip(ids, opts) {
     opts = opts || {};

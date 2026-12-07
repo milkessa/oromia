@@ -319,8 +319,8 @@
         el('p', { class: 'kicker', text: 'Ergamoota · Missions' }),
         el('h2', { class: 'section-title', text: 'Pick a mission' }),
         el('div', { class: 'missions' }, [
-          el('a', { class: 'mission', href: 'review.html', style: '--c:#1D5A3B' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
-          el('a', { class: 'mission', href: '#voice', style: '--c:#8C2A1C' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '🎙' }), el('h3', { text: 'Voice' }), el('p', { text: 'Record how a phrase really sounds, right here in your browser, so learners hear a native speaker.' }), el('span', { class: 'mission-go', text: 'Record a phrase →' })]),
+          el('a', { class: 'mission', href: 'review.html', style: '--c:#0F7A4F' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
+          el('a', { class: 'mission', href: '#voice', style: '--c:#0B5D3B' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '🎙' }), el('h3', { text: 'Voice' }), el('p', { text: 'Record how a phrase really sounds, right here in your browser, so learners hear a native speaker.' }), el('span', { class: 'mission-go', text: 'Record a phrase →' })]),
           el('a', { class: 'mission', href: '#suggest', style: '--c:#7A4A0E' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '⌖' }), el('h3', { text: 'Local guide' }), el('p', { text: 'Add an address, a place, a photo, a proverb or a song from your town, or fix something that’s wrong.' }), el('span', { class: 'mission-go', text: 'Add something →' })])
         ])
       ])]),

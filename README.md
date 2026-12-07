@@ -122,6 +122,10 @@ From then on every suggestion opens your Tally form with the hidden fields fille
 
 **Reviewing:** check each suggestion, update the right data file, and set `checked` to today's date. If the person ticked “Thank me by name”, add them to `contributors` in `data/contribute.json`: `{ "name": "…", "city": "…", "helped": "Translations" }`.
 
+## Look and feel (v15)
+
+One stylesheet, `assets/css/app.css`. The colours and type are tokens at the top of its "oromia.et app design (v15)" section: white ground, near-black ink, odaa green `#0F7A4F` as the one accent, a warm sun `#E9A23B` used sparingly, and Plus Jakarta Sans (Noto Sans Ethiopic for Ge'ez). The header is a white app bar with one language menu for all six languages; on phones a tab bar (Home, Explore, Map, Plan, More) sits along the bottom and "More" opens the full menu. The home page keeps the odaa tree as its hero, on a light sky that follows the time of day.
+
 ## Languages
 
 Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chinese and French in the globe menu next to them. Arabic turns the page right-to-left. Interface words (menus, footer) are in `assets/js/common.js` (`STRINGS`, `GROUPS`, `ET_MONTHS`, `TR_NOTE`); page text is in `data/translations.json`. Everything in Arabic, Chinese and French is an AI draft for native-speaker review, like the Afaan Oromoo and Amharic. Translators can check any of the five on `review.html`.

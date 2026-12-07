@@ -224,7 +224,7 @@
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(vmap);
     O.loadJSON('data/oromia-zones.geojson').then(g => {
       const ol = g.features.find(f => f.properties.outline);
-      if (ol) { const lay = L.geoJSON(ol, { style: { color: '#8C2A1C', weight: 2, fill: true, fillColor: '#C98A2B', fillOpacity: .06 }, interactive: false }).addTo(vmap); vmap.fitBounds(lay.getBounds(), { padding: [10, 10] }); }
+      if (ol) { const lay = L.geoJSON(ol, { style: { color: '#0B5D3B', weight: 2, fill: true, fillColor: '#E9A23B', fillOpacity: .06 }, interactive: false }).addTo(vmap); vmap.fitBounds(lay.getBounds(), { padding: [10, 10] }); }
     }).catch(() => {});
     const byPlace = {};
     vids.forEach(v => { if (v.place) (byPlace[v.place] = byPlace[v.place] || []).push(v); });

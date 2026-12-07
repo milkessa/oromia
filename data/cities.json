@@ -13,7 +13,7 @@
       "lon": 38.74,
       "km": 0,
       "elevation": "about 2,355 m",
-      "color": "#8C2A1C",
+      "color": "#0F5C3D",
       "summary": "Finfinnee, known worldwide as Addis Ababa, is where almost every journey into Oromia begins. It is the seat of the Oromia regional government and the home of the Oromo Cultural Center, as well as Ethiopia's federal capital and the headquarters of the African Union. As a chartered city it has its own administration, surrounded on every side by Oromia and the new Sheger City.",
       "getThere": [
         "Bole International Airport has direct flights from most of Africa, the Middle East, Europe and Asia.",
@@ -89,7 +89,7 @@
       "lat": 9.07,
       "lon": 38.62,
       "km": 15,
-      "color": "#1D5A3B",
+      "color": "#1F4E5F",
       "summary": "Sheger City was formed by joining the towns that ring Finfinnee into one city administration. It wraps around the capital on every side, with forests, farms and fast-growing neighbourhoods.",
       "highlights": [
         [
@@ -113,7 +113,7 @@
       "lat": 8.75,
       "lon": 38.98,
       "km": 45,
-      "color": "#234E70",
+      "color": "#2457A6",
       "summary": "A lakeside city ringed by volcanic crater lakes, close enough to Finfinnee for a day trip. Each Birra, Hora Arsadi on the edge of town hosts Irreecha, the Oromo thanksgiving that draws people from across the region and the world.",
       "highlights": [
         [
@@ -146,7 +146,7 @@
       "lat": 8.54,
       "lon": 39.27,
       "km": 99,
-      "color": "#A4521C",
+      "color": "#8A4B1E",
       "summary": "A busy, warm city on the main road and railway from Finfinnee to Djibouti, with conference hotels, resorts and a big university. It is the base for Sodere hot springs and for trips east to Awash.",
       "highlights": [
         [
@@ -179,7 +179,7 @@
       "lat": 7.67,
       "lon": 36.83,
       "km": 350,
-      "color": "#6B3A1E",
+      "color": "#5A3A23",
       "summary": "The largest city of the southwest and the old capital of the Kingdom of Jimma, in the middle of Ethiopia's coffee forests. The palace of Abba Jifar still stands on a hill above town.",
       "highlights": [
         [
@@ -211,7 +211,7 @@
       "lat": 7.2,
       "lon": 38.6,
       "km": 250,
-      "color": "#8A5410",
+      "color": "#6B5A1B",
       "summary": "A crossroads town where the roads south, east to Bale and west meet, close to the Rift Valley lakes. It is also home to a long-established Rastafari community.",
       "highlights": [
         [
@@ -240,7 +240,7 @@
       "lat": 7.12,
       "lon": 40.0,
       "km": 430,
-      "color": "#1F5E5A",
+      "color": "#2E5E3E",
       "summary": "The main town of Bale, now joined with neighbouring Goba as one city. From here you reach the Bale Mountains, the Sanetti Plateau, Sof Umar cave and Dirree Sheek Huseen.",
       "highlights": [
         [
@@ -274,7 +274,7 @@
       "lat": 9.09,
       "lon": 36.55,
       "km": 330,
-      "color": "#5B3A6B",
+      "color": "#4B3F8A",
       "summary": "The largest city of western Oromia, in green, hilly Wollega country. Its museum and the palace of Kumsa Moroda tell the history of the Leqa Oromo.",
       "highlights": [
         [
@@ -302,7 +302,7 @@
       "lat": 8.98,
       "lon": 37.86,
       "km": 115,
-      "color": "#3E6B2F",
+      "color": "#2F6B5C",
       "summary": "A university town known for its hot springs and its sparkling mineral water, and the jumping-off point for Wanchi–Dandi crater lake.",
       "highlights": [
         [

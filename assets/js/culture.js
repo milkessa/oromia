@@ -93,7 +93,7 @@
         el('p', { class: 'kicker', text: 'Uffata · Dress' }),
         el('h2', { class: 'section-title', text: 'Leather, beads and meaning' }),
         el('div', { class: 'dress-grid' }, DRESS.map(([n, d]) => el('div', { class: 'dress' }, [el('strong', { text: n }), el('span', { text: d })]))),
-        el('p', { class: 'note', style: { color: '#6B6A60', marginTop: '16px' } }, ['Source: ', el('a', { href: 'https://en.wikipedia.org/wiki/Oromo_people', text: 'Oromo people (Wikipedia)', style: { color: '#1F4A28' } })])
+        el('p', { class: 'note', style: { color: '#6B6A60', marginTop: '16px' } }, ['Source: ', el('a', { href: 'https://en.wikipedia.org/wiki/Oromo_people', text: 'Oromo people (Wikipedia)', style: { color: '#0B5D3B' } })])
       ])]),
       el('section', { class: 'section' }, [el('div', { class: 'wrap reveal' }, [
         el('p', { class: 'kicker', text: 'Mammaaksa · Proverb' }),

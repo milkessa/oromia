@@ -13,7 +13,7 @@
   const APPLE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4.1zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z" fill="currentColor"/></svg>';
 
   function tile(a) {
-    const c = cats[a.cat] || { color: '#46392B' };
+    const c = cats[a.cat] || { color: '#3D453F' };
     if (a.icon) return el('img', { class: 'app-icon', src: a.icon, alt: '', width: '64', height: '64' });
     return el('span', { class: 'app-icon mono', style: '--c:' + c.color, 'aria-hidden': 'true' }, [el('span', { text: a.mono || a.name[0] })]);
   }
@@ -37,7 +37,7 @@
         el('div', { class: 'app-name' }, [
           el('h3', { text: a.name }),
           el('p', { class: 'app-by', text: a.by }),
-          el('span', { class: 'app-cat', style: '--c:' + (c.color || '#46392B'), text: c.en || '' })
+          el('span', { class: 'app-cat', style: '--c:' + (c.color || '#3D453F'), text: c.en || '' })
         ]),
         el('label', { class: 'got-it', title: 'I have this app' }, [
           el('input', { type: 'checkbox', checked: mine ? true : null, onchange: e => { const h = have().filter(x => x !== a.id); if (e.target.checked) h.push(a.id); O.store.set(HAVE, h); render(); } }),

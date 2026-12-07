@@ -45,7 +45,7 @@
       ? z.places.map(id => el('li', {}, [el('a', { href: 'place.html?p=' + id, text: places[id] ? places[id].name : id })]))
       : [el('li', { text: 'Places for this zone are being added.' })];
     document.getElementById('zone-panel').replaceChildren(
-      el('p', { class: 'kicker', text: 'Godina · Zone', style: { color: '#6F1F14', margin: 0 } }),
+      el('p', { class: 'kicker', text: 'Godina · Zone', style: { color: '#084A2F', margin: 0 } }),
       el('h2', { text: z.name }),
       el('p', {
         class: 'status ' + (z.advisory ? 'adv' : 'ok'),
@@ -54,7 +54,7 @@
           : 'Not on the do-not-travel list (' + formatDate(adv.issued) + '). Ask locally before you go.'
       }),
       el('div', {}, [el('p', { text: 'Places to visit', style: { margin: '0 0 8px', fontSize: '14px', color: '#6B6A60' } }), el('ul', {}, list)]),
-      el('p', { style: { margin: 0, fontSize: '14px', color: '#4A4036', lineHeight: 1.6 } }, [
+      el('p', { style: { margin: 0, fontSize: '14px', color: '#4A524C', lineHeight: 1.6 } }, [
         'Capital: ', z.capital || el('span', { class: 'todo', style: { color: '#8A5A2B' }, text: 'to be added' })
       ]),
       el('a', { href: 'directory.html', class: 'btn btn-red', style: { alignSelf: 'flex-start' }, text: 'Offices and numbers' }),
@@ -72,10 +72,10 @@
       const zones = geo.features.filter(f => !f.properties.outline);
       const outline = geo.features.find(f => f.properties.outline);
       L.geoJSON({ type: 'FeatureCollection', features: zones }, {
-        style: { color: '#1D5A3B', weight: 1.2, fillColor: '#2E7A52', fillOpacity: 0.08 },
+        style: { color: '#0F7A4F', weight: 1.2, fillColor: '#1C8F5F', fillOpacity: 0.08 },
         onEachFeature: (f, layer) => layer.bindTooltip(f.properties.name, { sticky: true })
       }).addTo(groups.outline);
-      const ol = L.geoJSON(outline, { style: { color: '#6F1F14', weight: 3, fill: false }, interactive: false }).addTo(groups.outline);
+      const ol = L.geoJSON(outline, { style: { color: '#084A2F', weight: 3, fill: false }, interactive: false }).addTo(groups.outline);
       map.fitBounds(ol.getBounds(), { padding: [12, 12] });
     } catch (e) {
       document.getElementById('map-note').prepend('Zone outlines could not load right now, so the map shows pins only. ');

@@ -26,7 +26,7 @@
       class: 'cat', 'aria-pressed': String(cat === id), onclick: () => { cat = id; render(); }
     }, [el('span', {}, [el('span', { class: 'dot', style: { background: color } }), label]), el('small', { text: String(n) })]);
     document.getElementById('cats').replaceChildren(
-      btn('all', 'Everything', base.length, '#1C140D'),
+      btn('all', 'Everything', base.length, '#14261D'),
       ...Object.entries(data.categories).map(([id, c]) => btn(id, pick(c), base.filter(e => e.cat === id).length, c.color))
     );
   }

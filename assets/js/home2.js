@@ -114,13 +114,13 @@
 
   /* ------------------------------------------------------------ moods + surprise me */
   const MOODS = [
-    { id: 'wild', om: 'Bineensota', en: 'Wildlife', color: '#1D5A3B', items: ['bale-mountains', 'awash', 'babile', 'abijata-shalla'] },
+    { id: 'wild', om: 'Bineensota', en: 'Wildlife', color: '#0F7A4F', items: ['bale-mountains', 'awash', 'babile', 'abijata-shalla'] },
     { id: 'lakes', om: 'Haroowwan', en: 'Lakes and craters', color: '#234E70', items: ['wanchi-dandi', 'langano', 'bishoftu-lakes', 'batu', 'dendi'] },
     { id: 'peaks', om: 'Gaarreen', en: 'Mountains and hikes', color: '#5B3A6B', items: ['bale-mountains', 'arsi-mountains', 'zuqualaa', 'menagesha'] },
     { id: 'past', om: 'Seenaa fi amantii', en: 'History and faith', color: '#6B3A1E', items: ['abba-jifar', 'dirree-sheek-huseen', 'nekemte-museum', 'borana-wells'] },
     { id: 'warm', om: 'Burqaa fi holqa', en: 'Hot springs and caves', color: '#A4521C', items: ['sodere', 'ambo', 'sof-umar'] },
-    { id: 'city', om: 'Jireenya magaalaa', en: 'City life', color: '#8C2A1C', items: ['city:finfinnee', 'city:adama', 'city:bishoftu', 'city:jimma'] },
-    { id: 'fest', om: 'Ayyaana', en: 'Festivals', color: '#8A5410', items: ['fest:irreecha', 'fest:events'] }
+    { id: 'city', om: 'Jireenya magaalaa', en: 'City life', color: '#0B5D3B', items: ['city:finfinnee', 'city:adama', 'city:bishoftu', 'city:jimma'] },
+    { id: 'fest', om: 'Ayyaana', en: 'Festivals', color: '#8A5A12', items: ['fest:irreecha', 'fest:events'] }
   ];
   const FEST = {
     irreecha: { name: 'Irreecha', type: 'Festival of thanksgiving', summary: 'At the end of the rains, millions gather at Hora Finfinnee and Hora Arsadi with green grass and flowers to give thanks.', href: 'irreecha.html', wiki: 'Irreecha', video: '6Cn_2smdHMw' },
@@ -158,7 +158,7 @@
         ].filter(Boolean))
       ])
     ]);
-    if (it.wiki || it.photo) O.heroPhoto(hero, it, 'rgba(23,18,13,.78)');
+    if (it.wiki || it.photo) O.heroPhoto(hero, it, 'rgba(16, 20, 17,.78)');
     const rail = el('div', { class: 'mood-rail', role: 'list' }, items.map(x => el('button', { class: 'mood-pick' + (x.key === it.key ? ' on' : ''), role: 'listitem', style: '--c:' + m.color, onclick: () => { pickKey = x.key; drawStage(); } }, [
       el('span', { class: 'mp-name', text: x.name }), el('span', { class: 'mp-type', text: x.type })
     ])));

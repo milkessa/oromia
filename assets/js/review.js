@@ -8,7 +8,7 @@
   const reviews = () => O.store.get(KEY, {});
   const save = r => O.store.set(KEY, r);
   const id = (l, en) => l + '|' + en;
-  const LABEL = { om: 'Afaan Oromoo', am: 'Amharic' };
+  const LABEL = { om: 'Afaan Oromoo', am: 'Amharic', ar: 'Arabic', zh: 'Chinese', fr: 'French' };
 
   function list() {
     const r = reviews();
@@ -31,7 +31,7 @@
     const fix = el('textarea', { class: 'select', rows: '3', placeholder: 'Your better ' + LABEL[lang] + '…', 'aria-label': 'Your suggestion' });
     if (x.r && x.r.fix) fix.value = x.r.fix;
     const fixBox = el('div', { class: 'rv-fix', hidden: !(x.r && x.r.fix) }, [fix, el('button', { class: 'btn btn-red', type: 'button', onclick: () => { if (!fix.value.trim()) return; const rr = reviews(); rr[id(lang, x.en)] = { ok: false, fix: fix.value.trim() }; save(rr); next(); } }, ['Save my fix'])]);
-    card.replaceChildren(
+    card.replaceChildren(...[
       el('p', { class: 'rv-count', text: (i + 1) + ' / ' + L.length }),
       el('div', { class: 'rv-pair' }, [
         el('div', {}, [el('small', { text: 'English' }), el('p', { class: 'rv-en', text: x.en })]),
@@ -48,7 +48,7 @@
         el('button', { class: 'mp-btn small light', type: 'button', 'aria-label': 'Previous line', onclick: () => { i = Math.max(0, i - 1); draw(); }, text: '←' }),
         el('button', { class: 'mp-btn small light', type: 'button', 'aria-label': 'Next line', onclick: next, text: '→' })
       ])
-    );
+    ].filter(Boolean));
     drawSend();
   }
   function next() { const L = list(); if (filter === 'todo') { draw(); return; } i = Math.min(L.length - 1, i + 1); draw(); }
