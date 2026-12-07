@@ -49,7 +49,7 @@
        ['Oromo Cultural Center', 'culture.html'], ['Mammaaksa: Oromo proverb', 'culture.html'], ['Getting around: flights, coaches, train, ride apps', 'travel.html'],
        ['Ride apps: RIDE 8294, Feres 6090, Yango 8610', 'travel.html'], ['Light rail and minibuses in Finfinnee', 'travel.html'],
        ['Checklist: visa, Yellow Card, SIM, money', 'ready.html'], ['E-visa', 'ready.html'], ['Ethiopian Origin ID (Yellow Card) for diaspora', 'ready.html']]
-        .forEach(([t, h]) => index.push({ kind: 'Guide', title: t, sub: 'oromia.et', href: h, weight: 1 }));
+        .forEach(([t, h]) => index.push({ kind: 'Guide', title: t, sub: 'oromiyaa.et', href: h, weight: 1 }));
     } catch (e) {
       document.getElementById('s-count').textContent = 'Search could not load. ' + e.message;
     }

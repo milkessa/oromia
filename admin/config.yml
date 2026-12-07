@@ -1,4 +1,4 @@
-# oromia.et content editor (Sveltia CMS). Each "file" below is one file in data/.
+# oromiyaa.et content editor (Sveltia CMS). Each "file" below is one file in data/.
 # Every field that a data file has is listed here, so saving from the editor never drops anything.
 # If you add a new field to a data file, add it here too.
 # Not editable here on purpose: zones.json (travel safety: change only with a source),

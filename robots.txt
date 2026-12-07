@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin/
 Allow: /
 
-Sitemap: https://milkessa.github.io/oromia/sitemap.xml
+Sitemap: https://oromiyaa.et/sitemap.xml

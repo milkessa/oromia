@@ -1,4 +1,4 @@
-/* Search palette: one box that finds anything on oromia.et (pages, cities, places, addresses, apps, songs,
+/* Search palette: one box that finds anything on oromiyaa.et (pages, cities, places, addresses, apps, songs,
  * phrases, holidays). Opens with Ctrl/⌘ K, "/" or the search button. Fuzzy matching (Fuse.js, loaded
  * from this site) copes with spellings like Bishoftu / Bishooftuu / Debre Zeyit; without it, plain matching. */
 (function () {
@@ -104,7 +104,7 @@
   }
 
   function make() {
-    input = el('input', { type: 'search', class: 'pal-input', placeholder: 'Search places, cities, offices, apps, songs…', 'aria-label': 'Search oromia.et', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'pal-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
+    input = el('input', { type: 'search', class: 'pal-input', placeholder: 'Search places, cities, offices, apps, songs…', 'aria-label': 'Search oromiyaa.et', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'pal-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
     list = el('ul', { class: 'pal-list', id: 'pal-list', role: 'listbox', 'aria-label': 'Results' });
     status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
     dlg = el('dialog', { class: 'palette', 'aria-label': 'Search' }, [

@@ -30,7 +30,7 @@
   }
 
   function render(c, places, zones, dir) {
-    document.title = c.name + ' (' + c.alt + ') · oromia.et';
+    document.title = c.name + ' (' + c.alt + ') · oromiyaa.et';
     const zone = zones.zones.find(z => z.id === c.zone);
     const entries = dir.entries.filter(e => e.city === c.dir);
     const placeList = (c.places || []).map(id => places.find(p => p.id === id)).filter(Boolean);

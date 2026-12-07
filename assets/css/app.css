@@ -1,8 +1,8 @@
-/* oromia.et styles: one file for every page.
- * Earlier parts are the page layouts carried over from the first versions; the "oromia.et app design (v15)"
+/* oromiyaa.et styles: one file for every page.
+ * Earlier parts are the page layouts carried over from the first versions; the "oromiyaa.et app design (v15)"
  * section further down sets the look (colours, type, header, tab bar, home) and wins where both style a thing.
  * Colours: edit the tokens at the top of that section. */
-/* oromia.et — shared styles. Colours: black, red and white of Oromo tradition, odaa green, gold. */
+/* oromiyaa.et — shared styles. Colours: black, red and white of Oromo tradition, odaa green, gold. */
 :root { /* Light ground: warm cream page, white cards, dark ink text */
   --bg: #FFF8EE;
   --ink: #14261D;
@@ -1835,7 +1835,7 @@ html { scroll-behavior: smooth; }
   .reward-grid { grid-template-columns: 1fr; gap: 32px; }
 }
 /* =====================================================================
-   oromia.et app design (v15): clean, calm, app-like.
+   oromiyaa.et app design (v15): clean, calm, app-like.
    VOICE everyday: a friendly guide you carry in your pocket
    IDEA a well-made phone app: white space, soft panels, one green
    PICTURE the odaa tree, on a light sky, as the home page hero

@@ -43,7 +43,7 @@
     }
     const label = (TYPES.find(t => t[0] === o.type) || TYPES[0])[1];
     const method = (R.methods.find(m => m.id === o.pay_method) || {}).label;
-    const body = ['**Type:** ' + label, o.reward ? '**Reward requested:** ' + (method || 'yes') + ' (payment details shared privately with the team, not here)' : '', o.item ? '**About:** ' + o.item : '', o.missing ? '**Missing:** ' + o.missing : '', '', o.details || '', '', o.page ? '**Page:** ' + o.page : '', o.name ? '**From:** ' + o.name + (o.listme ? ' (happy to be thanked by name)' : '') : '', '_Sent from oromia.et_'].filter((x, i, a) => x || a[i - 1]).join('\n');
+    const body = ['**Type:** ' + label, o.reward ? '**Reward requested:** ' + (method || 'yes') + ' (payment details shared privately with the team, not here)' : '', o.item ? '**About:** ' + o.item : '', o.missing ? '**Missing:** ' + o.missing : '', '', o.details || '', '', o.page ? '**Page:** ' + o.page : '', o.name ? '**From:** ' + o.name + (o.listme ? ' (happy to be thanked by name)' : '') : '', '_Sent from oromiyaa.et_'].filter((x, i, a) => x || a[i - 1]).join('\n');
     window.open('https://github.com/milkessa/oromia/issues/new?title=' + encodeURIComponent('[' + o.type + '] ' + (o.item || o.details.slice(0, 60))) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
     return o.reward
       ? 'Opened on GitHub. For your privacy your payment details were left out; the team will ask for them if your contribution is accepted. Or use “Copy” and send everything by Telegram or email.'

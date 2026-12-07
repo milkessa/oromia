@@ -1,4 +1,4 @@
-/* oromia.et: shared behaviour for every page.
+/* oromiyaa.et: shared behaviour for every page.
  * - Draws the header (full menu, phone menu, language switch) and footer into
  *   <div id="site-header"> and <div id="site-footer">, so the menu is edited in one place.
  * - Language switch (Afaan Oromoo, English, Amharic, plus Arabic, Chinese and French), remembered in the browser.
@@ -174,7 +174,7 @@
     const header = el('header', { class: 'site-header' }, [
       el('a', { class: 'skip-link', href: '#main', text: 'Skip to content' }),
       el('div', { class: 'wrap ab-row' }, [
-        el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromia.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromia<em>.et</em></span>' }),
+        el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromiyaa.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromiyaa<em>.et</em></span>' }),
         el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
           el('div', { class: 'drawer-top' }, [
             el('a', { class: 'drawer-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907'])
@@ -183,7 +183,7 @@
         ]),
         el('div', { class: 'bar-tools' }, [
           el('a', { class: 'wx-chip', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
-          el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromia.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
+          el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromiyaa.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
             el('span', { html: SEARCH }), el('span', { class: 'st-text', 'data-i18n': 'search', text: t('search') }), el('kbd', { class: 'st-kbd', text: isMac ? '⌘K' : 'Ctrl K' })
           ]),
           el('div', { class: 'lang-more-wrap' }, [
@@ -269,17 +269,17 @@
     const footer = el('footer', { class: 'site-footer' }, [
       el('div', { class: 'wrap foot-grid' }, [
         el('div', { class: 'foot-brand' }, [
-          el('p', { class: 'foot-logo', html: 'oromia<em>.et</em>' }),
+          el('p', { class: 'foot-logo', html: 'oromiyaa<em>.et</em>' }),
           el('p', { 'data-i18n': 'footer.tag', text: t('footer.tag') }),
           el('a', { class: 'foot-sos', href: 'tools.html#emergency', text: 'Emergency · 991 · 907' })
         ]),
         ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
-        col('oromia.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']]),
+        col('oromiyaa.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']]),
         el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: 'Official' }), el('ul', {}, [
           ['Ethiopia e-Visa', 'https://www.evisa.gov.et'], ['National Bank of Ethiopia', 'https://nbe.gov.et'], ['Ethiopian Airlines', 'https://www.ethiopianairlines.com']
         ].map(([label, href]) => el('li', {}, [el('a', { href, target: '_blank', rel: 'noopener', text: label })])))])
       ]),
-      el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromia.et' }), el('span', { class: 'made-with', 'data-i18n': 'footer.made', text: t('footer.made') })])
+      el('div', { class: 'wrap foot-base' }, [el('span', { text: '© ' + new Date().getFullYear() + ' oromiyaa.et' }), el('span', { class: 'made-with', 'data-i18n': 'footer.made', text: t('footer.made') })])
     ]);
     host.replaceWith(footer);
   }

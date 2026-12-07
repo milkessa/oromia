@@ -445,7 +445,7 @@
     if (deferredInstall) {
       box.replaceChildren(el('button', { class: 'btn btn-red', type: 'button', onclick: async () => {
         deferredInstall.prompt(); const r = await deferredInstall.userChoice; deferredInstall = null;
-        note.textContent = r.outcome === 'accepted' ? 'Installed. Look for oromia.et on your home screen.' : 'No problem: you can install it any time from your browser menu.';
+        note.textContent = r.outcome === 'accepted' ? 'Installed. Look for oromiyaa.et on your home screen.' : 'No problem: you can install it any time from your browser menu.';
         drawInstall();
       } }, ['Add to home screen']));
       note.textContent = '';

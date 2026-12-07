@@ -7,7 +7,7 @@
 
   function render(p, zone, all, advisory) {
     cur = p;
-    document.title = p.name + ' · oromia.et';
+    document.title = p.name + ' · oromiyaa.et';
     const byId = id => all.find(x => x.id === id);
     const safe = zone && !zone.advisory;
     const main = document.getElementById('place');

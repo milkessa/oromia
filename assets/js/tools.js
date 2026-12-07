@@ -118,7 +118,7 @@
   const btn = document.getElementById('save-contacts'); if (!btn) return;
   const CONTACTS = [['Police (Ethiopia)', '991'], ['Ambulance (Ethiopia)', '907']];
   btn.addEventListener('click', () => {
-    const vcf = CONTACTS.map(([n, tel]) => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + n, 'N:' + n + ';;;;', 'ORG:Emergency · oromia.et', 'TEL;TYPE=VOICE:' + tel, 'END:VCARD'].join('\r\n')).join('\r\n');
+    const vcf = CONTACTS.map(([n, tel]) => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + n, 'N:' + n + ';;;;', 'ORG:Emergency · oromiyaa.et', 'TEL;TYPE=VOICE:' + tel, 'END:VCARD'].join('\r\n')).join('\r\n');
     const url = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
     const a = document.createElement('a'); a.href = url; a.download = 'oromia-emergency-numbers.vcf'; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);

@@ -1,4 +1,4 @@
-# oromia.et — Little Oromia
+# oromiyaa.et — Little Oromia
 
 All of Oromia in one place: places to visit, the four seasons, Gadaa and culture, Afaan Oromoo, a map of every zone, and a directory of important addresses in Finfinnee and across the region.
 
@@ -64,17 +64,19 @@ Keep the commas and quotation marks exactly as in the other entries. If a page s
 
 1. On GitHub, open **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-3. After a minute the site is live at **https://milkessa.github.io/oromia/**.
+3. After a minute the site is live at **https://milkessa.github.io/oromia/** (and at **https://oromiyaa.et/** once the domain below is connected).
 
-### Moving to oromia.et
+### The oromiyaa.et domain
 
-When the domain is registered (through an accredited `.et` registrar):
+The site's name and every address in it already say `oromiyaa.et`, and the `CNAME` file in the root tells GitHub Pages to serve the site there. Connect it in this order:
 
-1. At the registrar, add DNS records: four `A` records for `oromia.et` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` pointing to `milkessa.github.io`.
-2. On GitHub, **Settings → Pages → Custom domain**: enter `oromia.et`, save, then tick **Enforce HTTPS** once it is offered.
-3. Replace `https://milkessa.github.io/oromia/` with `https://oromia.et/` in `sitemap.xml`, `robots.txt` and the share tags at the top of each page (search the project for `milkessa.github.io/oromia`).
+1. Register `oromiyaa.et` with the `.et` registrar (Ethio telecom or an accredited agent).
+2. At the registrar, add DNS records:
+   - four `A` records for `oromiyaa.et`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - a `CNAME` record for `www` pointing to `milkessa.github.io`
+3. Wait until `oromiyaa.et` answers (DNS can take a few hours), then on GitHub open **Settings → Pages → Custom domain**, check it shows `oromiyaa.et`, and tick **Enforce HTTPS** once it is offered.
 
-Don't add the custom domain before the DNS works, or the github.io address will redirect to a domain that doesn't answer yet.
+Until the DNS works, GitHub may redirect the github.io address to a domain that doesn't answer yet, which is why this change was kept on its own branch until the domain was registered.
 
 ### Share previews, search engines and visitor numbers
 
@@ -102,7 +104,7 @@ Then open http://localhost:8000.
 - Native-speaker review of `data/translations.json` and `data/phrases.json`.
 - Phone numbers, addresses and websites for directory entries (only filled once confirmed).
 - Visit Oromia photos, voice recordings, and artists' official channels.
-- Registering oromia.et.
+- Registering oromiyaa.et.
 
 ## Credits
 
@@ -112,7 +114,7 @@ Map data © OpenStreetMap contributors. Zone outlines: geoBoundaries (ODbL). Map
 
 Every gap on the site has a small **“Know this? Tell us”** link that opens the Contribute page already filled in with what is missing. To receive suggestions without anyone needing a GitHub account:
 
-1. Create a free account at [tally.so](https://tally.so) and a new form called “oromia.et suggestions”.
+1. Create a free account at [tally.so](https://tally.so) and a new form called “oromiyaa.et suggestions”.
 2. Add these **hidden fields** (Tally: type `/hidden`): `type`, `item`, `missing`, `page`, `details`, `name`, `listme`, plus for rewards `reward`, `reward_etb`, `pay_method`, `pay_to`. Keep the Tally form's responses private: `pay_to` holds phone or bank numbers.
 3. Add visible questions: a **long answer** (“Anything to add?”), a **file upload** (photos and voice recordings), and an optional **email** for follow-up.
 4. Turn on email notifications (Settings → Notifications) and, if you like, connect a Google Sheet.
@@ -124,7 +126,7 @@ From then on every suggestion opens your Tally form with the hidden fields fille
 
 ## Look and feel (v15)
 
-One stylesheet, `assets/css/app.css`. The colours and type are tokens at the top of its "oromia.et app design (v15)" section: white ground, near-black ink, odaa green `#0F7A4F` as the one accent, a warm sun `#E9A23B` used sparingly, and Plus Jakarta Sans (Noto Sans Ethiopic for Ge'ez). The header is a white app bar with one language menu for all six languages; on phones a tab bar (Home, Explore, Map, Plan, More) sits along the bottom and "More" opens the full menu. The home page keeps the odaa tree as its hero, on a light sky that follows the time of day.
+One stylesheet, `assets/css/app.css`. The colours and type are tokens at the top of its "oromiyaa.et app design (v15)" section: white ground, near-black ink, odaa green `#0F7A4F` as the one accent, a warm sun `#E9A23B` used sparingly, and Plus Jakarta Sans (Noto Sans Ethiopic for Ge'ez). The header is a white app bar with one language menu for all six languages; on phones a tab bar (Home, Explore, Map, Plan, More) sits along the bottom and "More" opens the full menu. The home page keeps the odaa tree as its hero, on a light sky that follows the time of day.
 
 ## Languages
 
@@ -151,7 +153,7 @@ A form-based editor for the team, so nobody has to edit JSON on GitHub. It runs 
 
 If you add a field to a data file, add it to `admin/config.yml` as well, or the editor will not show it. The editor's script is pinned to one version in `admin/index.html`; update the number there to upgrade.
 
-**Rewards payouts** are tracked outside the site, in the team's "oromia.et Rewards Payouts" spreadsheet: one row per contribution, its status, the ETB it earns (worked out from the Rates tab), how and when it was paid, and a Contributors tab with what each person is owed. Keep the Rates tab and `data/rewards.json` in step.
+**Rewards payouts** are tracked outside the site, in the team's "oromiyaa.et Rewards Payouts" spreadsheet: one row per contribution, its status, the ETB it earns (worked out from the Rates tab), how and when it was paid, and a Contributors tab with what each person is owed. Keep the Rates tab and `data/rewards.json` in step.
 
 ## Navigation, search and guides (v12)
 

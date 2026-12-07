@@ -15,7 +15,7 @@
         ['sim', 'Plan your SIM', 'Ethio Telecom and Safaricom both sell SIMs at the airport with your passport. Mobile money (telebirr, M-PESA) needs a local number.'],
         ['money', 'Money plan', 'Change money only at banks and licensed bureaus; street exchange is illegal. Carry birr in small notes.', 'tools.html#money'],
         ['power', 'Plug adapter', '220 V with European-style plugs. Bring a power bank for long road days.'],
-        ['offline', 'Save oromia.et offline', 'Add it to your home screen: emergency numbers and your saved places work without signal.'],
+        ['offline', 'Save oromiyaa.et offline', 'Add it to your home screen: emergency numbers and your saved places work without signal.'],
         ['words', 'Learn five words', 'Akkam, nagaa, galatoomi, eeyyee, lakki.', 'words.html'],
         ['altitude', 'Plan for the altitude', 'Finfinnee sits at about 2,355 m. Take the first day or two easy and drink plenty of water.'],
         ['dates', 'Check the calendar', 'Holidays close banks and offices and fill the roads. Irreecha is in early October.', 'events.html']
@@ -33,7 +33,7 @@
         ['invest', 'Thinking of investing?', 'Start with Invest Oromia for the region’s rules and opportunities.', 'https://investinoromia.et/'],
         ['kids', 'Teach the children a little Afaan Oromoo', 'Start with greetings and numbers, then play the Qubee games together.', 'qubee.html'],
         ['irreecha', 'Plan around Irreecha', 'Early October brings families home. Book flights and cars early.', 'irreecha.html'],
-        ['offline2', 'Save emergency numbers', 'Police 991, ambulance 907. Save oromia.et to your home screen.', 'tools.html#emergency']
+        ['offline2', 'Save emergency numbers', 'Police 991, ambulance 907. Save oromiyaa.et to your home screen.', 'tools.html#emergency']
       ]
     }
   };

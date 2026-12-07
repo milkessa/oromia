@@ -56,7 +56,7 @@
   function summary() {
     const r = reviews();
     const lines = Object.entries(r).filter(([k]) => k.startsWith(lang + '|')).map(([k, v]) => (v.ok ? '✓ ' : '✎ ') + k.slice(3) + (v.ok ? '' : '  →  ' + v.fix));
-    return { count: lines.length, fixes: lines.filter(l => l.startsWith('✎')).length, text: LABEL[lang] + ' review from oromia.et\n\n' + lines.join('\n') };
+    return { count: lines.length, fixes: lines.filter(l => l.startsWith('✎')).length, text: LABEL[lang] + ' review from oromiyaa.et\n\n' + lines.join('\n') };
   }
   function drawSend() {
     const s = summary();
