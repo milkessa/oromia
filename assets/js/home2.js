@@ -49,9 +49,11 @@
     paint(extra);
     setInterval(() => paint(extra), 30000);
   }
+  O.nextHoliday = () => nextHoliday();
   async function nextHoliday() {
     const data = await O.loadJSON('data/events.json');
-    const now = new Date(), start = new Date(now); start.setHours(0, 0, 0, 0);
+    // Count days by the date in Ethiopia (UTC+3), so 'today' matches the Ethiopian date shown beside it.
+    const et = O.ethiopian.now(), now = new Date(et.y, et.m - 1, et.d), start = new Date(now);
     const nyDay = y => ((y + 1) % 4 === 0 ? 12 : 11);
     const list = [];
     [now.getFullYear(), now.getFullYear() + 1].forEach(y => data.fixed.forEach(e => {

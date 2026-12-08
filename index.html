@@ -43,9 +43,18 @@
           <kbd>/</kbd>
         </button>
         <div class="hero-live" id="hero-live" aria-live="polite"></div>
+        <figure class="proverb-day" id="proverb-day" hidden>
+          <figcaption>Mammaaksa · Proverb of the day</figcaption>
+          <blockquote><p class="pd-om" lang="om" id="pd-om"></p><p class="pd-en" id="pd-en"></p></blockquote>
+          <p class="pd-meaning" id="pd-meaning"></p>
+        </figure>
       </div>
 
       <div class="odaa" id="odaa">
+        <button class="sound-btn" type="button" id="sound-btn" aria-pressed="false" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sb-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <span id="sound-label">Play the sound of Oromia</span>
+        </button>
         <div class="skies" aria-hidden="true"><i class="sky-ganama"></i><i class="sky-guyyaa"></i><i class="sky-galgala"></i></div>
         <svg class="sky" viewBox="0 0 560 560" aria-hidden="true">
           <g id="stars" fill="#F5EFE4">
@@ -358,6 +367,16 @@
     </div>
   </section>
 
+  <section class="dyk-sec" aria-label="Did you know?">
+    <div class="wrap">
+      <div class="dyk" id="dyk" hidden>
+        <span class="dyk-ico" aria-hidden="true">?</span>
+        <div class="dyk-body"><p class="dyk-label">Did you know?</p><p class="dyk-text" id="dyk-text" aria-live="polite"></p></div>
+        <div class="dyk-actions"><a class="dyk-more" id="dyk-more" href="culture.html">Read more →</a><button class="dyk-next" type="button" id="dyk-next">Another one</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section moods-sec" id="moods">
     <div class="wrap">
       <p class="kicker">Maal si gammachiisa? · Choose your Oromia</p>
@@ -477,5 +496,6 @@
 <script src="assets/js/art.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/home2.js"></script>
+<script src="assets/js/delight.js"></script>
 </body>
 </html>

@@ -312,3 +312,34 @@ collections:
               - { label: "Name", name: name, widget: string }
               - { label: "City", name: city, widget: string, required: false }
               - { label: "What they helped with", name: helped, widget: string, required: false }
+
+      - name: proverbs
+        label: "Proverb of the day"
+        file: data/proverbs.json
+        fields:
+          - *notes
+          - label: "Proverbs"
+            name: proverbs
+            widget: list
+            summary: "{{fields.om}}"
+            fields:
+              - { label: "Afaan Oromoo", name: om, widget: string }
+              - { label: "English (literal)", name: en, widget: string }
+              - { label: "Meaning", name: meaning, widget: string, required: false }
+              - { label: "Source (who collected it)", name: source, widget: string }
+              - { label: "Source link", name: source_url, widget: string, required: false }
+              - { label: "Checked by a native speaker", name: checked, widget: boolean, required: false }
+
+      - name: facts
+        label: "Did you know? facts"
+        file: data/facts.json
+        fields:
+          - *notes
+          - label: "Facts"
+            name: facts
+            widget: list
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Fact", name: text, widget: text }
+              - { label: "Page to read more (on this site)", name: more, widget: string, required: false }
+              - { label: "Source link", name: source, widget: string, hint: "UNESCO, government or Wikipedia" }
