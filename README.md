@@ -126,6 +126,16 @@ From then on every suggestion opens your Tally form with the hidden fields fille
 
 One stylesheet, `assets/css/app.css`. The colours and type are tokens at the top of its "oromia.et app design (v15)" section: white ground, near-black ink, odaa green `#0F7A4F` as the one accent, a warm sun `#E9A23B` used sparingly, and Plus Jakarta Sans (Noto Sans Ethiopic for Ge'ez). The header is a white app bar with one language menu for all six languages; on phones a tab bar (Home, Explore, Map, Plan, More) sits along the bottom and "More" opens the full menu. The home page keeps the odaa tree as its hero, on a light sky that follows the time of day.
 
+## Home page delights
+
+- **The odaa tree grows in** on a visitor's first visit (about two seconds, nothing waits for it), then appears finished on later visits. Skipped for people who turn off animations.
+- **The sky follows the clock**: morning, afternoon, evening, and a night sky with moon and stars after 8 pm. On a holiday (by the date in Ethiopia) the falling leaves turn to golden petals and the holiday chip lights up.
+- **Proverb of the day** from `data/proverbs.json`, one a day in turn. English renderings are drafts until a native speaker ticks `checked`. Sources are credited on the page.
+- **Did you know?** from `data/facts.json`, each with a source link and a page to read more.
+- **Play the sound of Oromia**: put a music file at `assets/audio/welcome.mp3` and a button appears on the tree. It plays only when tapped (phones block sound that starts by itself), loops softly, pauses when the tab is hidden, and offers "Resume" to people who had it on. Use only music the team has the right to use.
+
+Proverbs and facts can be edited in `/admin`.
+
 ## Languages
 
 Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chinese and French in the globe menu next to them. Arabic turns the page right-to-left. Interface words (menus, footer) are in `assets/js/common.js` (`STRINGS`, `GROUPS`, `ET_MONTHS`, `TR_NOTE`); page text is in `data/translations.json`. Everything in Arabic, Chinese and French is an AI draft for native-speaker review, like the Afaan Oromoo and Amharic. Translators can check any of the five on `review.html`.
