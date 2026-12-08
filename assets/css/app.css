@@ -1094,10 +1094,11 @@ a.card:hover { border-color: var(--ink); transform: translateY(-2px); }
 .app.got .got-it span { color: var(--forest); }
 .app-what { margin: 0; color: var(--text-soft); font-size: 15.5px; line-height: 1.5; }
 .stores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
-.store { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; padding: 7px 14px 7px 11px; border-radius: 8px; min-height: 44px; border: 1.5px solid var(--ink); }
-.store span { display: flex; flex-direction: column; font-weight: 700; font-size: 14.5px; line-height: 1.1; }
-.store small { font-size: 10px; font-weight: 600; opacity: .8; letter-spacing: .02em; }
-.store:hover { background: var(--forest); border-color: var(--forest); }
+.store { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--ink); text-decoration: none; padding: 4px 10px 4px 8px; border-radius: 8px; min-height: 34px; border: 1px solid var(--line); }
+.store svg { width: 14px; height: 14px; }
+.store span { display: flex; flex-direction: column; font-weight: 700; font-size: 12.5px; line-height: 1.1; }
+.store small { font-size: 9px; font-weight: 600; opacity: .7; letter-spacing: .02em; }
+.store:hover { background: transparent; color: var(--forest); border-color: var(--forest); }
 .store-note { margin: 0; font-size: 12.5px; }
 @media (max-width: 560px) {
   .starter { grid-template-columns: 1fr; justify-items: start; }
@@ -2274,3 +2275,19 @@ body, p, li, span, a, button { letter-spacing: normal; }
   .ess-tile small { display: none; }
   .ess-tile strong { font-size: 14px; }
 }
+
+/* Download buttons: light outlined pills, small icons (v17) */
+.store, .mini-store { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line-2) !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 600 !important; }
+.store:hover, .mini-store:hover { background: var(--surface) !important; border-color: var(--ink) !important; color: var(--ink) !important; }
+.store { min-height: 40px; padding: 4px 14px 4px 12px !important; gap: 8px; }
+.store svg { width: 15px !important; height: 15px !important; flex: none; opacity: .85; }
+.store span { font-size: 13.5px; line-height: 1.15; }
+.store small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.store strong, .store b { font-weight: 600; }
+.mini-store { min-height: 30px; padding: 0 10px 0 9px !important; gap: 5px; font-size: 12px !important; }
+.mini-store svg { width: 11px !important; height: 11px !important; opacity: .8; }
+@media (max-width: 767px) { .mini-store { min-height: 36px; } }
+.mini-store span, .store span, .store small { color: inherit !important; font-size: inherit; display: inline; }
+.store small { display: block !important; font-size: 10.5px !important; color: var(--muted) !important; }
+.store span { font-size: 14px !important; font-weight: 600 !important; line-height: 1.15; }
+.store small { font-weight: 500 !important; }
