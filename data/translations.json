@@ -491,7 +491,13 @@
   "Send to the team": "Gareef ergi",
   "Your payment details go only to the team through a private form. They are never shown on the site.": "Odeeffannoon kaffaltii kee unka dhuunfaa qofaan gareef ni darba. Marsariitii irratti gonkumaa hin mul'atu.",
   "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "Gareef ergameera. Galatoomi! Yaada hunda osoo hin maxxansin dura ni mirkaneessu.",
-  "Sent to the team. Galatoomi! They will go through your notes.": "Gareef ergameera. Galatoomi! Yaadannoo kee ni ilaalu."
+  "Sent to the team. Galatoomi! They will go through your notes.": "Gareef ergameera. Galatoomi! Yaadannoo kee ni ilaalu.",
+  "Rewards in birr are coming soon.": "Badhaasni qarshii dhiyootti ni dhufa.",
+  "Rewards in birr are coming soon": "Badhaasni qarshii dhiyootti ni dhufa",
+  "Coming soon": "Dhiyootti",
+  "Rewards: coming soon": "Badhaasa: dhiyootti",
+  "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "Gumaachitoota telebirr, CBE Birr, baankii ykn kaardii bilbilaatiin qarshiidhaan galateeffachuuf mala qopheessaa jirra. Yeroo jalqabu asitti beeksifna.",
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "Hanga sanaatti, gumaachi ati ergitu hundi mallattoolee keetiif ni lakkaa'ama, maqaa keetiinis gidaara gumaachitootaa irratti galateeffamuu dandeessa."
  },
  "am": {
   "Home": "መነሻ",
@@ -1049,7 +1055,13 @@
   "Send to the team": "ለቡድኑ ይላኩ",
   "Your payment details go only to the team through a private form. They are never shown on the site.": "የክፍያ መረጃዎ በግል ቅጽ ለቡድኑ ብቻ ይደርሳል። በድረ-ገጹ ላይ ፈጽሞ አይታይም።",
   "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "ለቡድኑ ተልኳል። እናመሰግናለን! እያንዳንዱን ጥቆማ ከማውጣታቸው በፊት ያረጋግጣሉ።",
-  "Sent to the team. Galatoomi! They will go through your notes.": "ለቡድኑ ተልኳል። እናመሰግናለን! ማስታወሻዎችዎን ይመለከታሉ።"
+  "Sent to the team. Galatoomi! They will go through your notes.": "ለቡድኑ ተልኳል። እናመሰግናለን! ማስታወሻዎችዎን ይመለከታሉ።",
+  "Rewards in birr are coming soon.": "የብር ሽልማቶች በቅርቡ ይጀምራሉ።",
+  "Rewards in birr are coming soon": "የብር ሽልማቶች በቅርቡ ይጀምራሉ",
+  "Coming soon": "በቅርቡ",
+  "Rewards: coming soon": "ሽልማቶች፦ በቅርቡ",
+  "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "አስተዋፅኦ አድራጊዎችን በtelebirr፣ በCBE Birr፣ በባንክ ዝውውር ወይም በአየር ሰዓት በብር ለማመስገን እያዘጋጀን ነው። ሲጀመር እዚህ እናሳውቃለን።",
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "እስከዚያው ድረስ የሚልኩት እያንዳንዱ አስተዋፅኦ ለባጆችዎ ይቆጠራል፣ በአስተዋፅኦ አድራጊዎች ግድግዳ ላይም በስምዎ ሊመሰገኑ ይችላሉ።"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1636,7 +1648,13 @@
   "Send to the team": "أرسل إلى الفريق",
   "Your payment details go only to the team through a private form. They are never shown on the site.": "تصل بيانات الدفع إلى الفريق فقط عبر نموذج خاص، ولا تظهر على الموقع أبدًا.",
   "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "تم الإرسال إلى الفريق. شكرًا! يراجع الفريق كل اقتراح قبل نشره.",
-  "Sent to the team. Galatoomi! They will go through your notes.": "تم الإرسال إلى الفريق. شكرًا! سيراجعون ملاحظاتك."
+  "Sent to the team. Galatoomi! They will go through your notes.": "تم الإرسال إلى الفريق. شكرًا! سيراجعون ملاحظاتك.",
+  "Rewards in birr are coming soon.": "المكافآت بالبِر قادمة قريبًا.",
+  "Rewards in birr are coming soon": "المكافآت بالبِر قادمة قريبًا",
+  "Coming soon": "قريبًا",
+  "Rewards: coming soon": "المكافآت: قريبًا",
+  "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "نعمل على طريقة لشكر المساهمين بالبِر، عبر telebirr أو CBE Birr أو التحويل البنكي أو رصيد الهاتف. سنعلن عنها هنا عند انطلاقها.",
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "حتى ذلك الحين، تُحتسب كل مساهمة ترسلها ضمن شاراتك، ويمكن شكرك بالاسم على جدار المساهمين."
  },
  "zh": {
   "Home": "首页",
@@ -2223,7 +2241,13 @@
   "Send to the team": "发送给团队",
   "Your payment details go only to the team through a private form. They are never shown on the site.": "你的付款信息只通过私密表单发给团队，绝不会显示在网站上。",
   "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "已发送给团队。谢谢！每条建议在上线前都会经过核实。",
-  "Sent to the team. Galatoomi! They will go through your notes.": "已发送给团队。谢谢！他们会逐条查看你的意见。"
+  "Sent to the team. Galatoomi! They will go through your notes.": "已发送给团队。谢谢！他们会逐条查看你的意见。",
+  "Rewards in birr are coming soon.": "比尔奖励即将推出。",
+  "Rewards in birr are coming soon": "比尔奖励即将推出",
+  "Coming soon": "即将推出",
+  "Rewards: coming soon": "奖励：即将推出",
+  "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "我们正在准备以比尔感谢贡献者，可通过 telebirr、CBE Birr、银行转账或话费支付。开始时会在这里公布。",
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "在此之前，你发送的每项贡献仍会计入徽章，你也可以在贡献者墙上被署名感谢。"
  },
  "fr": {
   "Home": "Accueil",
@@ -2798,6 +2822,12 @@
   "Send to the team": "Envoyer à l’équipe",
   "Your payment details go only to the team through a private form. They are never shown on the site.": "Vos coordonnées de paiement vont uniquement à l’équipe, par un formulaire privé. Elles n’apparaissent jamais sur le site.",
   "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "Envoyé à l’équipe. Merci ! Chaque suggestion est vérifiée avant d’être publiée.",
-  "Sent to the team. Galatoomi! They will go through your notes.": "Envoyé à l’équipe. Merci ! Elle va examiner vos remarques."
+  "Sent to the team. Galatoomi! They will go through your notes.": "Envoyé à l’équipe. Merci ! Elle va examiner vos remarques.",
+  "Rewards in birr are coming soon.": "Les récompenses en birr arrivent bientôt.",
+  "Rewards in birr are coming soon": "Les récompenses en birr arrivent bientôt",
+  "Coming soon": "Bientôt",
+  "Rewards: coming soon": "Récompenses : bientôt",
+  "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "Nous préparons un moyen de remercier les contributeurs en birr, par telebirr, CBE Birr, virement ou crédit téléphonique. Nous l’annoncerons ici dès que ce sera prêt.",
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "D’ici là, chaque contribution compte pour vos badges, et vous pouvez être remercié par votre nom sur le mur des contributeurs."
  }
 }

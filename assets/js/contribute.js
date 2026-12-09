@@ -7,7 +7,7 @@
   const { el } = O;
   const params = new URLSearchParams(location.search);
   let cfg = {}, D = {}, R = { rates: [], methods: [], rules: [] };
-  const rate = type => (R.rates.find(r => r.type === type) || {}).etb || 0;
+  const rate = type => R.coming_soon ? 0 : (R.rates.find(r => r.type === type) || {}).etb || 0;
   const birr = n => n.toLocaleString('en-US') + ' ETB';
 
   const TYPES = [
@@ -167,7 +167,7 @@
       est.textContent = n ? (type === 'translation' ? birr(n) + ' for every 20 lines' : 'About ' + birr(n)) + ' if accepted' + (R.sample ? ' (sample amount)' : '') : '';
     };
     wants.addEventListener('change', () => { O.store.set('oromia.wantsReward', wants.checked); drawPay(); });
-    const rewardBox = R.methods.length ? el('fieldset', { class: 'reward-box' }, [
+    const rewardBox = R.methods.length && !R.coming_soon ? el('fieldset', { class: 'reward-box' }, [
       el('legend', { class: 'age-label', text: 'Reward' }),
       el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, ['Pay me a reward in birr if this is accepted', el('br'), est])]),
       payBox
@@ -253,6 +253,15 @@
     );
   }
   function rewards() {
+    if (R.coming_soon) return el('section', { class: 'section', id: 'rewards' }, [el('div', { class: 'wrap' }, [
+      el('div', { class: 'soon-card' }, [
+        el('span', { class: 'soon-badge', text: 'Coming soon' }),
+        el('p', { class: 'kicker', text: 'Badhaasa · Rewards in birr' }),
+        el('h2', { class: 'section-title', text: 'Rewards in birr are coming soon' }),
+        el('p', { class: 'lede-sm', text: 'We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.' }),
+        el('p', { class: 'note', text: 'Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.' })
+      ])
+    ])]);
     const min = R.min_payout ? 'Paid once your accepted total reaches ' + birr(R.min_payout) + '.' : '';
     const when = R.pay_within ? ' Usually within ' + R.pay_within + ' of approval.' : ' Payment timing: to confirm.';
     return el('section', { class: 'section', id: 'rewards' }, [el('div', { class: 'wrap' }, [
@@ -300,8 +309,8 @@
         el('div', {}, [
           el('p', { class: 'kicker', text: 'Gumaacha · Contribute' }),
           el('h1', { text: 'Little Oromia is built by all of us' }),
-          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice, and earn birr for what the team accepts.' }),
-          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: 'How rewards work' })])
+          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : ', and earn birr for what the team accepts.') }),
+          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: R.coming_soon ? 'Rewards: coming soon' : 'How rewards work' })])
         ]),
         el('div', { class: 'complete', role: 'img', 'aria-label': 'Little Oromia is ' + pct + ' percent complete', style: '--p:' + pct }, [el('strong', { text: pct + '%' }), el('small', { text: 'of the facts filled in' })])
       ])]),

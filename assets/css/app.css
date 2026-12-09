@@ -2484,3 +2484,9 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
   .camp h2 { padding-inline-end: 34px; }
   .camp-side { padding: 18px; }
 }
+
+/* v23: rewards "coming soon" card on the Contribute page */
+.soon-card { position: relative; max-width: 760px; padding: 32px; border-radius: 24px; background: var(--surface-2); border: 1px dashed var(--line-2); }
+.soon-badge { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; background: #FBEEDB; color: #7A4A0E; font: 700 13px/1 var(--font-body); }
+.soon-card .note { margin: 8px 0 0; }
+@media (max-width: 600px) { .soon-card { padding: 22px 18px; } }

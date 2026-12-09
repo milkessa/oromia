@@ -1,34 +1,108 @@
 {
-  "_howto": "Contributor rewards in Ethiopian birr, shown on the Contribute page. While 'sample' is true the page labels every amount as a sample, not a promise. When the team has agreed the real figures: change each 'etb', fill 'min_payout', 'pay_within' and 'contact', then set 'sample' to false. 'type' must match a contribution type on the Contribute page. Payment details only travel through the private Tally form (or Telegram/email); they are never put in a public GitHub issue.",
-  "sample": true,
-  "currency": "ETB",
-  "min_payout": 100,
-  "pay_within": "",
-  "contact": "",
-  "rates": [
-    { "type": "place", "etb": 75, "label": "A new place to visit", "unit": "with a description and how to get there" },
-    { "type": "translation", "etb": 100, "label": "Translation review", "unit": "for every 20 lines checked or fixed" },
-    { "type": "operator", "etb": 50, "label": "A tour operator or business", "unit": "with a licence number we can check" },
-    { "type": "photo", "etb": 40, "label": "Your own photo", "unit": "per photo we publish" },
-    { "type": "address", "etb": 25, "label": "An address or phone number", "unit": "added or confirmed" },
-    { "type": "voice", "etb": 20, "label": "A voice recording", "unit": "per phrase we publish" },
-    { "type": "proverb", "etb": 15, "label": "A mammaaksa (proverb)", "unit": "with its meaning" },
-    { "type": "music", "etb": 15, "label": "A song or film", "unit": "an official upload" },
-    { "type": "error", "etb": 10, "label": "Something is wrong", "unit": "a mistake we fix" }
-  ],
-  "methods": [
-    { "id": "telebirr", "label": "telebirr", "field": "telebirr phone number", "placeholder": "09… or 07…", "kind": "phone", "note": "The number must be registered to telebirr in your own name." },
-    { "id": "cbebirr", "label": "CBE Birr", "field": "CBE Birr phone number", "placeholder": "09… or 07…", "kind": "phone", "note": "The number must be registered to CBE Birr in your own name." },
-    { "id": "bank", "label": "Bank transfer", "field": "Bank, account holder and account number", "placeholder": "e.g. Commercial Bank of Ethiopia, your full name, account number", "kind": "text", "note": "Any bank in Ethiopia. The account must be in your own name." },
-    { "id": "airtime", "label": "Airtime top-up", "field": "Phone number to top up", "placeholder": "09… or 07…", "kind": "phone", "note": "Ethio telecom or Safaricom Ethiopia." }
-  ],
-  "rules": [
-    "Only contributions the team accepts are paid. Everything is checked first.",
-    "The first person to send a fact gets the reward. Repeats of the same fact are not paid.",
-    "Send your own work: no text copied from other sites, no photos taken from the internet, no machine translation sent as your own.",
-    "Payments go only to an account in your own name, one account per person.",
-    "Rewards are paid once your accepted total reaches the minimum shown above.",
-    "If amounts change, you get the amount that was shown on the day you sent your contribution.",
-    "Payouts need an Ethiopian account. From abroad, you can still be thanked by name on the wall."
-  ]
+ "_howto": "Contributor rewards in Ethiopian birr, shown on the Contribute page. While 'coming_soon' is true the page only announces rewards: no amounts, no reward box in the form and no phone numbers collected. When the team is ready to pay: agree the real figures in each 'etb', fill 'min_payout', 'pay_within' and 'contact', set 'sample' to false, then set 'coming_soon' to false. 'type' must match a contribution type on the Contribute page. Payment details only travel through the team's private form.",
+ "coming_soon": true,
+ "sample": true,
+ "currency": "ETB",
+ "min_payout": 100,
+ "pay_within": "",
+ "contact": "",
+ "rates": [
+  {
+   "type": "place",
+   "etb": 75,
+   "label": "A new place to visit",
+   "unit": "with a description and how to get there"
+  },
+  {
+   "type": "translation",
+   "etb": 100,
+   "label": "Translation review",
+   "unit": "for every 20 lines checked or fixed"
+  },
+  {
+   "type": "operator",
+   "etb": 50,
+   "label": "A tour operator or business",
+   "unit": "with a licence number we can check"
+  },
+  {
+   "type": "photo",
+   "etb": 40,
+   "label": "Your own photo",
+   "unit": "per photo we publish"
+  },
+  {
+   "type": "address",
+   "etb": 25,
+   "label": "An address or phone number",
+   "unit": "added or confirmed"
+  },
+  {
+   "type": "voice",
+   "etb": 20,
+   "label": "A voice recording",
+   "unit": "per phrase we publish"
+  },
+  {
+   "type": "proverb",
+   "etb": 15,
+   "label": "A mammaaksa (proverb)",
+   "unit": "with its meaning"
+  },
+  {
+   "type": "music",
+   "etb": 15,
+   "label": "A song or film",
+   "unit": "an official upload"
+  },
+  {
+   "type": "error",
+   "etb": 10,
+   "label": "Something is wrong",
+   "unit": "a mistake we fix"
+  }
+ ],
+ "methods": [
+  {
+   "id": "telebirr",
+   "label": "telebirr",
+   "field": "telebirr phone number",
+   "placeholder": "09… or 07…",
+   "kind": "phone",
+   "note": "The number must be registered to telebirr in your own name."
+  },
+  {
+   "id": "cbebirr",
+   "label": "CBE Birr",
+   "field": "CBE Birr phone number",
+   "placeholder": "09… or 07…",
+   "kind": "phone",
+   "note": "The number must be registered to CBE Birr in your own name."
+  },
+  {
+   "id": "bank",
+   "label": "Bank transfer",
+   "field": "Bank, account holder and account number",
+   "placeholder": "e.g. Commercial Bank of Ethiopia, your full name, account number",
+   "kind": "text",
+   "note": "Any bank in Ethiopia. The account must be in your own name."
+  },
+  {
+   "id": "airtime",
+   "label": "Airtime top-up",
+   "field": "Phone number to top up",
+   "placeholder": "09… or 07…",
+   "kind": "phone",
+   "note": "Ethio telecom or Safaricom Ethiopia."
+  }
+ ],
+ "rules": [
+  "Only contributions the team accepts are paid. Everything is checked first.",
+  "The first person to send a fact gets the reward. Repeats of the same fact are not paid.",
+  "Send your own work: no text copied from other sites, no photos taken from the internet, no machine translation sent as your own.",
+  "Payments go only to an account in your own name, one account per person.",
+  "Rewards are paid once your accepted total reaches the minimum shown above.",
+  "If amounts change, you get the amount that was shown on the day you sent your contribution.",
+  "Payouts need an Ethiopian account. From abroad, you can still be thanked by name on the wall."
+ ]
 }

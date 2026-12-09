@@ -284,6 +284,7 @@ collections:
         file: data/rewards.json
         fields:
           - *notes
+          - { label: "Rewards coming soon (untick when the team is ready to pay)", name: coming_soon, widget: boolean }
           - { label: "Sample amounts (untick once the team agrees the real ones)", name: sample, widget: boolean }
           - { label: "Currency", name: currency, widget: string }
           - { label: "Minimum payout (ETB)", name: min_payout, widget: number, value_type: int }
