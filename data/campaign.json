@@ -1,0 +1,6 @@
+{
+ "_howto": "The 'help us build it' panel on the home page for the first months after launch. It shows only between 'start' and 'end' (dates in Ethiopia). Visitors who press 'Not now' don't see it again. 'share_text' is the message sent with the link when someone presses 'Share the link'.",
+ "start": "2026-12-09",
+ "end": "2027-04-08",
+ "share_text": "Ever been asked about Oromia? Here is one place to see it all, built by people who know it:"
+}

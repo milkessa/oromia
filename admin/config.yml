@@ -346,6 +346,15 @@ collections:
               - { label: "Source link", name: source_url, widget: string, required: false }
               - { label: "Checked by a native speaker", name: checked, widget: boolean, required: false }
 
+      - name: campaign
+        label: "Help us build it (home page panel)"
+        file: data/campaign.json
+        fields:
+          - *notes
+          - { label: "Show from (date in Ethiopia)", name: start, widget: string, hint: "YYYY-MM-DD" }
+          - { label: "Show until (date in Ethiopia)", name: end, widget: string, hint: "YYYY-MM-DD" }
+          - { label: "Message sent with the link when someone shares", name: share_text, widget: text }
+
       - name: facts
         label: "Did you know? facts"
         file: data/facts.json

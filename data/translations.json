@@ -476,7 +476,18 @@
   "oromiyaa.et is new.": "oromiyaa.et haaraa dha.",
   "Pause the music": "Muuziqaa dhaabi",
   "Resume the music": "Muuziqaa itti fufi",
-  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · Ali Birraa"
+  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · Ali Birraa",
+  "Ever been asked about Oromia and wished you had one place to send them?": "Namni tokko waa'ee Oromiyaa si gaafatee, bakka tokko itti agarsiistu hawwitee beektaa?",
+  "Now there is one link for that:": "Amma liinkiin tokko jira:",
+  "Places, culture, language and practical answers for all of Oromia, built by the people who know it best. It's new, so it needs you.": "Bakkeewwan, aadaa, afaanii fi deebii hojii irra oolu Oromiyaa guutuu, namoota ishee caalaatti beekaniin kan ijaaramu. Haaraa waan ta'eef si barbaada.",
+  "Let's put Oromia on the map, together.": "Waliin Oromiyaa kaartaa addunyaa irra haa kaa'annu!",
+  "Share it with one person who asks about Oromia.": "Nama waa'ee Oromiyaa si gaafatu tokkoof qoodi.",
+  "Add a place, a photo, a phrase or a fix.": "Bakka, suuraa, jecha ykn sirreeffama dabali.",
+  "Accepted contributions earn birr.": "Gumaachi fudhatame qarshii argamsiisa.",
+  "Share the link": "Liinkii qoodi",
+  "Help build it": "Ijaarsa keessatti hirmaadhu",
+  "Link copied": "Liinkiin garagalfameera",
+  "Thanks for sharing!": "Qooduu keetiif galatoomi!"
  },
  "am": {
   "Home": "መነሻ",
@@ -1018,7 +1029,19 @@
   "May I touch it?": "መንካት እችላለሁ?",
   "I would like to buy coffee.": "ቡና መግዛት እፈልጋለሁ።",
   "This coffee is delicious.": "ይህ ቡና በጣም ጣፋጭ ነው።",
-  "Happy Irreecha!": "መልካም ኢሬቻ!"
+  "Happy Irreecha!": "መልካም ኢሬቻ!",
+  "We're building it together": "በጋራ እየገነባን ነው",
+  "Ever been asked about Oromia and wished you had one place to send them?": "ስለ ኦሮሚያ ተጠይቀው፣ የሚያሳዩበት አንድ ቦታ ቢኖር ብለው ተመኝተው ያውቃሉ?",
+  "Now there is one link for that:": "አሁን ለዚያ አንድ ሊንክ አለ፦",
+  "Places, culture, language and practical answers for all of Oromia, built by the people who know it best. It's new, so it needs you.": "የመላው ኦሮሚያ ቦታዎች፣ ባህል፣ ቋንቋና ተግባራዊ መረጃ፣ በደንብ በሚያውቋት ሰዎች የሚገነባ። አዲስ ስለሆነ እርስዎን ይፈልጋል።",
+  "Let's put Oromia on the map, together.": "ኦሮሚያን በዓለም ካርታ ላይ በጋራ እናስቀምጥ።",
+  "Share it with one person who asks about Oromia.": "ስለ ኦሮሚያ ለሚጠይቅዎ አንድ ሰው ያጋሩት።",
+  "Add a place, a photo, a phrase or a fix.": "ቦታ፣ ፎቶ፣ ሐረግ ወይም እርማት ያክሉ።",
+  "Accepted contributions earn birr.": "ተቀባይነት ያገኙ አስተዋፅኦዎች ብር ያስገኛሉ።",
+  "Share the link": "ሊንኩን ያጋሩ",
+  "Help build it": "በግንባታው ይሳተፉ",
+  "Link copied": "ሊንኩ ተቀድቷል",
+  "Thanks for sharing!": "ስላጋሩ እናመሰግናለን!"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1589,7 +1612,19 @@
   "May I touch it?": "هل يمكنني لمسه؟",
   "I would like to buy coffee.": "أريد شراء القهوة.",
   "This coffee is delicious.": "هذه القهوة لذيذة جدًا.",
-  "Happy Irreecha!": "إريتشا سعيد!"
+  "Happy Irreecha!": "إريتشا سعيد!",
+  "We're building it together": "نبنيه معًا",
+  "Ever been asked about Oromia and wished you had one place to send them?": "هل سألك أحدٌ عن أوروميا وتمنّيت لو كان لديك مكان واحد ترسله إليه؟",
+  "Now there is one link for that:": "الآن يوجد رابط واحد لذلك:",
+  "Places, culture, language and practical answers for all of Oromia, built by the people who know it best. It's new, so it needs you.": "أماكن وثقافة ولغة وإجابات عملية عن أوروميا كلها، يبنيها من يعرفونها أكثر من غيرهم. الموقع جديد، ولذلك يحتاج إليك.",
+  "Let's put Oromia on the map, together.": "لنضع أوروميا على الخريطة معًا.",
+  "Share it with one person who asks about Oromia.": "شاركه مع شخص واحد يسألك عن أوروميا.",
+  "Add a place, a photo, a phrase or a fix.": "أضف مكانًا أو صورة أو عبارة أو تصحيحًا.",
+  "Accepted contributions earn birr.": "المساهمات المقبولة تُكافأ بالبِر.",
+  "Share the link": "شارك الرابط",
+  "Help build it": "ساهم في بنائه",
+  "Link copied": "تم نسخ الرابط",
+  "Thanks for sharing!": "شكرًا على المشاركة!"
  },
  "zh": {
   "Home": "首页",
@@ -2160,7 +2195,19 @@
   "May I touch it?": "可以摸吗？",
   "I would like to buy coffee.": "我想买咖啡。",
   "This coffee is delicious.": "这咖啡真好喝。",
-  "Happy Irreecha!": "伊雷查节快乐！"
+  "Happy Irreecha!": "伊雷查节快乐！",
+  "We're building it together": "我们一起建设",
+  "Ever been asked about Oromia and wished you had one place to send them?": "有人问起奥罗米亚时，你是否希望有一个地方可以直接推荐给他？",
+  "Now there is one link for that:": "现在，一个链接就够了：",
+  "Places, culture, language and practical answers for all of Oromia, built by the people who know it best. It's new, so it needs you.": "奥罗米亚各地的景点、文化、语言和实用信息，由最了解它的人共同建设。网站刚刚起步，需要你的参与。",
+  "Let's put Oromia on the map, together.": "让我们一起把奥罗米亚放上世界地图。",
+  "Share it with one person who asks about Oromia.": "分享给一位问起奥罗米亚的人。",
+  "Add a place, a photo, a phrase or a fix.": "添加一个地点、一张照片、一句话或一处更正。",
+  "Accepted contributions earn birr.": "被采纳的贡献可获得比尔奖励。",
+  "Share the link": "分享链接",
+  "Help build it": "一起来建设",
+  "Link copied": "链接已复制",
+  "Thanks for sharing!": "感谢分享！"
  },
  "fr": {
   "Home": "Accueil",
@@ -2719,6 +2766,18 @@
   "May I touch it?": "Puis-je toucher ?",
   "I would like to buy coffee.": "Je voudrais acheter du café.",
   "This coffee is delicious.": "Ce café est délicieux.",
-  "Happy Irreecha!": "Joyeux Irreecha !"
+  "Happy Irreecha!": "Joyeux Irreecha !",
+  "We're building it together": "Nous le construisons ensemble",
+  "Ever been asked about Oromia and wished you had one place to send them?": "On vous a déjà posé des questions sur l’Oromia, et vous auriez voulu un seul lien à partager ?",
+  "Now there is one link for that:": "Il existe désormais un lien pour ça :",
+  "Places, culture, language and practical answers for all of Oromia, built by the people who know it best. It's new, so it needs you.": "Les lieux, la culture, la langue et les réponses pratiques de toute l’Oromia, construits par celles et ceux qui la connaissent le mieux. Le site est tout neuf : il a besoin de vous.",
+  "Let's put Oromia on the map, together.": "Mettons l’Oromia sur la carte, ensemble.",
+  "Share it with one person who asks about Oromia.": "Partagez-le avec une personne qui vous pose des questions sur l’Oromia.",
+  "Add a place, a photo, a phrase or a fix.": "Ajoutez un lieu, une photo, une expression ou une correction.",
+  "Accepted contributions earn birr.": "Les contributions acceptées rapportent des birr.",
+  "Share the link": "Partager le lien",
+  "Help build it": "Participer",
+  "Link copied": "Lien copié",
+  "Thanks for sharing!": "Merci du partage !"
  }
 }
