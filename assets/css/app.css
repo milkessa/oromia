@@ -2352,7 +2352,6 @@ body, p, li, span, a, button { letter-spacing: normal; }
   .odaa.grow * { animation: none !important; }
   .sound-btn.on .sb-wave { animation: none; }
 }
-.home-hero.festive .live-chip[href="events.html"] { background: #FFF6DC; border-color: #F2D894; }
 .mini-store { min-height: 36px !important; }
 @media (max-width: 360px) {
   .q-l { font-size: 11px; }
@@ -2361,3 +2360,13 @@ body, p, li, span, a, button { letter-spacing: normal; }
   .ess-tile strong { font-size: 13px; hyphens: auto; overflow-wrap: anywhere; }
   .irreecha-hero h1 { font-size: 52px !important; }
 }
+
+/* Hero facts: one quiet line instead of boxes (v19) */
+.hero-live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 2px; font-size: 14px; color: var(--muted); }
+.live-item { color: var(--text-soft); text-decoration: none; font-weight: 500; white-space: nowrap; }
+a.live-item:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.home-hero.festive .live-item[href="events.html"] { color: var(--sun-text); font-weight: 700; }
+/* Every item carries a leading dot; the strip is shifted left by one dot and clipped, so no row starts with one */
+.hero-live { margin-inline-start: -20px; clip-path: inset(0 0 0 20px); }
+[dir="rtl"] .hero-live { clip-path: inset(0 20px 0 0); }
+.hero-live .live-item::before { content: '·'; display: inline-block; width: 20px; text-align: center; color: var(--line-2); font-weight: 700; text-decoration: none; }
