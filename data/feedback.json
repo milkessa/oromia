@@ -2,7 +2,7 @@
  "_howto": "Visitor feedback during the first weeks. It shows only between 'start' and 'end' (dates in Ethiopia) and only once a destination is set. Google Forms (recommended: a one-tap rating is recorded without leaving the page): make a form with four short-answer questions (Rating, Comment, Page, Language), open its 'Get pre-filled link', fill each with a word, and paste that link into 'google_prefilled_link'. Tally: create a form with hidden fields rating, comment, page, lang, kind and paste its ID (the part after tally.so/r/) into 'tally_form'. If both are set, Google Forms is used.",
  "start": "2026-12-09",
  "end": "2027-02-07",
- "google_prefilled_link": "",
+ "google_prefilled_link": "https://docs.google.com/forms/d/e/1FAIpQLSeIEjxVgrSUVTruwNDVlsy8Gx9jzYa4SxybJ2tbYiKRMLf68w/viewform?usp=pp_url&entry.1396706621=a&entry.1849646866=b&entry.1807093208=c&entry.1886884755=d",
  "tally_form": "",
  "ask_after_pages": 2,
  "ask_after_seconds": 40
