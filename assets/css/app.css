@@ -2490,3 +2490,7 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
 .soon-badge { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; background: #FBEEDB; color: #7A4A0E; font: 700 13px/1 var(--font-body); }
 .soon-card .note { margin: 8px 0 0; }
 @media (max-width: 600px) { .soon-card { padding: 22px 18px; } }
+
+.camp-targets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.camp-target { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff !important; font: 600 14px/1 var(--font-body); text-decoration: none !important; }
+.camp-target:hover { background: rgba(255,255,255,.26); }

@@ -497,7 +497,9 @@
   "Coming soon": "Dhiyootti",
   "Rewards: coming soon": "Badhaasa: dhiyootti",
   "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "Gumaachitoota telebirr, CBE Birr, baankii ykn kaardii bilbilaatiin qarshiidhaan galateeffachuuf mala qopheessaa jirra. Yeroo jalqabu asitti beeksifna.",
-  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "Hanga sanaatti, gumaachi ati ergitu hundi mallattoolee keetiif ni lakkaa'ama, maqaa keetiinis gidaara gumaachitootaa irratti galateeffamuu dandeessa."
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "Hanga sanaatti, gumaachi ati ergitu hundi mallattoolee keetiif ni lakkaa'ama, maqaa keetiinis gidaara gumaachitootaa irratti galateeffamuu dandeessa.",
+  "Link copied. Paste it anywhere, or share to:": "Liinkiin garagalfameera. Bakka barbaadde maxxansi, ykn kanaan qoodi:",
+  "Share it to:": "Kanaan qoodi:"
  },
  "am": {
   "Home": "መነሻ",
@@ -1061,7 +1063,9 @@
   "Coming soon": "በቅርቡ",
   "Rewards: coming soon": "ሽልማቶች፦ በቅርቡ",
   "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "አስተዋፅኦ አድራጊዎችን በtelebirr፣ በCBE Birr፣ በባንክ ዝውውር ወይም በአየር ሰዓት በብር ለማመስገን እያዘጋጀን ነው። ሲጀመር እዚህ እናሳውቃለን።",
-  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "እስከዚያው ድረስ የሚልኩት እያንዳንዱ አስተዋፅኦ ለባጆችዎ ይቆጠራል፣ በአስተዋፅኦ አድራጊዎች ግድግዳ ላይም በስምዎ ሊመሰገኑ ይችላሉ።"
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "እስከዚያው ድረስ የሚልኩት እያንዳንዱ አስተዋፅኦ ለባጆችዎ ይቆጠራል፣ በአስተዋፅኦ አድራጊዎች ግድግዳ ላይም በስምዎ ሊመሰገኑ ይችላሉ።",
+  "Link copied. Paste it anywhere, or share to:": "ሊንኩ ተቀድቷል። በፈለጉት ቦታ ይለጥፉት፣ ወይም በዚህ ያጋሩ፦",
+  "Share it to:": "በዚህ ያጋሩ፦"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1654,7 +1658,9 @@
   "Coming soon": "قريبًا",
   "Rewards: coming soon": "المكافآت: قريبًا",
   "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "نعمل على طريقة لشكر المساهمين بالبِر، عبر telebirr أو CBE Birr أو التحويل البنكي أو رصيد الهاتف. سنعلن عنها هنا عند انطلاقها.",
-  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "حتى ذلك الحين، تُحتسب كل مساهمة ترسلها ضمن شاراتك، ويمكن شكرك بالاسم على جدار المساهمين."
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "حتى ذلك الحين، تُحتسب كل مساهمة ترسلها ضمن شاراتك، ويمكن شكرك بالاسم على جدار المساهمين.",
+  "Link copied. Paste it anywhere, or share to:": "تم نسخ الرابط. الصقه في أي مكان، أو شاركه عبر:",
+  "Share it to:": "شاركه عبر:"
  },
  "zh": {
   "Home": "首页",
@@ -2247,7 +2253,9 @@
   "Coming soon": "即将推出",
   "Rewards: coming soon": "奖励：即将推出",
   "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "我们正在准备以比尔感谢贡献者，可通过 telebirr、CBE Birr、银行转账或话费支付。开始时会在这里公布。",
-  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "在此之前，你发送的每项贡献仍会计入徽章，你也可以在贡献者墙上被署名感谢。"
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "在此之前，你发送的每项贡献仍会计入徽章，你也可以在贡献者墙上被署名感谢。",
+  "Link copied. Paste it anywhere, or share to:": "链接已复制。可以粘贴到任何地方，或分享到：",
+  "Share it to:": "分享到："
  },
  "fr": {
   "Home": "Accueil",
@@ -2828,6 +2836,8 @@
   "Coming soon": "Bientôt",
   "Rewards: coming soon": "Récompenses : bientôt",
   "We’re setting up a way to thank contributors in birr, by telebirr, CBE Birr, bank transfer or airtime. We’ll announce it here when it starts.": "Nous préparons un moyen de remercier les contributeurs en birr, par telebirr, CBE Birr, virement ou crédit téléphonique. Nous l’annoncerons ici dès que ce sera prêt.",
-  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "D’ici là, chaque contribution compte pour vos badges, et vous pouvez être remercié par votre nom sur le mur des contributeurs."
+  "Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.": "D’ici là, chaque contribution compte pour vos badges, et vous pouvez être remercié par votre nom sur le mur des contributeurs.",
+  "Link copied. Paste it anywhere, or share to:": "Lien copié. Collez-le où vous voulez, ou partagez-le sur :",
+  "Share it to:": "Partagez-le sur :"
  }
 }
