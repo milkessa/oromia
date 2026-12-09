@@ -1009,7 +1009,16 @@
   "oromiyaa.et is new.": "oromiyaa.et አዲስ ነው።",
   "Pause the music": "ሙዚቃውን ያቁሙ",
   "Resume the music": "ሙዚቃውን ይቀጥሉ",
-  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · ዓሊ ቢራ"
+  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · ዓሊ ቢራ",
+  "May we go in?": "መግባት እንችላለን?",
+  "Should we take off our shoes?": "ጫማ ማውለቅ አለብን?",
+  "Is it all right to take photos?": "ፎቶ ማንሳት ይቻላል?",
+  "What does this mean?": "ይህ ምን ማለት ነው?",
+  "I am looking for a guide.": "አስጎብኚ እፈልጋለሁ።",
+  "May I touch it?": "መንካት እችላለሁ?",
+  "I would like to buy coffee.": "ቡና መግዛት እፈልጋለሁ።",
+  "This coffee is delicious.": "ይህ ቡና በጣም ጣፋጭ ነው።",
+  "Happy Irreecha!": "መልካም ኢሬቻ!"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1571,7 +1580,16 @@
   "ten": "عشرة",
   "Pause the music": "أوقف الموسيقى",
   "Resume the music": "استأنف الموسيقى",
-  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · علي بيرا"
+  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · علي بيرا",
+  "May we go in?": "هل يمكننا الدخول؟",
+  "Should we take off our shoes?": "هل يجب أن نخلع أحذيتنا؟",
+  "Is it all right to take photos?": "هل يُسمح بالتصوير؟",
+  "What does this mean?": "ماذا يعني هذا؟",
+  "I am looking for a guide.": "أبحث عن مرشد.",
+  "May I touch it?": "هل يمكنني لمسه؟",
+  "I would like to buy coffee.": "أريد شراء القهوة.",
+  "This coffee is delicious.": "هذه القهوة لذيذة جدًا.",
+  "Happy Irreecha!": "إريتشا سعيد!"
  },
  "zh": {
   "Home": "首页",
@@ -2133,7 +2151,16 @@
   "ten": "十",
   "Pause the music": "暂停音乐",
   "Resume the music": "继续播放音乐",
-  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · 阿里·比拉"
+  "♪ Anis biyya qaba · Ali Birra": "♪ Anis biyya qaba · 阿里·比拉",
+  "May we go in?": "我们可以进去吗？",
+  "Should we take off our shoes?": "需要脱鞋吗？",
+  "Is it all right to take photos?": "可以拍照吗？",
+  "What does this mean?": "这是什么意思？",
+  "I am looking for a guide.": "我在找向导。",
+  "May I touch it?": "可以摸吗？",
+  "I would like to buy coffee.": "我想买咖啡。",
+  "This coffee is delicious.": "这咖啡真好喝。",
+  "Happy Irreecha!": "伊雷查节快乐！"
  },
  "fr": {
   "Home": "Accueil",
@@ -2683,6 +2710,15 @@
   "nine": "neuf",
   "ten": "dix",
   "Pause the music": "Mettre la musique en pause",
-  "Resume the music": "Reprendre la musique"
+  "Resume the music": "Reprendre la musique",
+  "May we go in?": "Pouvons-nous entrer ?",
+  "Should we take off our shoes?": "Faut-il enlever nos chaussures ?",
+  "Is it all right to take photos?": "Peut-on prendre des photos ?",
+  "What does this mean?": "Qu’est-ce que cela veut dire ?",
+  "I am looking for a guide.": "Je cherche un guide.",
+  "May I touch it?": "Puis-je toucher ?",
+  "I would like to buy coffee.": "Je voudrais acheter du café.",
+  "This coffee is delicious.": "Ce café est délicieux.",
+  "Happy Irreecha!": "Joyeux Irreecha !"
  }
 }
