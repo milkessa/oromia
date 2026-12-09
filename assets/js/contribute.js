@@ -316,7 +316,7 @@
       ])]),
       rewards(),
       el('section', { class: 'section deep' }, [el('div', { class: 'wrap' }, [
-        el('p', { class: 'kicker', text: 'Ergamoota · Missions' }),
+        el('p', { class: 'kicker', text: 'Hojiiwwan · Missions' }),
         el('h2', { class: 'section-title', text: 'Pick a mission' }),
         el('div', { class: 'missions' }, [
           el('a', { class: 'mission', href: 'review.html', style: '--c:#0F7A4F' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),

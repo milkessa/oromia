@@ -22,7 +22,7 @@
       gloss: { en: 'Good evening.', om: 'Galgala gaarii.', am: 'እንደምን አመሻችሁ?' } }
   };
   const SUB = {
-    om: 'Oromiyaa guutuu bakka tokkotti: eessa deemtu, akkamitti geessu, hiikni isaa maal akka ta’e, eenyuunis bilbiltu.',
+    om: 'Oromiyaa guutuu bakka tokkotti: eessa deemtu, akkamitti geessu, hiikni isaa maal akka ta’e, eenyuuf bilbiltu.',
     en: 'All of Oromia in one place: where to go, how to get there, what it means, and who to call.',
     am: 'መላው ኦሮሚያ በአንድ ቦታ፦ የት እንደሚሄዱ፣ እንዴት እንደሚደርሱ፣ ትርጉሙ እና ማንን እንደሚደውሉ።'
   };
