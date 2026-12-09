@@ -97,7 +97,7 @@
     drawPills();
     document.getElementById('page').replaceChildren(el('div', { class: 'wrap', style: { paddingBottom: '72px' } }, [
       el('div', { class: 'page-head' }, [
-        el('p', { class: 'kicker', text: 'Hiikkaa · Translators' }),
+        el('p', { class: 'kicker', text: 'Hiiktota · Translators' }),
         el('h1', { text: 'Check our Afaan Oromoo and Amharic' }),
         el('p', { text: 'Every line below is a draft that needs a native speaker. Read the English, then tap Correct or write a better version. Your progress is saved on this device; send everything when you’re done.' })
       ]),

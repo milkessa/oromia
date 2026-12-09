@@ -8,13 +8,13 @@
 (function () {
   const STRINGS = {
     om: {
-      'tab.home': 'Mana', 'tab.explore': 'Daawwannaa', 'tab.plan': 'Karoora',
+      'tab.home': 'Fuula duraa', 'tab.explore': 'Daawwannaa', 'tab.plan': 'Karoora',
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
       'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
-      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.emergency': 'Lakkoofsota balaa', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
+      'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.emergency': 'Lakkoofsota balaa tasaa', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo: Oromiyaa guutuu bakka tokkotti.', 'footer.made': 'Jaalalaan hojjetame ❤',
-      'footer.report': 'Dogoggora gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
+      'footer.report': 'Jijjiirama gabaasi', 'save': 'Kuusi', 'saved': 'Kuufameera'
     },
     en: {
       'tab.home': 'Home', 'tab.explore': 'Explore', 'tab.plan': 'Plan',
@@ -27,12 +27,12 @@
     },
     am: {
       'tab.home': 'መነሻ', 'tab.explore': 'ያስሱ', 'tab.plan': 'ዕቅድ',
-      'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻ',
+      'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻዎች',
       'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
       'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.emergency': 'የአደጋ ጊዜ ቁጥሮች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
-      'menu': 'ማውጫ', 'search': 'ፈልግ',
+      'menu': 'ማውጫ', 'search': 'ይፈልጉ',
       'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።', 'footer.made': 'በጃለላ (በፍቅር) የተሰራ ❤',
-      'footer.report': 'ስህተት ይጠቁሙ', 'save': 'አስቀምጥ', 'saved': 'ተቀምጧል'
+      'footer.report': 'ለውጥ ይጠቁሙ', 'save': 'ያስቀምጡ', 'saved': 'ተቀምጧል'
     },
     ar: {
       'tab.home': 'الرئيسية', 'tab.explore': 'استكشف', 'tab.plan': 'خطّط',
@@ -45,7 +45,7 @@
     },
     zh: {
       'tab.home': '首页', 'tab.explore': '探索', 'tab.plan': '规划',
-      'nav.cities': '城市', 'nav.map': '地图', 'nav.plan': '规划行程', 'nav.directory': '通讯录',
+      'nav.cities': '城市', 'nav.map': '地图', 'nav.plan': '规划行程', 'nav.directory': '实用名录',
       'nav.events': '活动', 'nav.words': '常用语', 'nav.tools': '工具', 'nav.saved': '收藏',
       'nav.travel': '交通出行', 'nav.culture': '文化', 'nav.more': '更多', 'nav.irreecha': '伊雷查节', 'nav.qubee': '学习 Qubee', 'nav.ready': '出行准备', 'nav.cominghome': '回家', 'nav.tours': '旅游与视频', 'nav.apps': '必备应用', 'nav.emergency': '紧急电话', 'nav.music': '音乐', 'nav.contribute': '参与贡献',
       'menu': '菜单', 'search': '搜索',
@@ -346,7 +346,7 @@
     note ? note.replaceWith(fresh) : main.prepend(fresh);
   }
   let trTimer = 0;
-  function translatePage() { clearTimeout(trTimer); trTimer = setTimeout(() => { translateTree(document.querySelector('main') || document.body); trNote(); }, 30); }
+  function translatePage() { clearTimeout(trTimer); trTimer = setTimeout(() => { document.querySelectorAll('.site-header, .beta-bar, main, .guide-foot, .fb-card, .site-footer').forEach(translateTree); trNote(); }, 30); }
   fetch('data/translations.json').then(r => r.ok ? r.json() : {}).then(d => {
     TR = d || {};
     applyBi(document.body);

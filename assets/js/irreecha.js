@@ -99,7 +99,7 @@
           ])
         ]),
         el('section', { class: 'irreecha-block reveal' }, [
-          el('p', { class: 'kicker', text: 'Qajeelfama · For visitors' }),
+          el('p', { class: 'kicker', text: 'Daawwattootaaf · For visitors' }),
           el('h2', { class: 'section-title', text: 'Taking part respectfully' }),
           el('div', { class: 'dodont' }, [
             el('div', { class: 'do' }, [el('h3', { text: 'Do' }), el('ul', {}, DO.map(t => el('li', { text: t })))]),

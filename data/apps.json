@@ -5,7 +5,7 @@
   {
    "id": "money",
    "en": "Mobile money",
-   "om": "Maallaqa harkaa",
+   "om": "Maallaqa moobaayilaa",
    "color": "#1D5A3B"
   },
   {
@@ -23,7 +23,7 @@
   {
    "id": "delivery",
    "en": "Food and delivery",
-   "om": "Nyaata fi geejjiba",
+   "om": "Nyaata fi dhiyeessii",
    "color": "#A4521C"
   },
   {
