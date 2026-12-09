@@ -23,27 +23,33 @@
       "highlights": [
         [
           "Oromo Cultural Center",
-          "Exhibitions, performances and the story of the Oromo people, in the heart of the city."
+          "Exhibitions, performances and the story of the Oromo people, in the heart of the city.",
+          "oromo-cultural-center"
         ],
         [
           "Entoto",
-          "The hills above the city: forest walks, viewpoints and Entoto Park."
+          "The hills above the city: forest walks, viewpoints and Entoto Park.",
+          "entoto"
         ],
         [
           "Merkato",
-          "One of Africa's largest open-air markets: spices, coffee, crafts and everything else."
+          "One of Africa's largest open-air markets: spices, coffee, crafts and everything else.",
+          "merkato"
         ],
         [
           "National Museum",
-          "Home of Lucy (Dinkinesh), the 3.2-million-year-old hominin skeleton."
+          "Home of Lucy (Dinkinesh), the 3.2-million-year-old hominin skeleton.",
+          "national-museum"
         ],
         [
           "Unity Park",
-          "Palace grounds, zoo and gardens open to the public."
+          "Palace grounds, zoo and gardens open to the public.",
+          "unity-park"
         ],
         [
           "Meskel Square",
-          "The city's great square, centre of the Meskel festival."
+          "The city's great square, centre of the Meskel festival.",
+          "meskel-square"
         ]
       ],
       "areas": [
@@ -94,7 +100,8 @@
       "highlights": [
         [
           "Menagesha Suba forest",
-          "One of the oldest protected forests in Africa, an easy day trip west of the city."
+          "One of the oldest protected forests in Africa, an easy day trip west of the city.",
+          "menagesha"
         ]
       ],
       "areas": [],
@@ -118,15 +125,18 @@
       "highlights": [
         [
           "Hora Arsadi",
-          "The sacred lake where Irreecha is celebrated at the start of Birra."
+          "The sacred lake where Irreecha is celebrated at the start of Birra.",
+          "hora-arsadi"
         ],
         [
           "Crater lakes",
-          "Several crater lakes around the town, with lakeside resorts and walks."
+          "Several crater lakes around the town, with lakeside resorts and walks.",
+          "bishoftu-lakes"
         ],
         [
           "Mount Zuqualaa",
-          "A crater mountain with a monastery and a lake at its summit."
+          "A crater mountain with a monastery and a lake at its summit.",
+          "zuqualaa"
         ]
       ],
       "areas": [],
@@ -151,7 +161,8 @@
       "highlights": [
         [
           "Sodere hot springs",
-          "Hot springs and pools by the Awash river."
+          "Hot springs and pools by the Awash river.",
+          "sodere"
         ],
         [
           "Railway station",
@@ -159,7 +170,8 @@
         ],
         [
           "Awash National Park",
-          "Wildlife, a gorge and waterfalls further east."
+          "Wildlife, a gorge and waterfalls further east.",
+          "awash"
         ]
       ],
       "areas": [],
@@ -184,7 +196,8 @@
       "highlights": [
         [
           "Abba Jifar palace",
-          "The 19th-century palace of the king of Jimma."
+          "The 19th-century palace of the king of Jimma.",
+          "abba-jifar"
         ],
         [
           "Coffee",
@@ -220,7 +233,8 @@
         ],
         [
           "Rift Valley lakes",
-          "Langano, Abijata and Shalla lie to the north."
+          "Langano, Abijata and Shalla lie to the north.",
+          "abijata-shalla"
         ]
       ],
       "areas": [],
@@ -245,15 +259,18 @@
       "highlights": [
         [
           "Bale Mountains National Park",
-          "Afro-alpine plateau and home of the Ethiopian wolf."
+          "Afro-alpine plateau and home of the Ethiopian wolf.",
+          "bale-mountains"
         ],
         [
           "Sof Umar cave",
-          "One of Africa's longest cave systems."
+          "One of Africa's longest cave systems.",
+          "sof-umar"
         ],
         [
           "Dirree Sheek Huseen",
-          "A major pilgrimage site."
+          "A major pilgrimage site.",
+          "dirree-sheek-huseen"
         ]
       ],
       "areas": [],
@@ -279,11 +296,13 @@
       "highlights": [
         [
           "Nekemte museum",
-          "History and culture of western Oromia."
+          "History and culture of western Oromia.",
+          "nekemte-museum"
         ],
         [
           "Kumsa Moroda palace",
-          "The palace of Kumsa Moroda, ruler of Leqa Neqemte."
+          "The palace of Kumsa Moroda, ruler of Leqa Neqemte.",
+          "kumsa-moroda"
         ]
       ],
       "areas": [],
@@ -307,15 +326,18 @@
       "highlights": [
         [
           "Hot springs",
-          "Thermal pools in and around the town."
+          "Thermal pools in and around the town.",
+          "ambo"
         ],
         [
           "Wanchi–Dandi",
-          "Crater lake and eco-village to the south."
+          "Crater lake and eco-village to the south.",
+          "wanchi-dandi"
         ],
         [
           "Dendi crater lake",
-          "Another crater lake nearby."
+          "Another crater lake nearby.",
+          "dendi"
         ]
       ],
       "areas": [],

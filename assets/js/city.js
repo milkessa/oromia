@@ -65,7 +65,9 @@
       el('section', {}, [el('h2', { text: 'About ' + c.name }), el('p', { text: c.summary })]),
       c.highlights && c.highlights.length ? el('section', { class: 'reveal' }, [
         el('h2', { text: 'Don’t miss' }),
-        el('div', { class: 'highlights' }, c.highlights.map(([n, l]) => el('div', { class: 'highlight' }, [el('strong', { text: n }), el('span', { text: l })])))
+        el('div', { class: 'highlights' }, c.highlights.map(([n, l, id]) => id
+          ? el('a', { class: 'highlight is-link', href: 'place.html?p=' + id }, [el('strong', { text: n }), el('span', { text: l }), el('span', { class: 'hl-more', text: 'See the place →' })])
+          : el('div', { class: 'highlight' }, [el('strong', { text: n }), el('span', { text: l })])))
       ]) : null,
       areaBox,
       placeList.length ? el('section', { class: 'reveal' }, [
