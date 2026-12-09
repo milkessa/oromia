@@ -650,6 +650,23 @@
   /* ---------- "Tell us" links ----------
    * tellUs({ type, item, missing, page }) gives a small link to the Contribute page, pre-filled with
    * exactly what is missing, so people help right where the gap is. */
+  // Sends answers to a Google Form in the background (no account, no new tab). 'link' is the form's pre-filled link;
+  // its entry ids, in order, receive the values. Returns null if the link is missing or not a Google pre-filled link.
+  function googleForm(link) {
+    if (!link) return null;
+    try {
+      const u = new URL(link);
+      const ids = [...u.searchParams.keys()].filter(k => /^entry\.\d+$/.test(k));
+      if (!ids.length) return null;
+      const action = u.origin + u.pathname.replace(/\/viewform$/, '/formResponse');
+      return values => {
+        const body = new URLSearchParams();
+        values.forEach((v, i) => { if (ids[i] && v != null && v !== '') body.append(ids[i], String(v).slice(0, 20000)); });
+        return fetch(action, { method: 'POST', mode: 'no-cors', body }).then(() => true, () => false);
+      };
+    } catch (e) { return null; }
+  }
+
   function tellHref(o) {
     const q = new URLSearchParams();
     Object.entries(o || {}).forEach(([k, v]) => { if (v) q.set(k, v); });
@@ -704,7 +721,7 @@
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, ESSENTIALS,
+    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, googleForm, ESSENTIALS,
     onLang(fn) { listeners.push(fn); }
   };
 })();

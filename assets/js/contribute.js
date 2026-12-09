@@ -1,8 +1,7 @@
 /* Contribute: the most-wanted board (worked out from the data), three missions (translate, record, local guide),
  * a suggestion form pre-filled from wherever the visitor came from, badges, the thank-you wall and guidelines.
- * Suggestions go to the team's Tally form when data/contribute.json has one; otherwise GitHub, Telegram, email or copy.
- * Rewards in birr come from data/rewards.json. Payment details only go through the private form, Telegram or email,
- * never into a public GitHub issue. */
+ * Suggestions go to the team's private Google Form (data/contribute.json), recorded without leaving the page.
+ * Rewards in birr come from data/rewards.json. Payment details only go through that private form. */
 (function () {
   const O = window.Oromia;
   const { el } = O;
@@ -34,20 +33,25 @@
 
   /* ------------------------------------------------------------ sending */
   function send(o) {
-    // o: { type, item, missing, page, details, name, listme }
+    // o: { type, item, missing, page, details, name, listme, reward, pay_method, pay_to }
+    const label = (TYPES.find(t => t[0] === o.type) || TYPES[0])[1];
+    const google = O.googleForm(cfg.google_prefilled_link);
+    if (google) {
+      const m = R.methods.find(x => x.id === o.pay_method) || {};
+      // Order matches the form: Type, Subject, Details, Name, Credit me, Reward, Phone for reward, Page, Language.
+      google([label, [o.item, o.missing && 'missing: ' + o.missing].filter(Boolean).join(' · '), o.details, o.name, o.listme ? 'yes' : 'no',
+        o.reward ? (m.label || 'yes') + (o.reward_etb ? ' · about ' + o.reward_etb + ' ETB' : '') : 'no', o.reward ? o.pay_to : '', o.page || location.pathname.split('/').pop(), O.lang]);
+      const file = o.type === 'photo' || o.type === 'voice';
+      return 'Sent to the team. Galatoomi! They check every suggestion before it goes live.' +
+        (file ? ' Files can’t be sent from here: the team will contact you for it, so add a phone number or Telegram name in the details if you haven’t.' : '');
+    }
     if (cfg.tally_form) {
       const q = new URLSearchParams();
       Object.entries(o).forEach(([k, v]) => { if (v) q.set(k, String(v)); });
       window.open('https://tally.so/r/' + cfg.tally_form + '?' + q.toString(), '_blank', 'noopener');
       return 'Your suggestion is open in a new tab: add a photo or file there if you have one, then press Submit.';
     }
-    const label = (TYPES.find(t => t[0] === o.type) || TYPES[0])[1];
-    const method = (R.methods.find(m => m.id === o.pay_method) || {}).label;
-    const body = ['**Type:** ' + label, o.reward ? '**Reward requested:** ' + (method || 'yes') + ' (payment details shared privately with the team, not here)' : '', o.item ? '**About:** ' + o.item : '', o.missing ? '**Missing:** ' + o.missing : '', '', o.details || '', '', o.page ? '**Page:** ' + o.page : '', o.name ? '**From:** ' + o.name + (o.listme ? ' (happy to be thanked by name)' : '') : '', '_Sent from oromiyaa.et_'].filter((x, i, a) => x || a[i - 1]).join('\n');
-    window.open('https://github.com/milkessa/oromia/issues/new?title=' + encodeURIComponent('[' + o.type + '] ' + (o.item || o.details.slice(0, 60))) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
-    return o.reward
-      ? 'Opened on GitHub. For your privacy your payment details were left out; the team will ask for them if your contribution is accepted. Or use “Copy” and send everything by Telegram or email.'
-      : 'Opened on GitHub. No account? Use “Copy” and send it to the team by email or Telegram.';
+    return 'Sending isn’t set up yet. Use “Copy” and send it to the team.';
   }
   const plain = o => [o.item && 'About: ' + o.item, o.missing && 'Missing: ' + o.missing, o.details, o.page && 'Page: ' + o.page, o.name && 'From: ' + o.name,
     o.reward && 'Reward: ' + ((R.methods.find(m => m.id === o.pay_method) || {}).label || '') + (o.pay_to ? ' · ' + o.pay_to : '')].filter(Boolean).join('\n');
@@ -113,7 +117,7 @@
           el('audio', { controls: true, src: url }),
           el('div', { class: 'row' }, [
             el('a', { class: 'btn btn-line', href: url, download: name, text: '1 · Save the file' }),
-            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { const o = { type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words.html' }; status.textContent = send(o) + ' To be paid for it, send it with the form below and choose how to receive your reward.'; bump(o); } }, ['2 · Send it to us'])
+            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { const o = { type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words.html' }; status.textContent = send(o); bump(o); } }, ['2 · Send it to us'])
           ])
         );
         status.textContent = 'Listen back. Happy? Save the file, then send it and attach the file. Not happy? Press the red button to record again.';
@@ -150,9 +154,7 @@
     const payLabel = el('label', { for: 'c-pay', class: 'age-label' });
     const payTo = el('input', { id: 'c-pay', class: 'select', autocomplete: 'off', value: O.store.get('oromia.payTo', '') });
     const payNote = el('p', { class: 'note' });
-    const privacy = el('p', { class: 'note reward-private', text: cfg.tally_form
-      ? 'Your payment details go only to the team through the private form. They are never shown on the site.'
-      : 'Your payment details are never posted publicly. Sending opens a public GitHub note, so they are left out of it; use “Copy” and send by Telegram or email to include them.' });
+    const privacy = el('p', { class: 'note reward-private', text: 'Your payment details go only to the team through a private form. They are never shown on the site.' });
     const payBox = el('div', { class: 'reward-pay' }, [el('span', { class: 'age-label', text: 'How should we pay you?' }), payPills, payLabel, payTo, payNote, privacy]);
     const drawPay = () => {
       const m = R.methods.find(x => x.id === method) || R.methods[0]; if (!m) return;
@@ -203,7 +205,7 @@
       ]),
       rewardBox,
       el('div', { class: 'row' }, [
-        el('button', { class: 'btn btn-red', type: 'submit', text: cfg.tally_form ? 'Send to the team' : 'Send (opens GitHub)' }),
+        el('button', { class: 'btn btn-red', type: 'submit', text: 'Send to the team' }),
         el('button', { class: 'btn btn-line', type: 'button', onclick: () => {
           const o = collect(); if (!o.details) { msg.textContent = 'Add some details first.'; return; }
           const bad = payProblem(o); if (bad) { msg.textContent = bad; return; }
@@ -220,6 +222,7 @@
       if (!o.details && !o.item) { msg.textContent = 'Please tell us what it is about and add a few details.'; return; }
       const bad = payProblem(o); if (bad) { msg.textContent = bad; return; }
       msg.textContent = send(o); bump(o);
+      if (O.googleForm(cfg.google_prefilled_link)) body.value = '';
     });
     return f;
   }

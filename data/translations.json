@@ -487,7 +487,11 @@
   "Share the link": "Liinkii qoodi",
   "Help build it": "Ijaarsa keessatti hirmaadhu",
   "Link copied": "Liinkiin garagalfameera",
-  "Thanks for sharing!": "Qooduu keetiif galatoomi!"
+  "Thanks for sharing!": "Qooduu keetiif galatoomi!",
+  "Send to the team": "Gareef ergi",
+  "Your payment details go only to the team through a private form. They are never shown on the site.": "Odeeffannoon kaffaltii kee unka dhuunfaa qofaan gareef ni darba. Marsariitii irratti gonkumaa hin mul'atu.",
+  "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "Gareef ergameera. Galatoomi! Yaada hunda osoo hin maxxansin dura ni mirkaneessu.",
+  "Sent to the team. Galatoomi! They will go through your notes.": "Gareef ergameera. Galatoomi! Yaadannoo kee ni ilaalu."
  },
  "am": {
   "Home": "መነሻ",
@@ -1041,7 +1045,11 @@
   "Share the link": "ሊንኩን ያጋሩ",
   "Help build it": "በግንባታው ይሳተፉ",
   "Link copied": "ሊንኩ ተቀድቷል",
-  "Thanks for sharing!": "ስላጋሩ እናመሰግናለን!"
+  "Thanks for sharing!": "ስላጋሩ እናመሰግናለን!",
+  "Send to the team": "ለቡድኑ ይላኩ",
+  "Your payment details go only to the team through a private form. They are never shown on the site.": "የክፍያ መረጃዎ በግል ቅጽ ለቡድኑ ብቻ ይደርሳል። በድረ-ገጹ ላይ ፈጽሞ አይታይም።",
+  "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "ለቡድኑ ተልኳል። እናመሰግናለን! እያንዳንዱን ጥቆማ ከማውጣታቸው በፊት ያረጋግጣሉ።",
+  "Sent to the team. Galatoomi! They will go through your notes.": "ለቡድኑ ተልኳል። እናመሰግናለን! ማስታወሻዎችዎን ይመለከታሉ።"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1624,7 +1632,11 @@
   "Share the link": "شارك الرابط",
   "Help build it": "ساهم في بنائه",
   "Link copied": "تم نسخ الرابط",
-  "Thanks for sharing!": "شكرًا على المشاركة!"
+  "Thanks for sharing!": "شكرًا على المشاركة!",
+  "Send to the team": "أرسل إلى الفريق",
+  "Your payment details go only to the team through a private form. They are never shown on the site.": "تصل بيانات الدفع إلى الفريق فقط عبر نموذج خاص، ولا تظهر على الموقع أبدًا.",
+  "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "تم الإرسال إلى الفريق. شكرًا! يراجع الفريق كل اقتراح قبل نشره.",
+  "Sent to the team. Galatoomi! They will go through your notes.": "تم الإرسال إلى الفريق. شكرًا! سيراجعون ملاحظاتك."
  },
  "zh": {
   "Home": "首页",
@@ -2207,7 +2219,11 @@
   "Share the link": "分享链接",
   "Help build it": "一起来建设",
   "Link copied": "链接已复制",
-  "Thanks for sharing!": "感谢分享！"
+  "Thanks for sharing!": "感谢分享！",
+  "Send to the team": "发送给团队",
+  "Your payment details go only to the team through a private form. They are never shown on the site.": "你的付款信息只通过私密表单发给团队，绝不会显示在网站上。",
+  "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "已发送给团队。谢谢！每条建议在上线前都会经过核实。",
+  "Sent to the team. Galatoomi! They will go through your notes.": "已发送给团队。谢谢！他们会逐条查看你的意见。"
  },
  "fr": {
   "Home": "Accueil",
@@ -2778,6 +2794,10 @@
   "Share the link": "Partager le lien",
   "Help build it": "Participer",
   "Link copied": "Lien copié",
-  "Thanks for sharing!": "Merci du partage !"
+  "Thanks for sharing!": "Merci du partage !",
+  "Send to the team": "Envoyer à l’équipe",
+  "Your payment details go only to the team through a private form. They are never shown on the site.": "Vos coordonnées de paiement vont uniquement à l’équipe, par un formulaire privé. Elles n’apparaissent jamais sur le site.",
+  "Sent to the team. Galatoomi! They check every suggestion before it goes live.": "Envoyé à l’équipe. Merci ! Chaque suggestion est vérifiée avant d’être publiée.",
+  "Sent to the team. Galatoomi! They will go through your notes.": "Envoyé à l’équipe. Merci ! Elle va examiner vos remarques."
  }
 }

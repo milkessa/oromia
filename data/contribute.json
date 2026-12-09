@@ -1,7 +1,8 @@
 {
-  "_howto": "Settings for the Contribute page. Create a free form at tally.so (see README: 'Contributions'), then paste its id (the part after tally.so/r/) into tally_form. Until then, suggestions open as a pre-filled GitHub issue or can be copied. 'contributors' is the public thank-you wall: add people only if they ticked 'list my name'.",
-  "tally_form": "",
-  "telegram": "",
-  "email": "",
-  "contributors": []
+ "_howto": "Settings for the Contribute page. Suggestions go to a private Google Form: make a form with nine short-answer questions in this order (Type, Subject, Details, Name, Credit me, Reward, Phone for reward, Page, Language), none required and no sign-in, open 'Get pre-filled link', type a word in every box, and paste the link into google_prefilled_link. Answers are recorded without leaving the site and only the team can see them. (tally_form is an older option and is used only when no Google link is set.) 'contributors' is the public thank-you wall: add people only if they ticked 'Credit me'.",
+ "google_prefilled_link": "https://docs.google.com/forms/d/e/1FAIpQLSfDUgr3PZ5kPRPUNYcHNguQ0MwpDEtX27M0HywxF4Li_R8hEA/viewform?usp=pp_url&entry.2107512132=a&entry.2004153284=b&entry.320182266=c&entry.775772282=d&entry.1995501546=e&entry.1781687185=f&entry.1041518258=g&entry.1772688785=h&entry.467576363=i",
+ "tally_form": "",
+ "telegram": "",
+ "email": "",
+ "contributors": []
 }

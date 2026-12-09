@@ -68,6 +68,14 @@
       s.count ? el('div', { class: 'row' }, [
         name,
         el('button', { class: 'btn btn-red', type: 'button', onclick: () => {
+          const google = O.googleForm(cfg.google_prefilled_link);
+          if (google) {
+            // Same private form as the Contribute page: Type, Subject, Details, Name, Credit me, Reward, Phone, Page, Language.
+            google(['Translation review', LABEL[lang] + ' review (' + s.count + ' lines)', s.text, name.value, '', '', '', 'review.html', lang]);
+            msg.textContent = 'Sent to the team. Galatoomi! They will go through your notes.';
+            O.store.set('oromia.contribs', O.store.get('oromia.contribs', 0) + 1);
+            return;
+          }
           const file = new Blob([s.text], { type: 'text/plain' });
           const a = el('a', { href: URL.createObjectURL(file), download: 'oromia-review-' + lang + '.txt' }); document.body.append(a); a.click(); a.remove();
           if (cfg.tally_form) {
@@ -75,8 +83,7 @@
             window.open('https://tally.so/r/' + cfg.tally_form + '?' + q.toString(), '_blank', 'noopener');
             msg.textContent = 'Your review file is downloaded and the form is open: attach the file there and submit.';
           } else {
-            window.open('https://github.com/milkessa/oromia/issues/new?title=' + encodeURIComponent('[translation] ' + LABEL[lang] + ' review, ' + s.count + ' lines') + '&body=' + encodeURIComponent(s.text.slice(0, 6000) + (name.value ? '\n\nFrom: ' + name.value : '')), '_blank', 'noopener');
-            msg.textContent = 'Your review file is downloaded and a GitHub note is open. No account? Send the file to the team by email or Telegram.';
+            msg.textContent = 'Your review file is downloaded. Send it to the team.';
           }
           O.store.set('oromia.contribs', O.store.get('oromia.contribs', 0) + 1);
         } }, ['Send review']),
