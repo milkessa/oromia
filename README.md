@@ -126,6 +126,15 @@ From then on every suggestion opens your Tally form with the hidden fields fille
 
 One stylesheet, `assets/css/app.css`. The colours and type are tokens at the top of its "oromia.et app design (v15)" section: white ground, near-black ink, odaa green `#0F7A4F` as the one accent, a warm sun `#E9A23B` used sparingly, and Plus Jakarta Sans (Noto Sans Ethiopic for Ge'ez). The header is a white app bar with one language menu for all six languages; on phones a tab bar (Home, Explore, Map, Plan, More) sits along the bottom and "More" opens the full menu. The home page keeps the odaa tree as its hero, on a light sky that follows the time of day.
 
+## Visitor feedback (beta weeks)
+
+Settings in `data/feedback.json`. Between `start` and `end` the site shows a thin "Beta" bar under the header and, after a visitor's second page (or about 40 seconds), a small card asking "How is it so far?" with three one-tap answers and an optional comment. Each visitor is asked once. The guides' "Was this useful?" votes are sent too. Nothing shows until a destination is set:
+
+- **Google Forms (recommended):** create a form with four short-answer questions, in this order: Rating, Comment, Page, Language. Use **Get pre-filled link**, type any word in each, copy the link and paste it into `google_prefilled_link`. Ratings are then recorded in the background, without the visitor leaving the page, and land in the form's response sheet.
+- **Tally:** create a form with hidden fields `rating`, `comment`, `page`, `lang`, `kind` and put its ID in `tally_form`. The form opens pre-filled in a new tab.
+
+Answers are anonymous: no name, email or device details are collected. After `end`, everything switches off by itself.
+
 ## Home page delights
 
 - **The odaa tree grows in** on a visitor's first visit (about two seconds, nothing waits for it), then appears finished on later visits. Skipped for people who turn off animations.

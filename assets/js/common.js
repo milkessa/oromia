@@ -493,6 +493,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     drawHeader();
     drawFooter();
+    // Visitor feedback (beta weeks): loaded after the page is ready so it never slows it down.
+    setTimeout(() => { const f = document.createElement('script'); f.src = 'assets/js/feedback.js'; f.defer = true; document.head.append(f); }, 1200);
     guideFooter();
     applyLang();
     watchReveals();
@@ -685,7 +687,7 @@
     const ask = el('div', { class: 'gf-useful', 'aria-live': 'polite' });
     const drawAsk = v => {
       if (v) { ask.replaceChildren(...[el('p', { class: 'gf-thanks', text: v === 'yes' ? 'Galatoomi! Glad it helped.' : 'Thanks for telling us. What was missing?' }), v === 'no' ? el('a', { class: 'btn btn-line', href: tellHref({ type: 'error', item: ESSENTIALS[i][0], missing: 'This guide did not help' }), text: 'Tell us what to fix' }) : null].filter(Boolean)); return; }
-      ask.replaceChildren(el('p', { text: 'Was this guide useful?' }), el('div', { class: 'row' }, ['yes', 'no'].map(v2 => el('button', { class: 'btn btn-line gf-vote', type: 'button', onclick: () => { store.set(key, v2); drawAsk(v2); } }, [v2 === 'yes' ? '👍 Yes' : '👎 Not really']))));
+      ask.replaceChildren(el('p', { text: 'Was this guide useful?' }), el('div', { class: 'row' }, ['yes', 'no'].map(v2 => el('button', { class: 'btn btn-line gf-vote', type: 'button', onclick: () => { store.set(key, v2); drawAsk(v2); window.dispatchEvent(new CustomEvent('oromia:helpful', { detail: { vote: v2, page: file } })); } }, [v2 === 'yes' ? '👍 Yes' : '👎 Not really']))));
     };
     drawAsk(voted);
     const nav = (e, dir) => e ? el('a', { class: 'gf-link ' + dir, href: e[1] }, [el('small', { text: dir === 'prev' ? '← Previous' : 'Next →' }), el('strong', { text: e[0] })]) : el('span');
