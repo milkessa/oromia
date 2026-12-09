@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oromiyaa.et/about.html</loc></url>
+  <url><loc>https://oromiyaa.et/apps.html</loc></url>
   <url><loc>https://oromiyaa.et/cities.html</loc></url>
   <url><loc>https://oromiyaa.et/coming-home.html</loc></url>
   <url><loc>https://oromiyaa.et/contribute.html</loc></url>
-  <url><loc>https://oromiyaa.et/review.html</loc></url>
   <url><loc>https://oromiyaa.et/culture.html</loc></url>
   <url><loc>https://oromiyaa.et/directory.html</loc></url>
   <url><loc>https://oromiyaa.et/events.html</loc></url>
@@ -16,9 +16,8 @@
   <url><loc>https://oromiyaa.et/qubee.html</loc></url>
   <url><loc>https://oromiyaa.et/ready.html</loc></url>
   <url><loc>https://oromiyaa.et/tools.html</loc></url>
-  <url><loc>https://oromiyaa.et/travel.html</loc></url>
   <url><loc>https://oromiyaa.et/tours.html</loc></url>
-  <url><loc>https://oromiyaa.et/apps.html</loc></url>
+  <url><loc>https://oromiyaa.et/travel.html</loc></url>
   <url><loc>https://oromiyaa.et/words.html</loc></url>
   <url><loc>https://oromiyaa.et/city.html?c=finfinnee</loc></url>
   <url><loc>https://oromiyaa.et/city.html?c=sheger</loc></url>
@@ -49,4 +48,12 @@
   <url><loc>https://oromiyaa.et/place.html?p=borana-wells</loc></url>
   <url><loc>https://oromiyaa.et/place.html?p=babile</loc></url>
   <url><loc>https://oromiyaa.et/place.html?p=haramaya</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=oromo-cultural-center</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=entoto</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=merkato</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=national-museum</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=unity-park</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=meskel-square</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=hora-arsadi</loc></url>
+  <url><loc>https://oromiyaa.et/place.html?p=kumsa-moroda</loc></url>
 </urlset>
