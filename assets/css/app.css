@@ -2447,3 +2447,7 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
 .facts .fact-long { grid-column: 1 / -1; }
 .facts .fact-long dd { font-family: var(--font-body, inherit); font-size: 16px; font-weight: 600; line-height: 1.45; }
 @media (max-width: 720px) { .facts .fact-fill { grid-column: 1 / -1; } }
+
+/* v21: credit for the welcome music, shown while it plays */
+.sound-credit { position: absolute; top: 60px; inset-inline-end: 14px; z-index: 3; margin: 0; max-width: calc(100% - 28px); padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.sound-credit { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

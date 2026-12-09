@@ -64,7 +64,7 @@
     // Phones never let music start by itself, so for someone who had it on last time, offer to resume.
     if (store.get('oromia.sound', false)) $('sound-label').textContent = 'Resume the music';
   }).catch(() => {});
-  const label = on => { btn.setAttribute('aria-pressed', String(on)); $('sound-label').textContent = on ? 'Pause the music' : 'Play the sound of Oromia'; btn.classList.toggle('on', on); };
+  const label = on => { const cr = $('sound-credit'); if (cr) cr.hidden = !on; btn.setAttribute('aria-pressed', String(on)); $('sound-label').textContent = on ? 'Pause the music' : 'Play the sound of Oromia'; btn.classList.toggle('on', on); };
   const fade = (to, done) => {
     clearInterval(fadeT);
     fadeT = setInterval(() => {

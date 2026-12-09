@@ -473,7 +473,10 @@
   "How is oromia.et so far?": "oromia.et hanga ammaatti akkam?",
   "oromia.et is new.": "oromia.et haaraa dha.",
   "How is oromiyaa.et so far?": "oromiyaa.et hanga ammaatti akkam?",
-  "oromiyaa.et is new.": "oromiyaa.et haaraa dha."
+  "oromiyaa.et is new.": "oromiyaa.et haaraa dha.",
+  "Pause the music": "Muuziqaa dhaabi",
+  "Resume the music": "Muuziqaa itti fufi",
+  "♪ Anis biyya qaba · Ali Birra, used with permission": "♪ Anis biyya qaba · Ali Birraa, hayyamaan kan itti fayyadamne"
  },
  "am": {
   "Home": "መነሻ",
@@ -1003,7 +1006,10 @@
   "How is oromia.et so far?": "oromia.et እስካሁን እንዴት ነው?",
   "oromia.et is new.": "oromia.et አዲስ ነው።",
   "How is oromiyaa.et so far?": "oromiyaa.et እስካሁን እንዴት ነው?",
-  "oromiyaa.et is new.": "oromiyaa.et አዲስ ነው።"
+  "oromiyaa.et is new.": "oromiyaa.et አዲስ ነው።",
+  "Pause the music": "ሙዚቃውን ያቁሙ",
+  "Resume the music": "ሙዚቃውን ይቀጥሉ",
+  "♪ Anis biyya qaba · Ali Birra, used with permission": "♪ Anis biyya qaba · ዓሊ ቢራ፣ በፈቃድ የቀረበ"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1562,7 +1568,10 @@
   "seven": "سبعة",
   "eight": "ثمانية",
   "nine": "تسعة",
-  "ten": "عشرة"
+  "ten": "عشرة",
+  "Pause the music": "أوقف الموسيقى",
+  "Resume the music": "استأنف الموسيقى",
+  "♪ Anis biyya qaba · Ali Birra, used with permission": "♪ Anis biyya qaba · علي بيرا، بإذن منه"
  },
  "zh": {
   "Home": "首页",
@@ -2121,7 +2130,10 @@
   "seven": "七",
   "eight": "八",
   "nine": "九",
-  "ten": "十"
+  "ten": "十",
+  "Pause the music": "暂停音乐",
+  "Resume the music": "继续播放音乐",
+  "♪ Anis biyya qaba · Ali Birra, used with permission": "♪ Anis biyya qaba · 阿里·比拉，经授权使用"
  },
  "fr": {
   "Home": "Accueil",
@@ -2669,6 +2681,9 @@
   "seven": "sept",
   "eight": "huit",
   "nine": "neuf",
-  "ten": "dix"
+  "ten": "dix",
+  "Pause the music": "Mettre la musique en pause",
+  "Resume the music": "Reprendre la musique",
+  "♪ Anis biyya qaba · Ali Birra, used with permission": "♪ Anis biyya qaba · Ali Birra, avec autorisation"
  }
 }
