@@ -65,13 +65,17 @@
     if (store.get('oromia.sound', false)) $('sound-label').textContent = 'Resume the music';
   }).catch(() => {});
   const label = on => { const cr = $('sound-credit'); if (cr) cr.hidden = !on; btn.setAttribute('aria-pressed', String(on)); $('sound-label').textContent = on ? 'Pause the music' : 'Play the sound of Oromia'; btn.classList.toggle('on', on); };
+  // Fade in a fixed number of steps. iPhones ignore audio.volume (it always reads 1), so the fade must
+  // finish on a count, not on reaching the target volume, or pause would never happen.
   const fade = (to, done) => {
     clearInterval(fadeT);
+    const from = audio.volume, steps = 12;
+    let i = 0;
     fadeT = setInterval(() => {
-      const v = audio.volume + (to > audio.volume ? 0.05 : -0.05);
-      if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = Math.max(0, Math.min(1, to)); clearInterval(fadeT); if (done) done(); }
-      else audio.volume = Math.max(0, Math.min(1, v));
-    }, 60);
+      i++;
+      try { audio.volume = Math.max(0, Math.min(1, from + (to - from) * i / steps)); } catch (e) {}
+      if (i >= steps) { clearInterval(fadeT); if (done) done(); }
+    }, 50);
   };
   const play = () => {
     if (!audio) { audio = new Audio(SRC); audio.loop = true; audio.preload = 'auto'; }
