@@ -19,7 +19,7 @@
         el('span', { text: p[other] }),
         other === 'en' && p.am ? el('small', { text: p.am }) : (p.en && other !== 'en' ? el('small', { text: p.en }) : null),
         !p.checked ? O.tellUs({ type: 'translation', item: p.om + ' = ' + p.en, missing: 'native speaker check' }, 'Native speaker? Check it') : null,
-        !p.audio ? el('a', { class: 'tell-us', href: 'contribute.html?mission=voice&phrase=' + encodeURIComponent(p.om) + '#voice', text: '🎙 Record it' }) : null
+        !p.audio ? el('a', { class: 'tell-us', href: 'contribute?mission=voice&phrase=' + encodeURIComponent(p.om) + '#voice', text: '🎙 Record it' }) : null
       ].filter(Boolean))))
     ])));
   }

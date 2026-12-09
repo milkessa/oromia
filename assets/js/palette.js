@@ -19,16 +19,16 @@
     zone: ['Zone', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14']
   };
   const PAGES = [
-    ['Cities', 'cities.html', 'Finfinnee, Adama, Jimma, Bishooftuu and more'], ['Map of Oromia', 'map.html', 'zones, places, safety status'],
-    ['Plan a trip', 'plan.html', 'day by day itinerary'], ['Getting around', 'travel.html', 'flights coaches train ride apps taxi minibus'],
-    ['Get ready checklist', 'ready.html', 'visa SIM money yellow card'], ['Coming home: diaspora guide', 'coming-home.html', 'diaspora yellow card invest'],
-    ['Apps to download', 'apps.html', 'telebirr bank ride delivery'], ['Tours and vlogs', 'tours.html', 'tour operators videos films'],
-    ['Festivals and holidays', 'events.html', 'calendar Timket Meskel Eid'], ['Irreecha guide', 'irreecha.html', 'thanksgiving Hora Arsadi'],
-    ['Culture and Gadaa', 'culture.html', 'Gadaa food dress proverb'], ['Learn Qubee', 'qubee.html', 'alphabet reading letters'],
-    ['Phrasebook and quiz', 'words.html', 'Afaan Oromoo words phrases'], ['Music player', 'music.html', 'songs artists Oromo music'],
-    ['Directory', 'directory.html', 'hospital hotel office bank university'], ['Tools', 'tools.html', 'Ethiopian calendar time converter prayer times birr exchange'],
-    ['Emergency numbers', 'tools.html#emergency', 'police 991 ambulance 907'], ['Contribute', 'contribute.html', 'suggest add fix translate record'],
-    ['About and privacy', 'about.html', 'credits licences privacy']
+    ['Cities', 'cities', 'Finfinnee, Adama, Jimma, Bishooftuu and more'], ['Map of Oromia', 'map', 'zones, places, safety status'],
+    ['Plan a trip', 'plan', 'day by day itinerary'], ['Getting around', 'travel', 'flights coaches train ride apps taxi minibus'],
+    ['Get ready checklist', 'ready', 'visa SIM money yellow card'], ['Coming home: diaspora guide', 'coming-home', 'diaspora yellow card invest'],
+    ['Apps to download', 'apps', 'telebirr bank ride delivery'], ['Tours and vlogs', 'tours', 'tour operators videos films'],
+    ['Festivals and holidays', 'events', 'calendar Timket Meskel Eid'], ['Irreecha guide', 'irreecha', 'thanksgiving Hora Arsadi'],
+    ['Culture and Gadaa', 'culture', 'Gadaa food dress proverb'], ['Learn Qubee', 'qubee', 'alphabet reading letters'],
+    ['Phrasebook and quiz', 'words', 'Afaan Oromoo words phrases'], ['Music player', 'music', 'songs artists Oromo music'],
+    ['Directory', 'directory', 'hospital hotel office bank university'], ['Tools', 'tools', 'Ethiopian calendar time converter prayer times birr exchange'],
+    ['Emergency numbers', 'tools#emergency', 'police 991 ambulance 907'], ['Contribute', 'contribute', 'suggest add fix translate record'],
+    ['About and privacy', 'about', 'credits licences privacy']
   ];
   const POPULAR = ['Bale Mountains National Park', 'Finfinnee', 'Irreecha guide', 'Getting around', 'Emergency numbers', 'Apps to download'];
 
@@ -36,14 +36,14 @@
     const get = u => O.loadJSON(u).catch(() => null);
     const [cities, places, dir, apps, songs, phrases, events, zones] = await Promise.all(['data/cities.json', 'data/places.json', 'data/directory.json', 'data/apps.json', 'data/songs.json', 'data/phrases.json', 'data/events.json', 'data/zones.json'].map(get));
     const out = PAGES.map(([t, h, k]) => ({ kind: 'page', t, sub: '', h, k }));
-    (cities ? cities.cities : []).forEach(c => out.push({ kind: 'city', t: c.name, sub: c.role || '', h: 'city.html?c=' + c.id, k: [c.alt, c.id, c.wiki].join(' ') }));
-    (places ? places.places : []).forEach(p => out.push({ kind: 'place', t: p.name, sub: p.type || '', h: 'place.html?p=' + p.id, k: [p.id, p.zone, p.wiki].join(' ') }));
-    (dir ? dir.entries : []).forEach(e => out.push({ kind: 'address', t: e.name, sub: e.city + (e.phone ? ' · ' + e.phone : ''), h: 'directory.html?q=' + encodeURIComponent(e.name), k: [e.cat, e.address].join(' ') }));
-    (apps ? apps.apps : []).forEach(a => out.push({ kind: 'app', t: a.name, sub: a.by, h: 'apps.html#app-' + a.id, k: a.what }));
-    (songs ? songs.songs : []).forEach(s => out.push({ kind: 'song', t: s.title, sub: s.artist, h: 'music.html?play=' + s.id + '#player', k: s.artist }));
-    (phrases ? phrases.groups.flatMap(g => g.items) : []).forEach(p => out.push({ kind: 'phrase', t: p.om, sub: p.en, h: 'words.html', k: [p.en, p.am].join(' ') }));
-    (events ? (events.fixed || []).concat(events.dated || []) : []).forEach(e => out.push({ kind: 'holiday', t: e.name, sub: e.date || '', h: 'events.html', k: e.id || '' }));
-    (zones ? zones.zones : []).forEach(z => out.push({ kind: 'zone', t: z.name + ' zone', sub: z.capital ? 'Capital: ' + z.capital : '', h: 'map.html#' + z.id, k: z.id }));
+    (cities ? cities.cities : []).forEach(c => out.push({ kind: 'city', t: c.name, sub: c.role || '', h: 'city?c=' + c.id, k: [c.alt, c.id, c.wiki].join(' ') }));
+    (places ? places.places : []).forEach(p => out.push({ kind: 'place', t: p.name, sub: p.type || '', h: 'place?p=' + p.id, k: [p.id, p.zone, p.wiki].join(' ') }));
+    (dir ? dir.entries : []).forEach(e => out.push({ kind: 'address', t: e.name, sub: e.city + (e.phone ? ' · ' + e.phone : ''), h: 'directory?q=' + encodeURIComponent(e.name), k: [e.cat, e.address].join(' ') }));
+    (apps ? apps.apps : []).forEach(a => out.push({ kind: 'app', t: a.name, sub: a.by, h: 'apps#app-' + a.id, k: a.what }));
+    (songs ? songs.songs : []).forEach(s => out.push({ kind: 'song', t: s.title, sub: s.artist, h: 'music?play=' + s.id + '#player', k: s.artist }));
+    (phrases ? phrases.groups.flatMap(g => g.items) : []).forEach(p => out.push({ kind: 'phrase', t: p.om, sub: p.en, h: 'words', k: [p.en, p.am].join(' ') }));
+    (events ? (events.fixed || []).concat(events.dated || []) : []).forEach(e => out.push({ kind: 'holiday', t: e.name, sub: e.date || '', h: 'events', k: e.id || '' }));
+    (zones ? zones.zones : []).forEach(z => out.push({ kind: 'zone', t: z.name + ' zone', sub: z.capital ? 'Capital: ' + z.capital : '', h: 'map#' + z.id, k: z.id }));
     items = out;
     try {
       await new Promise((res, rej) => { if (window.Fuse) return res(); const s = document.createElement('script'); s.src = 'assets/vendor/fuse/fuse.basic.min.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
@@ -93,7 +93,7 @@
       list.replaceChildren(el('li', { class: 'pal-empty', role: 'presentation' }, [
         el('strong', { text: 'Nothing found for “' + q.trim() + '”' }),
         el('span', { text: 'Try another spelling, a town, or a word like hospital, bus or coffee.' }),
-        el('a', { href: 'contribute.html?type=place&item=' + encodeURIComponent(q.trim()), text: 'Is something missing? Tell us →' })
+        el('a', { href: 'contribute?type=place&item=' + encodeURIComponent(q.trim()), text: 'Is something missing? Tell us →' })
       ]));
       status.textContent = 'No results';
       return;
@@ -115,7 +115,7 @@
           el('button', { class: 'pal-close', type: 'button', 'aria-label': 'Close search', onclick: () => dlg.close() }, ['Esc'])
         ]),
         list, status,
-        el('div', { class: 'pal-foot', 'aria-hidden': 'true' }, [el('span', {}, [el('kbd', { text: '↑' }), el('kbd', { text: '↓' }), ' to move']), el('span', {}, [el('kbd', { text: 'Enter' }), ' to open']), el('a', { href: 'search.html', tabindex: '-1', text: 'Full search page →' })])
+        el('div', { class: 'pal-foot', 'aria-hidden': 'true' }, [el('span', {}, [el('kbd', { text: '↑' }), el('kbd', { text: '↓' }), ' to move']), el('span', {}, [el('kbd', { text: 'Enter' }), ' to open']), el('a', { href: 'search', tabindex: '-1', text: 'Full search page →' })])
       ])
     ]);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -127,7 +127,7 @@
       else if (e.key === 'Enter') {
         const x = hits[at >= 0 ? at : (input.value.trim() ? 0 : -1)];
         if (x) { remember(x); location.href = x.h; dlg.close(); }
-        else if (input.value.trim()) location.href = 'search.html?q=' + encodeURIComponent(input.value.trim());
+        else if (input.value.trim()) location.href = 'search?q=' + encodeURIComponent(input.value.trim());
         e.preventDefault();
       }
     });

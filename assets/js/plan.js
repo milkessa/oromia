@@ -66,7 +66,7 @@
     document.getElementById('days-list').replaceChildren(...plan.map((d, i) => {
       if (!(d.circuit.name in circuitColor)) circuitColor[d.circuit.name] = colors[Object.keys(circuitColor).length % colors.length];
       const stops = (d.stops || []).map(s => places[s]
-        ? el('a', { href: 'place.html?p=' + s, text: places[s].name })
+        ? el('a', { href: 'place?p=' + s, text: places[s].name })
         : el('span', { text: s }));
       const city = cities[d.city];
       return el('article', { class: 'day', style: { animationDelay: (i * 50) + 'ms' } }, [
@@ -75,7 +75,7 @@
           el('p', { class: 'note', style: { margin: '0 0 4px' }, text: d.circuit.name }),
           el('h3', { text: d.title }),
           stops.length ? el('p', {}, stops.flatMap((s, k) => k ? [' · ', s] : [s])) : null,
-          city ? el('p', { class: 'note', style: { marginTop: '6px' } }, ['Base: ', el('a', { href: 'city.html?c=' + city.id, text: city.name })]) : null,
+          city ? el('p', { class: 'note', style: { marginTop: '6px' } }, ['Base: ', el('a', { href: 'city?c=' + city.id, text: city.name })]) : null,
           !state.safe && flagged(d.circuit) ? el('span', { class: 'flag-warn', text: '▲ This route crosses a zone under advisory. Check before you go.' }) : null
         ])
       ]);
@@ -90,7 +90,7 @@
       return;
     }
     box.replaceChildren(...list.map(s => el('div', { class: 'saved-item' }, [
-      el('a', { href: (s.type === 'city' ? 'city.html?c=' : 'place.html?p=') + s.id, text: s.name || s.id }),
+      el('a', { href: (s.type === 'city' ? 'city?c=' : 'place?p=') + s.id, text: s.name || s.id }),
       el('span', { class: 'note', text: s.type === 'city' ? 'City' : 'Place' }),
       el('button', { 'aria-label': 'Remove ' + (s.name || s.id), onclick: () => { O.toggleSaved(s.type, s.id, s.name); renderSaved(); } }, ['Remove'])
     ])));

@@ -20,8 +20,8 @@
         el('p', { text: z.capital ? 'Zone capital: ' + z.capital : 'Zone capital: to be added' }),
         el('p', { class: 'status ' + (z.advisory ? 'adv' : 'ok'), text: z.advisory ? '▲ Named on the US do-not-travel list. Ask family about the road before you go.' : 'Not on the US do-not-travel list. Still ask family about local conditions.' }),
         wx,
-        list.length ? el('div', {}, [el('p', { class: 'note', text: 'Places to take the family' }), el('ul', {}, list.map(p => el('li', {}, [el('a', { href: 'place.html?p=' + p.id, text: p.name })])))]) : null,
-        el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: 'map.html#' + z.id, text: 'See it on the map' }), el('a', { class: 'btn btn-line', href: 'directory.html', text: 'Offices and numbers' })])
+        list.length ? el('div', {}, [el('p', { class: 'note', text: 'Places to take the family' }), el('ul', {}, list.map(p => el('li', {}, [el('a', { href: 'place?p=' + p.id, text: p.name })])))]) : null,
+        el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: 'map#' + z.id, text: 'See it on the map' }), el('a', { class: 'btn btn-line', href: 'directory', text: 'Offices and numbers' })])
       );
       if (z.lat) {
         try {
@@ -83,7 +83,7 @@
         el('p', { class: 'kicker', text: 'Gara biyyaatti · Coming home' }),
         el('h1', { text: 'Welcome home' }),
         el('p', { text: 'For Oromo families abroad coming back to visit, to reconnect or to stay: the papers, the money, the road to your home zone, and how to bring the children closer to the language.' }),
-        el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: 'ready.html?mode=diaspora', text: 'Open the coming-home checklist' }), el('a', { class: 'btn btn-line', href: 'irreecha.html', text: 'Irreecha guide' })])
+        el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: 'ready?mode=diaspora', text: 'Open the coming-home checklist' }), el('a', { class: 'btn btn-line', href: 'irreecha', text: 'Irreecha guide' })])
       ])]),
       section('Biyya koo · My home zone', 'Find your way home', [el('div', { class: 'home-tools' }, [homeZone(z.zones, places), countdown()])], 'deep'),
       section('Waraqaa · Papers', 'Your papers', [el('div', { class: 'grid-cards' }, [
@@ -95,7 +95,7 @@
       section('Maallaqa · Money', 'Money, the legal way', [el('div', { class: 'grid-cards' }, [
         card('Send through banks and licensed services', 'Exchange money only at banks and licensed bureaus; street exchange is illegal. The National Bank of Ethiopia relaxed its foreign-exchange rules in 2024 and again in 2026.', 'https://nbe.gov.et/nbe%5Fnews/public-notice-notice-on-relaxation-of-foreign-exchange-directives-fxd-01-2024/', 'National Bank of Ethiopia notice'),
         card('Diaspora accounts', 'Ethiopian banks offer foreign-currency accounts for the diaspora under National Bank directives. Ask your bank which account fits you and what you need to open it.', 'https://nbe.gov.et/files/fxd-69-2021diaspora-account-amendment/', 'National Bank directive'),
-        card('Mobile money', 'telebirr and M-PESA need a local SIM registered with your passport. Handy for minibus fares, family and markets.', 'apps.html', 'All the apps')
+        card('Mobile money', 'telebirr and M-PESA need a local SIM registered with your passport. Handy for minibus fares, family and markets.', 'apps', 'All the apps')
       ]), el('h3', { class: 'display', style: { fontSize: '22px', margin: '28px 0 0' }, text: 'Apps for sending and spending' }), O.appStrip(['telebirr-remit', 'telebirr', 'mpesa', 'coop', 'oroodigital', 'siinqee', 'cbe'])], 'light'),
       section('Invastimantii · Investing', 'Building something at home', [el('div', { class: 'grid-cards' }, [
         card('Invest Oromia', 'The region’s investment office: the rules, the sectors and how to apply for land or a licence.', 'https://investinoromia.et/', 'investinoromia.et'),
@@ -105,12 +105,12 @@
       section('Ijoollee · The children', 'Bring the language home', [
         el('p', { class: 'lead', style: { maxWidth: '720px' }, text: 'A week of small games for the flight or the first days at home. Ten minutes a day is enough.' }),
         el('ol', { class: 'plan7' }, PLAN7.map(([t, d], i) => el('li', {}, [el('span', { class: 'day-n', text: 'Day ' + (i + 1) }), el('strong', { text: t }), el('span', { text: d })]))),
-        el('div', { class: 'row', style: { marginTop: '18px' } }, [el('a', { class: 'btn btn-red', href: 'qubee.html', text: 'Qubee games' }), el('a', { class: 'btn btn-line', href: 'words.html', text: 'Phrasebook' }), el('a', { class: 'btn btn-line', href: 'music.html', text: 'Oromo music' })]),
+        el('div', { class: 'row', style: { marginTop: '18px' } }, [el('a', { class: 'btn btn-red', href: 'qubee', text: 'Qubee games' }), el('a', { class: 'btn btn-line', href: 'words', text: 'Phrasebook' }), el('a', { class: 'btn btn-line', href: 'music', text: 'Oromo music' })]),
         el('p', { class: 'note', text: 'Family words are a draft and need checking by a native speaker; usage differs between regions.' })
       ], 'deep'),
       section('Irreecha · Homecoming', 'Coming home for Irreecha', [
         el('p', { class: 'lead', style: { maxWidth: '720px' }, text: 'Irreecha, at the start of Birra, brings many families home. Flights and hotels around Finfinnee and Bishooftuu fill early, so book months ahead.' }),
-        el('a', { class: 'btn btn-red', href: 'irreecha.html', text: 'Dates, meaning and tips' })
+        el('a', { class: 'btn btn-red', href: 'irreecha', text: 'Dates, meaning and tips' })
       ])
     );
     O.watchReveals();

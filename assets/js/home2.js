@@ -32,8 +32,8 @@
       const t = O.ethiopian.time();
       const [ey, em, ed] = O.ethiopian.today();
       box.replaceChildren(...[
-        chip('Ethiopian time', t.hour + ':' + String(t.minute).padStart(2, '0') + ' ' + t.part.en + ' (Ethiopian time)', 'tools.html'),
-        chip('Today', ed + ' ' + O.ethiopian.monthName(em, 'om') + ' ' + ey, 'tools.html'),
+        chip('Ethiopian time', t.hour + ':' + String(t.minute).padStart(2, '0') + ' ' + t.part.en + ' (Ethiopian time)', 'tools'),
+        chip('Today', ed + ' ' + O.ethiopian.monthName(em, 'om') + ' ' + ey, 'tools'),
       ].concat(extra || []));
     };
     paint();
@@ -41,11 +41,11 @@
     try {
       const w = await O.weather(9.03, 38.74);
       const d = O.describeWeather(w.current.weather_code);
-      extra.push(chip('Finfinnee now', Math.round(w.current.temperature_2m) + '°C · ' + d.text, 'city.html?c=finfinnee'));
+      extra.push(chip('Finfinnee now', Math.round(w.current.temperature_2m) + '°C · ' + d.text, 'city?c=finfinnee'));
     } catch (e) { /* offline */ }
     try {
       const n = await nextHoliday();
-      if (n) { const short = n.name.replace(/\s*\(.*\)\s*/, ''); extra.push(chip('Next holiday: ' + n.name, n.days === 0 ? short + ' is today' : short + ' in ' + n.days + (n.days === 1 ? ' day' : ' days'), 'events.html')); }
+      if (n) { const short = n.name.replace(/\s*\(.*\)\s*/, ''); extra.push(chip('Next holiday: ' + n.name, n.days === 0 ? short + ' is today' : short + ' in ' + n.days + (n.days === 1 ? ' day' : ' days'), 'events')); }
     } catch (e) { /* skip */ }
     paint(extra);
     setInterval(() => paint(extra), 30000);
@@ -70,18 +70,18 @@
 
   /* ------------------------------------------------------------ hero: instant search */
   const PAGES = [
-    ['Map of Oromia', 'map.html', 'Page'], ['Plan a trip', 'plan.html', 'Page'], ['Getting around', 'travel.html', 'Page'], ['Directory: hospitals, hotels, offices', 'directory.html', 'Page'],
-    ['Festivals and holidays', 'events.html', 'Page'], ['Irreecha guide', 'irreecha.html', 'Page'], ['Learn Qubee', 'qubee.html', 'Page'], ['Phrasebook', 'words.html', 'Page'],
-    ['Tours and vlogs', 'tours.html', 'Page'], ['Apps to download', 'apps.html', 'Page'], ['Oromo music player', 'music.html', 'Page'], ['Coming home: diaspora guide', 'coming-home.html', 'Page'],
-    ['Culture and Gadaa', 'culture.html', 'Page'], ['Tools: date converter, prayer times, birr', 'tools.html', 'Page'], ['Emergency numbers', 'tools.html#emergency', 'Page']
+    ['Map of Oromia', 'map', 'Page'], ['Plan a trip', 'plan', 'Page'], ['Getting around', 'travel', 'Page'], ['Directory: hospitals, hotels, offices', 'directory', 'Page'],
+    ['Festivals and holidays', 'events', 'Page'], ['Irreecha guide', 'irreecha', 'Page'], ['Learn Qubee', 'qubee', 'Page'], ['Phrasebook', 'words', 'Page'],
+    ['Tours and vlogs', 'tours', 'Page'], ['Apps to download', 'apps', 'Page'], ['Oromo music player', 'music', 'Page'], ['Coming home: diaspora guide', 'coming-home', 'Page'],
+    ['Culture and Gadaa', 'culture', 'Page'], ['Tools: date converter, prayer times, birr', 'tools', 'Page'], ['Emergency numbers', 'tools#emergency', 'Page']
   ];
   let index = [];
   function buildIndex(apps) {
     index = PAGES.map(([t, h, k]) => ({ t, h, k }))
-      .concat(Object.values(cities).map(c => ({ t: c.name, alt: c.alt || '', h: 'city.html?c=' + c.id, k: 'City' })))
-      .concat(Object.values(places).map(p => ({ t: p.name, alt: p.type || '', h: 'place.html?p=' + p.id, k: 'Place' })))
-      .concat((apps || []).map(a => ({ t: a.name, alt: a.what, h: 'apps.html#app-' + a.id, k: 'App' })))
-      .concat(songs.map(s => ({ t: s.title + ' · ' + s.artist, h: 'music.html?play=' + s.id, k: 'Song' })));
+      .concat(Object.values(cities).map(c => ({ t: c.name, alt: c.alt || '', h: 'city?c=' + c.id, k: 'City' })))
+      .concat(Object.values(places).map(p => ({ t: p.name, alt: p.type || '', h: 'place?p=' + p.id, k: 'Place' })))
+      .concat((apps || []).map(a => ({ t: a.name, alt: a.what, h: 'apps#app-' + a.id, k: 'App' })))
+      .concat(songs.map(s => ({ t: s.title + ' · ' + s.artist, h: 'music?play=' + s.id, k: 'Song' })));
   }
   function suggest() {
     const input = $('q'); if (!input) return;
@@ -126,13 +126,13 @@
     { id: 'fest', om: 'Ayyaana', en: 'Festivals', color: '#8A5A12', items: ['fest:irreecha', 'fest:events'] }
   ];
   const FEST = {
-    irreecha: { name: 'Irreecha', type: 'Festival of thanksgiving', summary: 'At the end of the rains, millions gather at Hora Finfinnee and Hora Arsadi with green grass and flowers to give thanks.', href: 'irreecha.html', wiki: 'Irreecha', video: '6Cn_2smdHMw' },
-    events: { name: 'Every holiday this year', type: 'Calendar', summary: 'Timket, Meskel, Eid and the rest, with countdowns in the Ethiopian and Gregorian calendars.', href: 'events.html' }
+    irreecha: { name: 'Irreecha', type: 'Festival of thanksgiving', summary: 'At the end of the rains, millions gather at Hora Finfinnee and Hora Arsadi with green grass and flowers to give thanks.', href: 'irreecha', wiki: 'Irreecha', video: '6Cn_2smdHMw' },
+    events: { name: 'Every holiday this year', type: 'Calendar', summary: 'Timket, Meskel, Eid and the rest, with countdowns in the Ethiopian and Gregorian calendars.', href: 'events' }
   };
   function item(key) {
-    if (key.startsWith('city:')) { const c = cities[key.slice(5)]; return c && { key, name: c.name, type: c.role || 'City', summary: c.summary || '', href: 'city.html?c=' + c.id, wiki: c.wiki, place: c.id === 'finfinnee' ? 'finfinnee' : null }; }
+    if (key.startsWith('city:')) { const c = cities[key.slice(5)]; return c && { key, name: c.name, type: c.role || 'City', summary: c.summary || '', href: 'city?c=' + c.id, wiki: c.wiki, place: c.id === 'finfinnee' ? 'finfinnee' : null }; }
     if (key.startsWith('fest:')) { const f = FEST[key.slice(5)]; return f && Object.assign({ key }, f); }
-    const p = places[key]; return p && { key, name: p.name, type: p.type || '', summary: p.summary || '', href: 'place.html?p=' + p.id, wiki: p.wiki, photo: p.photo, place: p.id };
+    const p = places[key]; return p && { key, name: p.name, type: p.type || '', summary: p.summary || '', href: 'place?p=' + p.id, wiki: p.wiki, photo: p.photo, place: p.id };
   }
   let mood = O.store.get('oromia.mood', 'lakes'), pickKey = null;
   function drawTabs() {
@@ -157,7 +157,7 @@
         el('div', { class: 'mood-actions' }, [
           el('a', { class: 'btn btn-paper', href: it.href, text: 'Explore →' }),
           vid ? el('button', { class: 'btn btn-glass', type: 'button', onclick: () => openVideo(vid, vidTitle) }, [el('span', { 'aria-hidden': 'true', text: '▶ ' }), 'Watch the film']) : null,
-          tours ? el('a', { class: 'btn btn-glass', href: 'tours.html?place=' + it.place + '#operators', text: tours + (tours === 1 ? ' tour goes here' : ' tours go here') }) : null
+          tours ? el('a', { class: 'btn btn-glass', href: 'tours?place=' + it.place + '#operators', text: tours + (tours === 1 ? ' tour goes here' : ' tours go here') }) : null
         ].filter(Boolean))
       ])
     ]);
@@ -214,8 +214,8 @@
       a.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !a.classList.contains('on')) { e.preventDefault(); show(); } });
       pinsList.push(a);
     };
-    Object.values(places).forEach(p => { if (p.lat == null) return; const [x, y] = P(p.lon, p.lat); pin(x, y, GROUPS.culture.includes(p.id) ? 'culture' : 'nature', p.name, { type: p.type, sum: p.summary }, 'place.html?p=' + p.id, GROUPS.culture.includes(p.id) ? 'culture' : 'nature'); });
-    Object.values(cities).forEach(c => { if (c.lat == null) return; const [x, y] = P(c.lon, c.lat); pin(x, y, 'city' + (c.featured ? ' capital' : ''), c.name, { id: c.id, type: c.role || 'City', sum: c.summary }, 'city.html?c=' + c.id, 'city'); });
+    Object.values(places).forEach(p => { if (p.lat == null) return; const [x, y] = P(p.lon, p.lat); pin(x, y, GROUPS.culture.includes(p.id) ? 'culture' : 'nature', p.name, { type: p.type, sum: p.summary }, 'place?p=' + p.id, GROUPS.culture.includes(p.id) ? 'culture' : 'nature'); });
+    Object.values(cities).forEach(c => { if (c.lat == null) return; const [x, y] = P(c.lon, c.lat); pin(x, y, 'city' + (c.featured ? ' capital' : ''), c.name, { id: c.id, type: c.role || 'City', sum: c.summary }, 'city?c=' + c.id, 'city'); });
     host.replaceChildren(svg);
     const cap = pinsList.find(p => p.classList.contains('capital'));
     if (cap) cap.dispatchEvent(new Event('focus')); else $('glance-card').replaceChildren(el('p', { class: 'note', text: 'Hover or tap a pin.' }));
@@ -237,9 +237,9 @@
       el('div', { class: 'hm-head' }, [
         el('div', { class: 'mp-eq on', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i'), el('i'), el('i')]),
         el('div', {}, [el('p', { class: 'mood-type', text: 'Oromo music player' }), el('h3', { text: 'Press play and keep exploring' })]),
-        el('a', { class: 'btn btn-paper', href: 'music.html', text: 'Open the player' })
+        el('a', { class: 'btn btn-paper', href: 'music', text: 'Open the player' })
       ]),
-      el('div', { class: 'hm-songs' }, top.map((s, i) => el('a', { class: 'hm-song', href: 'music.html?play=' + s.id + '#player' }, [
+      el('div', { class: 'hm-songs' }, top.map((s, i) => el('a', { class: 'hm-song', href: 'music?play=' + s.id + '#player' }, [
         el('span', { class: 'hm-n', text: String(i + 1).padStart(2, '0') }),
         el('img', { src: thumb(s.id, 'mqdefault'), alt: '', loading: 'lazy' }),
         el('span', { class: 'hm-t' }, [el('strong', { text: s.title }), el('small', { text: s.artist })]),
@@ -278,7 +278,7 @@
       digits.replaceChildren(unit(d, 'days'), unit(h, 'hours'), unit(m, 'min'), unit(sec, 'sec'));
     };
     paint(); setInterval(paint, 1000);
-    return tile('tb-count', 'Ayyaana itti aanu · Next holiday', null, [name, when, digits], ['All holidays', 'events.html']);
+    return tile('tb-count', 'Ayyaana itti aanu · Next holiday', null, [name, when, digits], ['All holidays', 'events']);
   }
 
   function todayTile() {
@@ -299,7 +299,7 @@
       conv.replaceChildren('In the Ethiopian calendar: ', el('strong', { text: ed + ' ' + O.ethiopian.monthName(em, 'om') + ' ' + ey }));
     });
     paint(); setInterval(paint, 30000);
-    return tile('tb-today', 'Har’a · Today in Ethiopia', null, [clock, el('label', { class: 'td-label', text: 'Your birthday, or any date:' }), input, conv], ['Calendar tools', 'tools.html']);
+    return tile('tb-today', 'Har’a · Today in Ethiopia', null, [clock, el('label', { class: 'td-label', text: 'Your birthday, or any date:' }), input, conv], ['Calendar tools', 'tools']);
   }
 
   async function quizTile() {
@@ -323,7 +323,7 @@
       );
     };
     ask();
-    return tile('tb-quiz', 'Afaan Oromoo · Quick quiz', null, [box], ['Phrasebook', 'words.html']);
+    return tile('tb-quiz', 'Afaan Oromoo · Quick quiz', null, [box], ['Phrasebook', 'words']);
   }
 
   function gadaaTile() {
@@ -338,7 +338,7 @@
       out.replaceChildren(el('span', { class: 'gd-age', text: 'Age ' + a }), el('strong', { class: 'gd-name', text: g[0] }), el('span', { class: 'gd-role', text: g[3] + (a < 41 ? ' · ' + (41 - a) + ' years to leadership' : '') }));
     };
     slider.addEventListener('input', paint); paint();
-    return tile('tb-gadaa', 'Sirna Gadaa · Your life stage', 'Where would you stand?', [out, segs, slider], ['Gadaa explained', 'culture.html']);
+    return tile('tb-gadaa', 'Sirna Gadaa · Your life stage', 'Where would you stand?', [out, segs, slider], ['Gadaa explained', 'culture']);
   }
 
   function tripTile() {
@@ -349,7 +349,7 @@
     const paint = () => {
       num.textContent = String(days);
       chips.replaceChildren(...INTERESTS.map(([id, l]) => el('button', { type: 'button', class: 'tp-chip', 'aria-pressed': String(picked.has(id)), onclick: () => { picked.has(id) ? picked.delete(id) : picked.add(id); paint(); } }, [l])));
-      go.href = 'plan.html#' + new URLSearchParams({ d: days, i: [...picked].join(','), s: '1' }).toString();
+      go.href = 'plan#' + new URLSearchParams({ d: days, i: [...picked].join(','), s: '1' }).toString();
       go.textContent = 'Build my ' + days + '-day plan →';
     };
     const step = d => () => { days = Math.min(14, Math.max(1, days + d)); paint(); };
@@ -361,17 +361,17 @@
   }
 
   const DOCK = [
-    ['Irreecha', 'irreecha.html', 'M12 21V9M12 9c0-3 2-5 5-6-1 3-2 5-5 6zM12 12c0-3-2-5-5-6 1 3 2 5 5 6zM6 21h12'],
-    ['Getting around', 'travel.html', 'M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7a2 2 0 0 0-1.9 1.4zM7 17v2M17 17v2'],
-    ['Map', 'map.html', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
-    ['Apps', 'apps.html', 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2'],
-    ['Tours and vlogs', 'tours.html', 'M3 7h13v10H3zM16 10l5-3v10l-5-3'],
-    ['Music', 'music.html', 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],
-    ['Coming home', 'coming-home.html', 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5'],
-    ['Get ready', 'ready.html', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'],
-    ['Learn Qubee', 'qubee.html', 'M4 19V5h6a3 3 0 0 1 0 6H4M14 19l3-8 3 8M15 16h4'],
-    ['Directory', 'directory.html', 'M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2zM18 8h2M18 12h2M8 9h6M8 13h6'],
-    ['Contribute', 'contribute.html', 'M12 5v14M5 12h14']
+    ['Irreecha', 'irreecha', 'M12 21V9M12 9c0-3 2-5 5-6-1 3-2 5-5 6zM12 12c0-3-2-5-5-6 1 3 2 5 5 6zM6 21h12'],
+    ['Getting around', 'travel', 'M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7a2 2 0 0 0-1.9 1.4zM7 17v2M17 17v2'],
+    ['Map', 'map', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14'],
+    ['Apps', 'apps', 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2'],
+    ['Tours and vlogs', 'tours', 'M3 7h13v10H3zM16 10l5-3v10l-5-3'],
+    ['Music', 'music', 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],
+    ['Coming home', 'coming-home', 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5'],
+    ['Get ready', 'ready', 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'],
+    ['Learn Qubee', 'qubee', 'M4 19V5h6a3 3 0 0 1 0 6H4M14 19l3-8 3 8M15 16h4'],
+    ['Directory', 'directory', 'M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2zM18 8h2M18 12h2M8 9h6M8 13h6'],
+    ['Contribute', 'contribute', 'M12 5v14M5 12h14']
   ];
   async function playSection() {
     const bento = $('bento'); if (!bento) return;
@@ -399,7 +399,7 @@
     let circuits = [], zoneAdv = {};
     let cnames = {};
     try { const [c, z, ci] = await Promise.all([O.loadJSON('data/circuits.json'), O.loadJSON('data/zones.json'), O.loadJSON('data/cities.json')]); circuits = c.circuits; z.zones.forEach(x => { zoneAdv[x.id] = x.advisory; }); ci.cities.forEach(x => { cnames[x.id] = x.name; }); }
-    catch (e) { $('trip-plan').replaceChildren(el('p', { class: 'empty', text: 'Trip ideas could not load. Try the planner instead.' }), el('a', { class: 'btn btn-red', href: 'plan.html', text: 'Open the planner' })); return; }
+    catch (e) { $('trip-plan').replaceChildren(el('p', { class: 'empty', text: 'Trip ideas could not load. Try the planner instead.' }), el('a', { class: 'btn btn-red', href: 'plan', text: 'Open the planner' })); return; }
     let pick = O.store.get('oromia.tripLen', 3);
     const paint = () => {
       O.store.set('oromia.tripLen', pick);
@@ -410,7 +410,7 @@
       const legs = [];
       plan.forEach(d => { const c = d.city || 'finfinnee', last = legs[legs.length - 1]; if (last && last.city === c) last.days++; else legs.push({ city: c, days: 1 }); });
       const highlights = [...new Set(plan.filter(d => d.circuit && d.circuit.id && d.circuit.id !== 'city' && !/^Drive|^Fly|^Return|^Back/i.test(d.title)).map(d => d.title))].slice(0, 3);
-      const href = 'plan.html#' + new URLSearchParams({ d: pick, i: [...ALL_TAGS].join(','), s: '1' }).toString();
+      const href = 'plan#' + new URLSearchParams({ d: pick, i: [...ALL_TAGS].join(','), s: '1' }).toString();
       $('trip-plan').replaceChildren(el('div', { class: 'tp-card' }, [
         el('div', { class: 'tp-head' }, [
           el('p', { class: 'tp-big' }, [el('strong', { text: String(pick) }), ' ' + (pick === 1 ? 'day' : 'days')]),
@@ -424,7 +424,7 @@
         highlights.length ? el('div', { class: 'tp-high' }, [el('p', { class: 'tp-label', text: 'Highlights' }), el('ul', {}, highlights.map(h => el('li', { text: h })))]) : null,
         el('div', { class: 'tp-actions' }, [
           el('a', { class: 'btn btn-red', href, text: 'See the day-by-day plan →' }),
-          el('a', { class: 'btn btn-line', href: 'travel.html', text: 'How to get around' })
+          el('a', { class: 'btn btn-line', href: 'travel', text: 'How to get around' })
         ])
       ].filter(Boolean)));
     };
@@ -435,22 +435,22 @@
   const ESSENTIALS = O.ESSENTIALS;
   // Compact tiles: an icon and a title (plus a short line on wide screens), like an app's home screen.
   const ESS_ICONS = {
-    'travel.html': ['<rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>', '#E6EEFA', '#2457A6'],
-    'apps.html': ['<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>', '#EEEAF8', '#5B4BA8'],
-    'ready.html': ['<path d="M5 12.5l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="4"/>', '#E3F1E8', '#0B5D3B'],
-    'coming-home.html': ['<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', '#FBEEDB', '#8A5A12'],
-    'directory.html': ['<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', '#E2F2F1', '#12706A'],
-    'tools.html#emergency': ['<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>', '#FCEDEB', '#9E2A20'],
-    'tools.html': ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '#E6EEFA', '#2457A6'],
-    'words.html': ['<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/>', '#E2F2F1', '#12706A'],
-    'events.html': ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '#FBEEDB', '#8A5A12'],
-    'irreecha.html': ['<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6M9 11h6"/>', '#E3F1E8', '#0B5D3B']
+    'travel': ['<rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>', '#E6EEFA', '#2457A6'],
+    'apps': ['<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>', '#EEEAF8', '#5B4BA8'],
+    'ready': ['<path d="M5 12.5l4 4 10-10"/><rect x="3" y="3" width="18" height="18" rx="4"/>', '#E3F1E8', '#0B5D3B'],
+    'coming-home': ['<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', '#FBEEDB', '#8A5A12'],
+    'directory': ['<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', '#E2F2F1', '#12706A'],
+    'tools#emergency': ['<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>', '#FCEDEB', '#9E2A20'],
+    'tools': ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '#E6EEFA', '#2457A6'],
+    'words': ['<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/>', '#E2F2F1', '#12706A'],
+    'events': ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '#FBEEDB', '#8A5A12'],
+    'irreecha': ['<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6M9 11h6"/>', '#E3F1E8', '#0B5D3B']
   };
   function essentials() {
     const list = $('essentials-list'); if (!list) return;
     list.className = 'ess-grid';
     list.replaceChildren(...ESSENTIALS.map(([t, h, d]) => {
-      const [ic, bg, fg] = ESS_ICONS[h] || ESS_ICONS['ready.html'];
+      const [ic, bg, fg] = ESS_ICONS[h] || ESS_ICONS['ready'];
       return el('li', {}, [el('a', { class: 'ess-tile', href: h }, [
         el('span', { class: 'q-ico', style: '--qb:' + bg + ';--qc:' + fg, html: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + '</svg>' }),
         el('span', { class: 'ess-t' }, [el('strong', { text: t }), el('small', { text: d })])

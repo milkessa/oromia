@@ -6,6 +6,14 @@
  * - Helpers: JSON loading, element building, saved places, live weather, Ethiopian calendar and time.
  */
 (function () {
+  // Show clean addresses: /about instead of /about.html (GitHub Pages serves both). Old links still work.
+  try {
+    const p = location.pathname;
+    if (/\.html$/.test(p) && !/\/404\.html$/.test(p) && history.replaceState) {
+      history.replaceState(history.state, '', p.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
+    }
+  } catch (e) { /* ignore */ }
+
   const STRINGS = {
     om: {
       'tab.home': 'Fuula duraa', 'tab.explore': 'Daawwannaa', 'tab.plan': 'Karoora',
@@ -63,10 +71,10 @@
     }
   };
   const NAV = [
-    ['cities', 'cities.html'], ['map', 'map.html'], ['plan', 'plan.html'], ['travel', 'travel.html'],
-    ['culture', 'culture.html'], ['directory', 'directory.html'], ['events', 'events.html']
+    ['cities', 'cities'], ['map', 'map'], ['plan', 'plan'], ['travel', 'travel'],
+    ['culture', 'culture'], ['directory', 'directory'], ['events', 'events']
   ];
-  const MORE = [['tours', 'tours.html'], ['apps', 'apps.html'], ['irreecha', 'irreecha.html'], ['qubee', 'qubee.html'], ['words', 'words.html'], ['tools', 'tools.html'], ['ready', 'ready.html'], ['cominghome', 'coming-home.html'], ['music', 'music.html'], ['contribute', 'contribute.html']];
+  const MORE = [['tours', 'tours'], ['apps', 'apps'], ['irreecha', 'irreecha'], ['qubee', 'qubee'], ['words', 'words'], ['tools', 'tools'], ['ready', 'ready'], ['cominghome', 'coming-home'], ['music', 'music'], ['contribute', 'contribute']];
   const LANGS = ['om', 'en', 'am', 'ar', 'zh', 'fr'];
   // Every language, in the header's language menu: [code, own name, short, English name].
   const ALL_LANGS = [['om', 'Afaan Oromoo', 'OM', 'Afaan Oromoo'], ['en', 'English', 'EN', 'English'], ['am', 'አማርኛ', 'አማ', 'Amharic'],
@@ -115,17 +123,17 @@
   /* Navigation, grouped the way visitors think: explore, plan, culture, practical. */
   const GROUPS = [
     { id: 'explore', om: 'Daawwannaa', en: 'Explore', am: 'ያስሱ', ar: 'استكشف', zh: '探索', fr: 'Explorer', items: [
-      ['cities', 'cities.html', 'Finfinnee and the main cities'], ['map', 'map.html', 'Every zone and place, with safety status'],
-      ['tours', 'tours.html', 'Tour operators, trips and travel films'], ['events', 'events.html', 'Holidays and festivals this year'] ] },
+      ['cities', 'cities', 'Finfinnee and the main cities'], ['map', 'map', 'Every zone and place, with safety status'],
+      ['tours', 'tours', 'Tour operators, trips and travel films'], ['events', 'events', 'Holidays and festivals this year'] ] },
     { id: 'plan', om: 'Karoora', en: 'Plan', am: 'ዕቅድ', ar: 'خطّط', zh: '规划', fr: 'Préparer', items: [
-      ['plan', 'plan.html', 'A day-by-day plan in seconds'], ['travel', 'travel.html', 'Flights, coaches, train and ride apps'],
-      ['ready', 'ready.html', 'Visa, SIM, money: the checklist'], ['cominghome', 'coming-home.html', 'For the diaspora coming back'], ['apps', 'apps.html', 'Every app to download'] ] },
+      ['plan', 'plan', 'A day-by-day plan in seconds'], ['travel', 'travel', 'Flights, coaches, train and ride apps'],
+      ['ready', 'ready', 'Visa, SIM, money: the checklist'], ['cominghome', 'coming-home', 'For the diaspora coming back'], ['apps', 'apps', 'Every app to download'] ] },
     { id: 'culture', om: 'Aadaa', en: 'Culture', am: 'ባህል', ar: 'الثقافة', zh: '文化', fr: 'Culture', items: [
-      ['culture', 'culture.html', 'Gadaa, food, dress and proverbs'], ['irreecha', 'irreecha.html', 'The festival of thanksgiving'],
-      ['qubee', 'qubee.html', 'Learn to read Afaan Oromoo'], ['words', 'words.html', 'Phrasebook and quiz'], ['music', 'music.html', 'The Oromo music player'] ] },
+      ['culture', 'culture', 'Gadaa, food, dress and proverbs'], ['irreecha', 'irreecha', 'The festival of thanksgiving'],
+      ['qubee', 'qubee', 'Learn to read Afaan Oromoo'], ['words', 'words', 'Phrasebook and quiz'], ['music', 'music', 'The Oromo music player'] ] },
     { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', ar: 'معلومات عملية', zh: '实用', fr: 'Pratique', items: [
-      ['directory', 'directory.html', 'Hospitals, offices, hotels, banks'], ['tools', 'tools.html', 'Calendar, prayer times, birr'],
-      ['emergency', 'tools.html#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute.html', 'Help fill the gaps'] ] }
+      ['directory', 'directory', 'Hospitals, offices, hotels, banks'], ['tools', 'tools', 'Calendar, prayer times, birr'],
+      ['emergency', 'tools#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute', 'Help fill the gaps'] ] }
   ];
   const PAGE_GROUP = { cities: 'explore', map: 'explore', visit: 'explore', tours: 'explore', events: 'explore', plan: 'plan', travel: 'plan', ready: 'plan', cominghome: 'plan', apps: 'plan',
     culture: 'culture', irreecha: 'culture', qubee: 'culture', words: 'culture', music: 'culture', directory: 'practical', tools: 'practical', contribute: 'practical' };
@@ -174,15 +182,15 @@
     const header = el('header', { class: 'site-header' }, [
       el('a', { class: 'skip-link', href: '#main', text: 'Skip to content' }),
       el('div', { class: 'wrap ab-row' }, [
-        el('a', { class: 'logo', href: 'index.html', 'aria-label': 'oromiyaa.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromiyaa<em>.et</em></span>' }),
+        el('a', { class: 'logo', href: './', 'aria-label': 'oromiyaa.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromiyaa<em>.et</em></span>' }),
         el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
           el('div', { class: 'drawer-top' }, [
-            el('a', { class: 'drawer-sos', href: 'tools.html#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907'])
+            el('a', { class: 'drawer-sos', href: 'tools#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907'])
           ]),
           ...GROUPS.map(groupEl)
         ]),
         el('div', { class: 'bar-tools' }, [
-          el('a', { class: 'wx-chip', id: 'top-weather', href: 'city.html?c=finfinnee', hidden: true }),
+          el('a', { class: 'wx-chip', id: 'top-weather', href: 'city?c=finfinnee', hidden: true }),
           el('button', { class: 'search-trigger', type: 'button', 'aria-label': 'Search oromiyaa.et', 'aria-keyshortcuts': isMac ? 'Meta+K' : 'Control+K', onclick: () => openSearch() }, [
             el('span', { html: SEARCH }), el('span', { class: 'st-text', 'data-i18n': 'search', text: t('search') }), el('kbd', { class: 'st-kbd', text: isMac ? '⌘K' : 'Ctrl K' })
           ]),
@@ -193,11 +201,11 @@
             el('div', { class: 'lang-menu', id: 'lang-menu', hidden: true }, ALL_LANGS.map(([code, own, , en]) =>
               el('button', { class: 'lang-opt', type: 'button', 'data-lang': code }, [el('span', { lang: code, dir: RTL.includes(code) ? 'rtl' : null, text: own }), el('small', { lang: 'en', text: en })])))
           ]),
-          el('a', { href: 'plan.html#saved', class: 'icon-btn saved-link', 'aria-label': 'Saved places' }, [
+          el('a', { href: 'plan#saved', class: 'icon-btn saved-link', 'aria-label': 'Saved places' }, [
             el('span', { html: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
           ]),
-          el('a', { class: 'sos-pill', href: 'tools.html#emergency', 'aria-label': 'Emergency numbers: police 991, ambulance 907' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'SOS']),
+          el('a', { class: 'sos-pill', href: 'tools#emergency', 'aria-label': 'Emergency numbers: police 991, ambulance 907' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'SOS']),
           el('button', { class: 'icon-btn menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'main-nav', 'aria-label': 'Menu' }, [el('span', { html: icon('more') })])
         ])
       ])
@@ -206,8 +214,8 @@
     { const m = document.querySelector('main'); if (m) { if (!m.id) m.id = 'main'; m.setAttribute('tabindex', '-1'); header.querySelector('.skip-link').href = '#' + m.id; } }
 
     // Phones: an app-style tab bar along the bottom. "More" opens the full menu.
-    const TABS = [['home', 'index.html', 'tab.home', p => p === 'home'], ['explore', 'cities.html', 'tab.explore', p => ['cities', 'city', 'visit', 'tours', 'events', 'place'].includes(p)],
-      ['map', 'map.html', 'nav.map', p => p === 'map'], ['plan', 'plan.html', 'tab.plan', p => PAGE_GROUP[p] === 'plan']];
+    const TABS = [['home', './', 'tab.home', p => p === 'home'], ['explore', 'cities', 'tab.explore', p => ['cities', 'city', 'visit', 'tours', 'events', 'place'].includes(p)],
+      ['map', 'map', 'nav.map', p => p === 'map'], ['plan', 'plan', 'tab.plan', p => PAGE_GROUP[p] === 'plan']];
     const moreTab = el('button', { class: 'tab', type: 'button', 'aria-controls': 'main-nav', 'aria-expanded': 'false' }, [el('span', { html: icon('more') }), el('span', { class: 'tab-l', 'data-i18n': 'nav.more', text: t('nav.more') })]);
     const tabbar = el('nav', { class: 'tabbar', 'aria-label': 'Quick links' }, TABS.map(([ic, href, key, on]) =>
       el('a', { class: 'tab', href, 'aria-current': on(page) ? 'page' : null }, [el('span', { html: icon(ic) }), el('span', { class: 'tab-l', 'data-i18n': key, text: t(key) })])).concat([moreTab]));
@@ -254,7 +262,7 @@
   function openSearch(q) {
     if (window.OromiaPalette) return window.OromiaPalette.open(q);
     if (!paletteLoading) paletteLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/palette.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
-    paletteLoading.then(() => window.OromiaPalette.open(q)).catch(() => { location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : ''); });
+    paletteLoading.then(() => window.OromiaPalette.open(q)).catch(() => { location.href = 'search' + (q ? '?q=' + encodeURIComponent(q) : ''); });
   }
   document.addEventListener('keydown', e => {
     const typing = /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable;
@@ -271,10 +279,10 @@
         el('div', { class: 'foot-brand' }, [
           el('p', { class: 'foot-logo', html: 'oromiyaa<em>.et</em>' }),
           el('p', { 'data-i18n': 'footer.tag', text: t('footer.tag') }),
-          el('a', { class: 'foot-sos', href: 'tools.html#emergency', text: 'Emergency · 991 · 907' })
+          el('a', { class: 'foot-sos', href: 'tools#emergency', text: 'Emergency · 991 · 907' })
         ]),
         ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
-        col('oromiyaa.et', [['About and privacy', 'about.html'], ['Search', 'search.html', 'search'], ['Report a change', 'contribute.html', 'footer.report']]),
+        col('oromiyaa.et', [['About and privacy', 'about'], ['Search', 'search', 'search'], ['Report a change', 'contribute', 'footer.report']]),
         el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: 'Official' }), el('ul', {}, [
           ['Ethiopia e-Visa', 'https://www.evisa.gov.et'], ['National Bank of Ethiopia', 'https://nbe.gov.et'], ['Ethiopian Airlines', 'https://www.ethiopianairlines.com']
         ].map(([label, href]) => el('li', {}, [el('a', { href, target: '_blank', rel: 'noopener', text: label })])))])
@@ -342,7 +350,7 @@
     let note = main.querySelector('.tr-note');
     if (lang === 'en' || !TR.om) { if (note) note.remove(); return; }
     const [txt, link] = TR_NOTE[lang] || TR_NOTE.am;
-    const fresh = el('p', { class: 'tr-note', role: 'note' }, [txt, el('a', { href: 'contribute.html?type=translation', text: link })]);
+    const fresh = el('p', { class: 'tr-note', role: 'note' }, [txt, el('a', { href: 'contribute?type=translation', text: link })]);
     note ? note.replaceWith(fresh) : main.prepend(fresh);
   }
   let trTimer = 0;
@@ -639,7 +647,7 @@
         else { if (gp) links.push(gp); if (as) links.push(as); }
         return el('div', { class: 'strip-app' }, [
           appTile(a, cats),
-          el('div', { class: 'strip-body' }, [el('a', { class: 'strip-name', href: 'apps.html#app-' + a.id, text: a.name }), el('div', { class: 'strip-links' }, links)])
+          el('div', { class: 'strip-body' }, [el('a', { class: 'strip-name', href: 'apps#app-' + a.id, text: a.name }), el('div', { class: 'strip-links' }, links)])
         ]);
       }));
     }).catch(() => box.remove());
@@ -671,7 +679,7 @@
     const q = new URLSearchParams();
     Object.entries(o || {}).forEach(([k, v]) => { if (v) q.set(k, v); });
     if (!q.has('page')) q.set('page', location.pathname.split('/').pop() + location.search);
-    return 'contribute.html?' + q.toString();
+    return 'contribute?' + q.toString();
   }
   function tellUs(o, label) {
     return el('a', { class: 'tell-us', href: tellHref(o), title: 'Know this? Tell us' }, [el('span', { 'aria-hidden': 'true', text: '＋ ' }), label || 'Know this? Tell us']);
@@ -682,19 +690,19 @@
    * Each guide page ends with where you are in the series, the previous and next guide,
    * a "was this useful?" question and a way to report a mistake. */
   const ESSENTIALS = [
-    ['Getting around', 'travel.html', 'Flights, coaches, the train, ride apps and minibuses'],
-    ['Apps to download', 'apps.html', 'Mobile money, banks, rides and delivery, with links'],
-    ['Get ready', 'ready.html', 'Visa, SIM, money and safety: the checklist'],
-    ['Coming home', 'coming-home.html', 'Yellow Card, money and your home zone, for the diaspora'],
-    ['Directory', 'directory.html', 'Hospitals, offices, hotels, banks and universities'],
-    ['Emergency numbers', 'tools.html#emergency', 'Police 991 · Ambulance 907 · and what to do'],
-    ['Calendar and time', 'tools.html', 'Ethiopian date and time, prayer times, birr converter'],
-    ['Phrasebook', 'words.html', 'Words that open every door, with a quiz'],
-    ['Festivals and holidays', 'events.html', 'Every holiday this year, with countdowns'],
-    ['Irreecha', 'irreecha.html', 'What happens, what to bring, how to take part']
+    ['Getting around', 'travel', 'Flights, coaches, the train, ride apps and minibuses'],
+    ['Apps to download', 'apps', 'Mobile money, banks, rides and delivery, with links'],
+    ['Get ready', 'ready', 'Visa, SIM, money and safety: the checklist'],
+    ['Coming home', 'coming-home', 'Yellow Card, money and your home zone, for the diaspora'],
+    ['Directory', 'directory', 'Hospitals, offices, hotels, banks and universities'],
+    ['Emergency numbers', 'tools#emergency', 'Police 991 · Ambulance 907 · and what to do'],
+    ['Calendar and time', 'tools', 'Ethiopian date and time, prayer times, birr converter'],
+    ['Phrasebook', 'words', 'Words that open every door, with a quiz'],
+    ['Festivals and holidays', 'events', 'Every holiday this year, with countdowns'],
+    ['Irreecha', 'irreecha', 'What happens, what to bring, how to take part']
   ];
   function guideFooter() {
-    const file = location.pathname.split('/').pop() || 'index.html';
+    const file = location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') || './';
     const i = ESSENTIALS.findIndex(e => e[1] === file);
     const main = document.querySelector('main');
     if (i < 0 || !main || document.querySelector('.guide-foot')) return;
@@ -710,7 +718,7 @@
     const nav = (e, dir) => e ? el('a', { class: 'gf-link ' + dir, href: e[1] }, [el('small', { text: dir === 'prev' ? '← Previous' : 'Next →' }), el('strong', { text: e[0] })]) : el('span');
     main.after(el('aside', { class: 'guide-foot', 'aria-label': 'More essentials' }, [el('div', { class: 'wrap' }, [
       el('div', { class: 'gf-top' }, [
-        el('a', { class: 'gf-progress', href: 'index.html#essentials' }, [el('strong', { text: (i + 1) + ' of ' + ESSENTIALS.length }), ' essentials']),
+        el('a', { class: 'gf-progress', href: './#essentials' }, [el('strong', { text: (i + 1) + ' of ' + ESSENTIALS.length }), ' essentials']),
         el('a', { class: 'tell-us', href: tellHref({ type: 'error', item: ESSENTIALS[i][0] }) }, ['Notice something wrong? Tell us'])
       ]),
       ask,

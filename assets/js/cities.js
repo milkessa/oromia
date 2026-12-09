@@ -15,7 +15,7 @@
 
   function capitalCard(c) {
     const wx = el('span', { class: 'wx loading', style: { color: '#fff' }, text: 'Weather…' });
-    const card = el('a', { class: 'capital', href: 'city.html?c=' + c.id }, [
+    const card = el('a', { class: 'capital', href: 'city?c=' + c.id }, [
       el('div', { style: { flex: '1 1 420px' } }, [
         el('span', { class: 'label', text: c.role }),
         el('h2', { text: c.name }),
@@ -33,7 +33,7 @@
 
   function cityCard(c, i) {
     const wx = el('span', { class: 'wx loading', text: 'Weather…' });
-    const card = el('a', { class: 'card city-card reveal', href: 'city.html?c=' + c.id, style: { transitionDelay: (i % 4) * 60 + 'ms' } }, [
+    const card = el('a', { class: 'card city-card reveal', href: 'city?c=' + c.id, style: { transitionDelay: (i % 4) * 60 + 'ms' } }, [
       el('span', { class: 'swatch', style: { background: c.color } }),
       el('span', { class: 'km', text: c.km ? 'About ' + c.km + ' km from Finfinnee' : 'Around Finfinnee' }),
       el('h3', { text: c.name }),

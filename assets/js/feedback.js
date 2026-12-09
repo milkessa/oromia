@@ -9,7 +9,7 @@
   'use strict';
   const O = window.Oromia; if (!O) return;
   const { el, store } = O;
-  const page = (location.pathname.split('/').pop() || 'index.html') + location.search;
+  const page = (location.pathname.split('/').pop() || './') + location.search;
   const lang = document.documentElement.lang || 'en';
   const siteName = () => { const w = document.querySelector('.logo-word'); return w ? w.textContent.trim() : 'this site'; };
 

@@ -147,7 +147,7 @@
       ]),
       el('p', { class: 'note', style: { marginTop: '28px' } }, [
         'Sounds and examples: ', el('a', { href: 'https://en.wikipedia.org/wiki/Oromo_language', text: 'Oromo language (Wikipedia)' }),
-        '. More words: ', el('a', { href: 'words.html', text: 'the phrasebook' }), '.'
+        '. More words: ', el('a', { href: 'words', text: 'the phrasebook' }), '.'
       ])
     ]));
   }

@@ -47,7 +47,7 @@
     const show = () => {
       const f = facts[i];
       $('dyk-text').textContent = f.text;
-      $('dyk-more').href = f.more || 'culture.html';
+      $('dyk-more').href = f.more || 'culture';
     };
     show();
     $('dyk-next').addEventListener('click', () => { i = (i + 1) % facts.length; show(); });

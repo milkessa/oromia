@@ -2,7 +2,7 @@
  * illustrated landscapes, numbers that count up, the Gadaa wheel and flip cards. */
 (function () {
   const { el, onLang } = window.Oromia;
-  const placeLink = slug => 'place.html?p=' + slug;
+  const placeLink = slug => 'place?p=' + slug;
   const SVGNS = 'http://www.w3.org/2000/svg';
   const svg = (tag, attrs, kids) => {
     const n = document.createElementNS(SVGNS, tag);
@@ -60,14 +60,14 @@
 
   /* ---------- Odaa menu ---------- */
   const BRANCHES = [
-    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map.html', x: 19, y: 21 },
+    { id: 'map', am: 'ካርታ', om: 'Kaartaa', en: 'Map', line: 'Every zone, town and place, with its safety status.', href: 'map', x: 19, y: 21 },
     { id: 'visit', am: 'ጉብኝት', om: 'Daawwannaa', en: 'Visit', line: 'Places to go across the region, starting with Wanchi–Dandi.', href: placeLink('wanchi-dandi'), x: 60, y: 8 },
-    { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture.html', x: 20, y: 33 },
-    { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee.html', x: 68, y: 20 },
-    { id: 'plan', am: 'ጉዞ ያቅዱ', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan.html', x: 32, y: 6 },
-    { id: 'live', am: 'አድራሻ', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory.html', x: 44, y: 26 },
-    { id: 'events', am: 'በዓላት', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events.html', x: 70, y: 35 },
-    { id: 'cities', am: 'ከተሞች', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities.html', x: 16, y: 42 }
+    { id: 'culture', am: 'ባህል', om: 'Aadaa', en: 'Culture', line: 'Gadaa life stages, Irreecha, food, dress and the Oromo Cultural Center.', href: 'culture', x: 20, y: 33 },
+    { id: 'learn', am: 'ቁቤ ይማሩ', om: 'Qubee', en: 'Learn Qubee', line: 'Tap the letters, hear how they work, and play word games.', href: 'qubee', x: 68, y: 20 },
+    { id: 'plan', am: 'ጉዞ ያቅዱ', om: 'Karoora', en: 'Plan a trip', line: 'Pick your days and interests; get a day-by-day plan.', href: 'plan', x: 32, y: 6 },
+    { id: 'live', am: 'አድራሻ', om: 'Teessoo', en: 'Directory', line: 'Offices, hospitals, hotels, banks and transport, city by city.', href: 'directory', x: 44, y: 26 },
+    { id: 'events', am: 'በዓላት', om: 'Ayyaana', en: 'Events', line: 'Irreecha, New Year, Meskel and every holiday, with a countdown.', href: 'events', x: 70, y: 35 },
+    { id: 'cities', am: 'ከተሞች', om: 'Magaalota', en: 'Cities', line: 'Finfinnee, Bishooftuu, Adaamaa, Jimmaa, Roobee, Naqamtee and more, with live weather.', href: 'cities', x: 16, y: 42 }
   ];
   let branch = 'map';
 
@@ -301,7 +301,7 @@
       const { cities } = await O.loadJSON('data/cities.json');
       const cap = cities.find(c => c.featured);
       const capWx = el('span', { class: 'wx loading', style: { color: '#fff' }, text: 'Weather…' });
-      const capCard = el('a', { class: 'capital', href: 'city.html?c=' + cap.id }, [
+      const capCard = el('a', { class: 'capital', href: 'city?c=' + cap.id }, [
         el('div', { style: { flex: '1 1 420px' } }, [el('span', { class: 'label', text: cap.role }), el('h2', { text: cap.name }), el('p', { class: 'alt', text: cap.alt })]),
         el('div', { style: { flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '14px' } }, [
           el('p', { class: 'sum', text: cap.summary.split('. ').slice(0, 2).join('. ') + '.' }),
@@ -312,7 +312,7 @@
       document.getElementById('home-capital').replaceChildren(capCard);
       const strip = cities.filter(c => !c.featured).map(c => {
         const wx = el('span', { class: 'wx loading', text: '…' });
-        const card = el('a', { class: 'card city-card', href: 'city.html?c=' + c.id }, [
+        const card = el('a', { class: 'card city-card', href: 'city?c=' + c.id }, [
           el('span', { class: 'swatch', style: { background: c.color } }),
           el('span', { class: 'km', text: c.km ? c.km + ' km' : 'Around Finfinnee' }),
           el('h3', { text: c.name }),

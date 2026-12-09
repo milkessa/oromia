@@ -209,7 +209,7 @@
         el('div', { id: 'app-grid' }),
         el('div', { class: 'op-notes' }, [
           el('p', { class: 'note', text: 'Store links checked ' + new Date(data.checked + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '. ' + (device === 'both' ? 'Both stores are shown.' : 'Links for your phone are shown first.') + ' Only download from the official store, and never share a PIN or one-time code.' }),
-          el('p', { class: 'note' }, ['Icons are simple letter tiles, not the companies’ logos. An app we should add, or one that stopped working? ', el('a', { href: 'contribute.html?type=error', text: 'Tell us' }), '.'])
+          el('p', { class: 'note' }, ['Icons are simple letter tiles, not the companies’ logos. An app we should add, or one that stopped working? ', el('a', { href: 'contribute?type=error', text: 'Tell us' }), '.'])
         ])
       ])])
     );

@@ -111,8 +111,8 @@
           el('h2', { class: 'section-title', text: 'Bishooftuu is about 48 km from Finfinnee' }),
           el('p', { class: 'lead', text: 'Take the Addis–Adama expressway; Lake Hora is about 2 km from it. Book a driver well ahead, leave before dawn, and expect heavy traffic and walking at the end. Hora Finfinnee is in the city, behind Meskel Square, the day before.' }),
           el('div', { class: 'row', style: { marginTop: '16px' } }, [
-            el('a', { class: 'btn btn-red', href: 'city.html?c=bishoftu', text: 'Bishooftuu city guide' }),
-            el('a', { class: 'btn btn-line', href: 'travel.html', text: 'Getting around' })
+            el('a', { class: 'btn btn-red', href: 'city?c=bishoftu', text: 'Bishooftuu city guide' }),
+            el('a', { class: 'btn btn-line', href: 'travel', text: 'Getting around' })
           ])
         ]),
         el('section', { class: 'irreecha-block reveal' }, [

@@ -48,7 +48,7 @@
       return el('li', { class: ok ? 'hit' : 'miss' }, [
         el('div', { class: 'trip-top' }, [el('strong', { text: t.title }), el('span', { class: 'trip-price', text: 'from ' + fmtUSD(t.from_usd) })]),
         el('div', { class: 'trip-meta' }, [el('span', { class: 'trip-days', text: t.days + (t.days === 1 ? ' day' : ' days') })].concat(
-          t.places.map(id => id === 'finfinnee' ? el('a', { class: 'tag', href: 'city.html?c=finfinnee', text: 'Finfinnee' }) : el('a', { class: 'tag', href: 'place.html?p=' + id, text: short(id) }))))
+          t.places.map(id => id === 'finfinnee' ? el('a', { class: 'tag', href: 'city?c=finfinnee', text: 'Finfinnee' }) : el('a', { class: 'tag', href: 'place?p=' + id, text: short(id) }))))
       ]);
     }));
     return el('article', { class: 'op' + (hits.length ? '' : ' faded'), id: 'op-' + o.id }, [
@@ -152,8 +152,8 @@
         el('h3', { text: v.title })
       ]),
       el('div', { class: 'row' }, [
-        v.place && v.place !== 'finfinnee' && places[v.place] ? el('a', { class: 'btn btn-line', href: 'place.html?p=' + v.place, text: 'About this place' }) : null,
-        v.place === 'finfinnee' ? el('a', { class: 'btn btn-line', href: 'city.html?c=finfinnee', text: 'Finfinnee guide' }) : null,
+        v.place && v.place !== 'finfinnee' && places[v.place] ? el('a', { class: 'btn btn-line', href: 'place?p=' + v.place, text: 'About this place' }) : null,
+        v.place === 'finfinnee' ? el('a', { class: 'btn btn-line', href: 'city?c=finfinnee', text: 'Finfinnee guide' }) : null,
         el('a', { class: 'btn btn-line', href: 'https://www.youtube.com/watch?v=' + v.id, target: '_blank', rel: 'noopener', text: 'Watch on YouTube' })
       ].filter(Boolean))
     ]);
@@ -278,7 +278,7 @@
         el('div', { class: 'op-list', id: 'op-list' }),
         el('div', { class: 'op-notes' }, [
           el('p', { class: 'note' }, ['Trips, prices, ratings and offices from each operator’s ', el('a', { href: opData.source_url, target: '_blank', rel: 'noopener', text: 'SafariBookings profile' }), ', checked ' + fmtDate(opData.checked) + '. Prices are “from”, per person, in US dollars, and change often: confirm with the operator.']),
-          el('p', { class: 'note' }, ['Being listed is not an endorsement. Ask any operator for its tourism licence, and check that the route avoids zones under travel advisories (see the ', el('a', { href: 'map.html', text: 'map' }), '). Run tours in Oromia? ', el('a', { href: 'contribute.html?type=operator', text: 'Ask to be listed' }), '.'])
+          el('p', { class: 'note' }, ['Being listed is not an endorsement. Ask any operator for its tourism licence, and check that the route avoids zones under travel advisories (see the ', el('a', { href: 'map', text: 'map' }), '). Run tours in Oromia? ', el('a', { href: 'contribute?type=operator', text: 'Ask to be listed' }), '.'])
         ])
       ])]),
       el('section', { class: 'section', id: 'vlogs' }, [el('div', { class: 'wrap' }, [
@@ -294,7 +294,7 @@
         ]),
         el('div', { class: 'reel-tools' }, [vidFilters(), el('span', { class: 'count', id: 'vid-count', 'aria-live': 'polite' })]),
         el('div', { class: 'reel', id: 'reel' }),
-        el('p', { class: 'note', style: { marginTop: '16px' } }, ['Films play from YouTube; nothing loads from YouTube until you press play. Made a film about Oromia? ', el('a', { href: 'contribute.html?type=video', text: 'Send us the link' }), '.'])
+        el('p', { class: 'note', style: { marginTop: '16px' } }, ['Films play from YouTube; nothing loads from YouTube until you press play. Made a film about Oromia? ', el('a', { href: 'contribute?type=video', text: 'Send us the link' }), '.'])
       ])])
     );
     renderOps();

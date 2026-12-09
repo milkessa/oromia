@@ -76,9 +76,9 @@
         el('h1', { text: 'The living culture of the Oromo' }),
         el('p', { text: 'Gadaa, Irreecha, buna and Qubee: a few doors into one of Africa’s largest cultures. Afaan Oromoo has more native speakers than any other language in Ethiopia.' }),
         el('div', { class: 'row' }, [
-          el('a', { class: 'btn btn-red', href: 'irreecha.html', text: 'Irreecha guide' }),
-          el('a', { class: 'btn btn-line', href: 'qubee.html', text: 'Learn Qubee' }),
-          el('a', { class: 'btn btn-line', href: 'words.html', text: 'Phrasebook' })
+          el('a', { class: 'btn btn-red', href: 'irreecha', text: 'Irreecha guide' }),
+          el('a', { class: 'btn btn-line', href: 'qubee', text: 'Learn Qubee' }),
+          el('a', { class: 'btn btn-line', href: 'words', text: 'Phrasebook' })
         ])
       ])]),
       lifePath(),

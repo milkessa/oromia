@@ -50,7 +50,7 @@
         el('div', { class: 'route-line', 'aria-hidden': 'true' }, [el('span', { class: 'dot a' }), el('span', { class: 'track' }), el('span', { class: 'dot b' })]),
         el('div', { class: 'route-options' }, options(c).map(([t, d], i) => el('div', { class: 'route-opt', style: { animationDelay: i * 80 + 'ms' } }, [el('strong', { text: t }), el('span', { text: d }), ROUTE_APPS[t] ? O.appStrip(ROUTE_APPS[t], { compact: true, onlyMine: true }) : null].filter(Boolean)))),
         z && z.advisory ? el('p', { class: 'flag-warn', style: { fontSize: '14px' }, text: '▲ ' + z.name + ' zone is on a travel advisory list. Check road conditions locally before you go.' }) : null,
-        el('a', { class: 'btn btn-paper', href: 'city.html?c=' + c.id, text: c.name + ' city guide →', style: { alignSelf: 'flex-start' } })
+        el('a', { class: 'btn btn-paper', href: 'city?c=' + c.id, text: c.name + ' city guide →', style: { alignSelf: 'flex-start' } })
       ].filter(Boolean));
     };
     paint();
@@ -84,7 +84,7 @@
         O.appStrip(apps),
         el('div', { class: 'row', style: { marginTop: '16px' } }, [
           step > 0 ? el('button', { class: 'btn btn-line', onclick: () => { step--; paint(); } }, ['← Back']) : null,
-          step < JOURNEY.length - 1 ? el('button', { class: 'btn btn-red', onclick: () => { step++; paint(); } }, ['Next step →']) : el('a', { class: 'btn btn-red', href: 'apps.html', text: 'See every app →' })
+          step < JOURNEY.length - 1 ? el('button', { class: 'btn btn-red', onclick: () => { step++; paint(); } }, ['Next step →']) : el('a', { class: 'btn btn-red', href: 'apps', text: 'See every app →' })
         ].filter(Boolean))
       );
     };

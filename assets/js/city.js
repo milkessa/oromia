@@ -42,8 +42,8 @@
       el('span', { class: 'role', text: c.role }),
       el('div', { class: 'row', style: { marginTop: '22px' } }, [
         saveButton('city', c.id, c.name),
-        el('a', { class: 'btn btn-paper', href: 'directory.html?city=' + encodeURIComponent(c.dir), text: 'Addresses in ' + c.name }),
-        zone ? el('a', { class: 'btn btn-line', style: { color: '#fff', borderColor: 'rgba(255,255,255,.5)' }, href: 'map.html#' + zone.id, text: 'On the map' }) : null
+        el('a', { class: 'btn btn-paper', href: 'directory?city=' + encodeURIComponent(c.dir), text: 'Addresses in ' + c.name }),
+        zone ? el('a', { class: 'btn btn-line', style: { color: '#fff', borderColor: 'rgba(255,255,255,.5)' }, href: 'map#' + zone.id, text: 'On the map' }) : null
       ])
     ]);
     hero.insertAdjacentHTML('afterbegin', c.featured ? window.OromiaArt.skyline : window.OromiaArt.hills);
@@ -66,13 +66,13 @@
       c.highlights && c.highlights.length ? el('section', { class: 'reveal' }, [
         el('h2', { text: 'Don’t miss' }),
         el('div', { class: 'highlights' }, c.highlights.map(([n, l, id]) => id
-          ? el('a', { class: 'highlight is-link', href: 'place.html?p=' + id }, [el('strong', { text: n }), el('span', { text: l }), el('span', { class: 'hl-more', text: 'See the place →' })])
+          ? el('a', { class: 'highlight is-link', href: 'place?p=' + id }, [el('strong', { text: n }), el('span', { text: l }), el('span', { class: 'hl-more', text: 'See the place →' })])
           : el('div', { class: 'highlight' }, [el('strong', { text: n }), el('span', { text: l })])))
       ]) : null,
       areaBox,
       placeList.length ? el('section', { class: 'reveal' }, [
         el('h2', { text: 'Places nearby' }),
-        el('div', { class: 'grid-cards' }, placeList.map(p => el('a', { class: 'card', href: 'place.html?p=' + p.id }, [
+        el('div', { class: 'grid-cards' }, placeList.map(p => el('a', { class: 'card', href: 'place?p=' + p.id }, [
           el('span', { class: 'meta', text: p.type || '' }), el('h3', { text: p.name, style: { fontSize: '20px' } }), p.summary ? el('p', { text: p.summary }) : null
         ])))
       ]) : null,
@@ -90,7 +90,7 @@
               e.phone ? el('a', { class: 'btn btn-red', href: 'tel:' + e.phone.replace(/\s/g, ''), text: 'Call' }) : el('span', { class: 'note', text: 'Number to confirm' })
             ])))
           : el('p', { text: 'Addresses for ' + c.name + ' are being added.' }),
-        el('a', { href: 'directory.html?city=' + encodeURIComponent(c.dir), text: 'See all addresses in ' + c.name + ' →', style: { display: 'inline-block', marginTop: '12px', fontWeight: 600 } })
+        el('a', { href: 'directory?city=' + encodeURIComponent(c.dir), text: 'See all addresses in ' + c.name + ' →', style: { display: 'inline-block', marginTop: '12px', fontWeight: 600 } })
       ])
     ]);
 
@@ -105,7 +105,7 @@
               : zone.name + ' is not on the do-not-travel list (' + fmtDate(zones.advisory.issued) + '). Ask locally before you go.')
             : 'Ask locally before you go.'
       ]),
-      el('a', { href: 'map.html' + (zone ? '#' + zone.id : ''), text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } })
+      el('a', { href: 'map' + (zone ? '#' + zone.id : ''), text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } })
     ]);
 
     let prayer = null;
@@ -118,7 +118,7 @@
         el('p', { style: { margin: '0 0 10px', fontWeight: 600 }, text: 'Next: ' + next.name + ' at ' + next.clock }),
         el('div', { class: 'prayer-list' }, window.PrayerTimes.forDay(now, c.lat, c.lon, hanafi).map(p =>
           el('div', { class: p.key === next.key ? 'now' : '' }, [el('span', { text: p.name }), el('b', { text: p.clock })]))),
-        el('p', { class: 'note', style: { margin: '10px 0 0' } }, ['Muslim World League method. ', el('a', { href: 'tools.html#prayer', text: 'Settings' })])
+        el('p', { class: 'note', style: { margin: '10px 0 0' } }, ['Muslim World League method. ', el('a', { href: 'tools#prayer', text: 'Settings' })])
       ]);
     }
 
@@ -129,7 +129,7 @@
       el('div', { class: 'side-card' }, [
         el('h3', { text: 'PLAN FROM HERE' }),
         el('p', { style: { margin: '0 0 12px' }, text: 'Build a day-by-day trip that starts in ' + c.name + '.' }),
-        el('a', { class: 'btn btn-red', href: 'plan.html?from=' + c.id, text: 'Plan a trip' })
+        el('a', { class: 'btn btn-red', href: 'plan?from=' + c.id, text: 'Plan a trip' })
       ]),
       el('div', { class: 'side-card' }, [
         el('h3', { text: 'EMERGENCY' }),
@@ -138,7 +138,7 @@
     ]);
 
     document.getElementById('city').replaceChildren(
-      el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [el('a', { href: 'cities.html', text: 'Cities' }), '/', el('span', { text: c.name })]),
+      el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [el('a', { href: 'cities', text: 'Cities' }), '/', el('span', { text: c.name })]),
       hero,
       el('div', { class: 'city-grid' }, [main, side])
     );
@@ -151,7 +151,7 @@
       const [ci, pl, zn, dr] = await Promise.all(['cities', 'places', 'zones', 'directory'].map(f => loadJSON('data/' + f + '.json')));
       const c = ci.cities.find(x => x.id === id);
       if (!c) {
-        document.getElementById('city').replaceChildren(el('p', { class: 'empty', style: { marginTop: '32px' } }, ['We don’t have that city yet. ', el('a', { href: 'cities.html', text: 'See all cities' })]));
+        document.getElementById('city').replaceChildren(el('p', { class: 'empty', style: { marginTop: '32px' } }, ['We don’t have that city yet. ', el('a', { href: 'cities', text: 'See all cities' })]));
         return;
       }
       render(c, pl.places, zn, dr);

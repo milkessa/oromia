@@ -3,47 +3,47 @@
  "facts": [
   {
    "text": "Gadaa, the Oromo system of age grades that hands power on every eight years, is on UNESCO's list of the Intangible Cultural Heritage of Humanity (2016).",
-   "more": "culture.html",
+   "more": "culture",
    "source": "https://ich.unesco.org/en/RL/gada-system-an-indigenous-democratic-socio-political-system-of-the-oromo-01164"
   },
   {
    "text": "Afaan Oromoo has more native speakers than any other language in Ethiopia.",
-   "more": "qubee.html",
+   "more": "qubee",
    "source": "https://en.wikipedia.org/wiki/Oromo_language"
   },
   {
    "text": "Qubee, the Latin-based alphabet for Afaan Oromoo, became the official script in 1991.",
-   "more": "qubee.html",
+   "more": "qubee",
    "source": "https://en.wikipedia.org/wiki/Qubee"
   },
   {
    "text": "The Bale Mountains hold the largest area of Afro-alpine habitat in Africa, and became a UNESCO World Heritage Site in 2023.",
-   "more": "place.html?p=bale-mountains",
+   "more": "place?p=bale-mountains",
    "source": "https://whc.unesco.org/en/list/1663"
   },
   {
    "text": "The Ethiopian wolf, one of the rarest wild dogs on Earth, has its largest population on the Sanetti Plateau in Bale.",
-   "more": "place.html?p=bale-mountains",
+   "more": "place?p=bale-mountains",
    "source": "https://en.wikipedia.org/wiki/Ethiopian_wolf"
   },
   {
    "text": "Arabica coffee first grew wild in the forests of southwestern Ethiopia, and Jimma is still the heart of coffee country.",
-   "more": "city.html?c=jimma",
+   "more": "city?c=jimma",
    "source": "https://en.wikipedia.org/wiki/Coffea_arabica"
   },
   {
    "text": "The Sof Umar caves, carved by the Weyib River, form one of the longest cave systems in Africa.",
-   "more": "place.html?p=sof-umar",
+   "more": "place?p=sof-umar",
    "source": "https://en.wikipedia.org/wiki/Sof_Omar_Caves"
   },
   {
    "text": "The odaa, a sycamore fig, is where Oromo assemblies have long met to talk and decide together. It stands on the Oromia regional flag.",
-   "more": "culture.html",
+   "more": "culture",
    "source": "https://en.wikipedia.org/wiki/Flag_of_Oromia"
   },
   {
    "text": "Irreecha is Oromo thanksgiving: people gather at water at the end of the rainy season, carrying fresh grass and flowers.",
-   "more": "irreecha.html",
+   "more": "irreecha",
    "source": "https://en.wikipedia.org/wiki/Irreecha"
   }
  ]

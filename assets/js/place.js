@@ -94,8 +94,8 @@
 
     main.replaceChildren(
       el('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, [
-        el('a', { href: 'map.html', text: 'Map' }), '/',
-        zone ? el('a', { href: 'map.html#' + zone.id, text: zone.name }) : p.city ? el('a', { href: 'city.html?c=' + p.city, text: cityName }) : 'Oromia', '/',
+        el('a', { href: 'map', text: 'Map' }), '/',
+        zone ? el('a', { href: 'map#' + zone.id, text: zone.name }) : p.city ? el('a', { href: 'city?c=' + p.city, text: cityName }) : 'Oromia', '/',
         el('span', { text: p.name })
       ]),
       heroBox,
@@ -107,7 +107,7 @@
         ]),
         el('div', { class: 'row' }, [
           window.Oromia.saveButton('place', p.id, p.name),
-          el('a', { class: 'btn btn-red', href: zone ? 'map.html#' + zone.id : p.city ? 'city.html?c=' + p.city : 'map.html', text: zone ? 'See on the map' : 'More in ' + (cityName || 'Oromia') })
+          el('a', { class: 'btn btn-red', href: zone ? 'map#' + zone.id : p.city ? 'city?c=' + p.city : 'map', text: zone ? 'See on the map' : 'More in ' + (cityName || 'Oromia') })
         ])
       ]),
       evenFacts(el('dl', { class: 'facts' }, [
@@ -130,8 +130,8 @@
             maps]),
           p.tips && p.tips.length ? el('section', {}, [el('h2', { text: 'Good to know' }), list(p.tips)]) : null,
           el('section', {}, [el('h2', { text: 'Where to stay' }),
-            p.stay && p.stay.length ? el('ul', {}, p.stay.map(s => el('li', {}, [el('a', { href: 'directory.html?q=' + encodeURIComponent(s), text: s })])))
-              : el('p', {}, [p.city ? el('a', { href: 'directory.html?cat=hotel&q=' + encodeURIComponent(cityName), text: 'Hotels in ' + cityName + ' →' }) : todo('Lodges and hotels nearby are being listed.', 'where to stay')])])
+            p.stay && p.stay.length ? el('ul', {}, p.stay.map(s => el('li', {}, [el('a', { href: 'directory?q=' + encodeURIComponent(s), text: s })])))
+              : el('p', {}, [p.city ? el('a', { href: 'directory?cat=hotel&q=' + encodeURIComponent(cityName), text: 'Hotels in ' + cityName + ' →' }) : todo('Lodges and hotels nearby are being listed.', 'where to stay')])])
         ]),
         el('aside', { class: 'place-side' }, [
           el('div', { class: 'side-card' }, [
@@ -140,7 +140,7 @@
               zone.name + (safe ? ' is not on the do-not-travel list ' : ' is on the do-not-travel list ') + '(' + fmt(advisory.issued) + '). ',
               'Ask locally about the road before you leave.'
             ] : ['Finfinnee is not part of the zone advisory list. Usual big-city care: keep valuables out of sight in crowded places.']),
-            zone ? el('a', { href: 'map.html#' + zone.id, text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } }) : null
+            zone ? el('a', { href: 'map#' + zone.id, text: 'Zone status →', style: { display: 'inline-block', marginTop: '10px' } }) : null
           ]),
           el('div', { class: 'side-card' }, [
             el('h3', { text: 'Say it in Afaan Oromoo' }),
@@ -149,7 +149,7 @@
           ]),
           p.nearby && p.nearby.length ? el('div', { class: 'side-card' }, [
             el('h3', { text: 'Nearby' }),
-            el('ul', { style: { margin: 0, paddingInlineStart: '18px' } }, p.nearby.filter(byId).map(id => el('li', {}, [el('a', { href: 'place.html?p=' + id, text: byId(id).name })])))
+            el('ul', { style: { margin: 0, paddingInlineStart: '18px' } }, p.nearby.filter(byId).map(id => el('li', {}, [el('a', { href: 'place?p=' + id, text: byId(id).name })])))
           ]) : null,
           sources.length ? el('div', { class: 'side-card sources-card' }, [el('h3', { text: 'Sources' }),
             el('ul', { style: { margin: 0, paddingInlineStart: '18px' } }, sources.map(s => el('li', {}, [el('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.label })]))),
@@ -166,7 +166,7 @@
       const p = pl.places.find(x => x.id === id);
       if (!p) {
         document.getElementById('place').replaceChildren(el('p', { class: 'empty', style: { marginTop: '32px' } },
-          ['We don’t have a page for that place yet. ', el('a', { href: 'map.html', text: 'Browse the map' })]));
+          ['We don’t have a page for that place yet. ', el('a', { href: 'map', text: 'Browse the map' })]));
         return;
       }
       render(p, zn.zones.find(z => z.id === p.zone), pl.places, zn.advisory);

@@ -68,15 +68,15 @@
     const unchecked = phrases.filter(p => !p.checked).length, noAudio = phrases.filter(p => !p.audio).length;
     const trKeys = Object.entries(D.tr).filter(([k]) => k !== '_howto').reduce((n, [, v]) => n + Object.keys(v || {}).length, 0);
     const reviewed = Object.keys(O.store.get('oromia.review', {})).length;
-    g.push({ n: noPhone, total: dir.length, what: 'phone numbers to confirm', reward: 'address', where: 'Directory', href: 'directory.html', icon: '☎' });
-    g.push({ n: noAddr, total: dir.length, what: 'addresses to confirm', reward: 'address', where: 'Directory', href: 'directory.html', icon: '⌖' });
-    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', reward: 'translation', where: 'Translators', href: 'review.html', icon: '✎', skipScore: true });
-    g.push({ n: unchecked, total: phrases.length, what: 'phrases need a native speaker', reward: 'translation', where: 'Phrasebook', href: 'words.html', icon: '✓' });
+    g.push({ n: noPhone, total: dir.length, what: 'phone numbers to confirm', reward: 'address', where: 'Directory', href: 'directory', icon: '☎' });
+    g.push({ n: noAddr, total: dir.length, what: 'addresses to confirm', reward: 'address', where: 'Directory', href: 'directory', icon: '⌖' });
+    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', reward: 'translation', where: 'Translators', href: 'review', icon: '✎', skipScore: true });
+    g.push({ n: unchecked, total: phrases.length, what: 'phrases need a native speaker', reward: 'translation', where: 'Phrasebook', href: 'words', icon: '✓' });
     g.push({ n: noAudio, total: phrases.length, what: 'phrases need a voice', reward: 'voice', where: 'Record below', href: '#voice', icon: '🎙' });
-    g.push({ n: noSum, total: pl.length, what: 'places need a description', reward: 'place', where: 'Places', href: 'map.html', icon: '✍' });
-    g.push({ n: noPhoto, total: pl.length, what: 'places need your photo', reward: 'photo', where: 'Places', href: 'map.html', icon: '📷' });
-    g.push({ n: noFee, total: pl.length, what: 'entry fees to confirm', reward: 'error', where: 'Places', href: 'map.html', icon: '🎟' });
-    g.push({ n: noRoute, total: pl.length, what: 'places need directions', reward: 'place', where: 'Places', href: 'map.html', icon: '➜' });
+    g.push({ n: noSum, total: pl.length, what: 'places need a description', reward: 'place', where: 'Places', href: 'map', icon: '✍' });
+    g.push({ n: noPhoto, total: pl.length, what: 'places need your photo', reward: 'photo', where: 'Places', href: 'map', icon: '📷' });
+    g.push({ n: noFee, total: pl.length, what: 'entry fees to confirm', reward: 'error', where: 'Places', href: 'map', icon: '🎟' });
+    g.push({ n: noRoute, total: pl.length, what: 'places need directions', reward: 'place', where: 'Places', href: 'map', icon: '➜' });
     return g.filter(x => x.n > 0).sort((a, b) => b.n / b.total - a.n / a.total);
   }
   function completeness(list) {
@@ -117,7 +117,7 @@
           el('audio', { controls: true, src: url }),
           el('div', { class: 'row' }, [
             el('a', { class: 'btn btn-line', href: url, download: name, text: '1 · Save the file' }),
-            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { const o = { type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words.html' }; status.textContent = send(o); bump(o); } }, ['2 · Send it to us'])
+            el('button', { class: 'btn btn-red', type: 'button', onclick: () => { const o = { type: 'voice', item: sel.value, details: 'Recording of “' + sel.value + '”. File name: ' + name + ' (attach it).', page: 'words' }; status.textContent = send(o); bump(o); } }, ['2 · Send it to us'])
           ])
         );
         status.textContent = 'Listen back. Happy? Save the file, then send it and attach the file. Not happy? Press the red button to record again.';
@@ -331,7 +331,7 @@
         el('p', { class: 'kicker', text: 'Hojiiwwan · Missions' }),
         el('h2', { class: 'section-title', text: 'Pick a mission' }),
         el('div', { class: 'missions' }, [
-          el('a', { class: 'mission', href: 'review.html', style: '--c:#0F7A4F' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
+          el('a', { class: 'mission', href: 'review', style: '--c:#0F7A4F' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '✎' }), el('h3', { text: 'Translator' }), el('p', { text: 'Read the English beside our draft Afaan Oromoo, Amharic, Arabic, Chinese or French, then tap Correct or fix it. Ten minutes makes a difference.' }), el('span', { class: 'mission-go', text: 'Start reviewing →' })]),
           el('a', { class: 'mission', href: '#voice', style: '--c:#0B5D3B' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '🎙' }), el('h3', { text: 'Voice' }), el('p', { text: 'Record how a phrase really sounds, right here in your browser, so learners hear a native speaker.' }), el('span', { class: 'mission-go', text: 'Record a phrase →' })]),
           el('a', { class: 'mission', href: '#suggest', style: '--c:#7A4A0E' }, [el('span', { class: 'mission-ico', 'aria-hidden': 'true', text: '⌖' }), el('h3', { text: 'Local guide' }), el('p', { text: 'Add an address, a place, a photo, a proverb or a song from your town, or fix something that’s wrong.' }), el('span', { class: 'mission-go', text: 'Add something →' })])
         ])

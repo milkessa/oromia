@@ -42,7 +42,7 @@
     const z = data.zones.find(x => x.id === selected);
     const adv = data.advisory;
     const list = z.places.length
-      ? z.places.map(id => el('li', {}, [el('a', { href: 'place.html?p=' + id, text: places[id] ? places[id].name : id })]))
+      ? z.places.map(id => el('li', {}, [el('a', { href: 'place?p=' + id, text: places[id] ? places[id].name : id })]))
       : [el('li', { text: 'Places for this zone are being added.' })];
     document.getElementById('zone-panel').replaceChildren(
       el('p', { class: 'kicker', text: 'Godina · Zone', style: { color: '#084A2F', margin: 0 } }),
@@ -57,7 +57,7 @@
       el('p', { style: { margin: 0, fontSize: '14px', color: '#4A524C', lineHeight: 1.6 } }, [
         'Capital: ', z.capital || el('span', { class: 'todo', style: { color: '#8A5A2B' }, text: 'to be added' })
       ]),
-      el('a', { href: 'directory.html', class: 'btn btn-red', style: { alignSelf: 'flex-start' }, text: 'Offices and numbers' }),
+      el('a', { href: 'directory', class: 'btn btn-red', style: { alignSelf: 'flex-start' }, text: 'Offices and numbers' }),
       el('p', { style: { margin: 0, fontSize: '12.5px', color: '#6B6A60' } }, ['Status source: ', el('a', { href: adv.url, text: adv.source })])
     );
   }
@@ -110,12 +110,12 @@
     cities.forEach(c => {
       if (c.lat == null) return;
       L.marker([c.lat, c.lon], { icon: icon(c.featured ? 'capital' : 'city'), title: c.name, alt: c.name, zIndexOffset: c.featured ? 1000 : 500 })
-        .bindPopup(popup(c.name, [el('div', { text: c.role || '' }), el('a', { href: 'city.html?c=' + c.id, text: 'Open city guide →' })])).addTo(groups.cities);
+        .bindPopup(popup(c.name, [el('div', { text: c.role || '' }), el('a', { href: 'city?c=' + c.id, text: 'Open city guide →' })])).addTo(groups.cities);
     });
     Object.values(places).forEach(p => {
       if (p.lat == null) return;
       L.marker([p.lat, p.lon], { icon: icon('place'), title: p.name, alt: p.name })
-        .bindPopup(popup(p.name, [el('div', { text: p.type || '' }), el('a', { href: 'place.html?p=' + p.id, text: 'See the place →' })])).addTo(groups.places);
+        .bindPopup(popup(p.name, [el('div', { text: p.type || '' }), el('a', { href: 'place?p=' + p.id, text: 'See the place →' })])).addTo(groups.places);
     });
     data.zones.forEach(z => {
       if (z.lat == null) return;

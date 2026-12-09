@@ -9,16 +9,16 @@
       items: [
         ['passport', 'Passport valid for 6 months', 'It must be valid for at least six months from the day you arrive.'],
         ['visa', 'E-visa from evisa.gov.et only', 'About USD 62 for a 30-day single-entry tourist visa, or USD 152 for 90 days. Approval takes about 3 days; apply 1–2 weeks before you fly. Avoid lookalike sites.', 'https://www.evisa.gov.et'],
-        ['advice', 'Check travel advice for each zone', 'Several zones of Oromia are under advisories. See the zone map and your government’s advice.', 'map.html'],
+        ['advice', 'Check travel advice for each zone', 'Several zones of Oromia are under advisories. See the zone map and your government’s advice.', 'map'],
         ['insurance', 'Travel insurance', 'Make sure it covers the areas you plan to visit.'],
-        ['apps', 'Install the apps', 'A ride app (RIDE, Feres or Yango), Mengedegna for coaches, the Ethiopian Airlines app and Telegram.', 'apps.html'],
+        ['apps', 'Install the apps', 'A ride app (RIDE, Feres or Yango), Mengedegna for coaches, the Ethiopian Airlines app and Telegram.', 'apps'],
         ['sim', 'Plan your SIM', 'Ethio Telecom and Safaricom both sell SIMs at the airport with your passport. Mobile money (telebirr, M-PESA) needs a local number.'],
-        ['money', 'Money plan', 'Change money only at banks and licensed bureaus; street exchange is illegal. Carry birr in small notes.', 'tools.html#money'],
+        ['money', 'Money plan', 'Change money only at banks and licensed bureaus; street exchange is illegal. Carry birr in small notes.', 'tools#money'],
         ['power', 'Plug adapter', '220 V with European-style plugs. Bring a power bank for long road days.'],
         ['offline', 'Save oromiyaa.et offline', 'Add it to your home screen: emergency numbers and your saved places work without signal.'],
-        ['words', 'Learn five words', 'Akkam, nagaa, galatoomi, eeyyee, lakki.', 'words.html'],
+        ['words', 'Learn five words', 'Akkam, nagaa, galatoomi, eeyyee, lakki.', 'words'],
         ['altitude', 'Plan for the altitude', 'Finfinnee sits at about 2,355 m. Take the first day or two easy and drink plenty of water.'],
-        ['dates', 'Check the calendar', 'Holidays close banks and offices and fill the roads. Irreecha is in early October.', 'events.html']
+        ['dates', 'Check the calendar', 'Holidays close banks and offices and fill the roads. Irreecha is in early October.', 'events']
       ]
     },
     diaspora: {
@@ -27,13 +27,13 @@
         ['yellow', 'Ethiopian Origin ID (Yellow Card)', 'For foreign nationals of Ethiopian origin. Holders need no entry visa, residence permit or work permit, and invest as domestic investors. Apply through your Ethiopian embassy.', 'https://en.wikipedia.org/wiki/Ethiopian_Origin_ID_Card'],
         ['visa2', 'Or an e-visa', 'Without a Yellow Card or Ethiopian passport, apply at evisa.gov.et only.', 'https://www.evisa.gov.et'],
         ['docs', 'Family documents', 'Bring birth certificates for children, and copies of passports and IDs, kept separately from the originals.'],
-        ['advice2', 'Check the road home', 'Look up your home zone’s status before you travel, and ask family about local conditions.', 'map.html'],
-        ['money2', 'Send money the legal way', 'Use banks and licensed transfer services. Mobile money (telebirr, M-PESA) needs a local number.', 'tools.html#money'],
+        ['advice2', 'Check the road home', 'Look up your home zone’s status before you travel, and ask family about local conditions.', 'map'],
+        ['money2', 'Send money the legal way', 'Use banks and licensed transfer services. Mobile money (telebirr, M-PESA) needs a local number.', 'tools#money'],
         ['sim2', 'Local SIM', 'Buy at the airport or a shop with your passport; keep your number registered for next time.'],
         ['invest', 'Thinking of investing?', 'Start with Invest Oromia for the region’s rules and opportunities.', 'https://investinoromia.et/'],
-        ['kids', 'Teach the children a little Afaan Oromoo', 'Start with greetings and numbers, then play the Qubee games together.', 'qubee.html'],
-        ['irreecha', 'Plan around Irreecha', 'Early October brings families home. Book flights and cars early.', 'irreecha.html'],
-        ['offline2', 'Save emergency numbers', 'Police 991, ambulance 907. Save oromiyaa.et to your home screen.', 'tools.html#emergency']
+        ['kids', 'Teach the children a little Afaan Oromoo', 'Start with greetings and numbers, then play the Qubee games together.', 'qubee'],
+        ['irreecha', 'Plan around Irreecha', 'Early October brings families home. Book flights and cars early.', 'irreecha'],
+        ['offline2', 'Save emergency numbers', 'Police 991, ambulance 907. Save oromiyaa.et to your home screen.', 'tools#emergency']
       ]
     }
   };

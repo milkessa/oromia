@@ -71,7 +71,7 @@
           const google = O.googleForm(cfg.google_prefilled_link);
           if (google) {
             // Same private form as the Contribute page: Type, Subject, Details, Name, Credit me, Reward, Phone, Page, Language.
-            google(['Translation review', LABEL[lang] + ' review (' + s.count + ' lines)', s.text, name.value, '', '', '', 'review.html', lang]);
+            google(['Translation review', LABEL[lang] + ' review (' + s.count + ' lines)', s.text, name.value, '', '', '', 'review', lang]);
             msg.textContent = 'Sent to the team. Galatoomi! They will go through your notes.';
             O.store.set('oromia.contribs', O.store.get('oromia.contribs', 0) + 1);
             return;
