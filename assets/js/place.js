@@ -144,8 +144,8 @@
           ]),
           el('div', { class: 'side-card' }, [
             el('h3', { text: 'Say it in Afaan Oromoo' }),
-            el('p', { style: { margin: '0 0 6px' } }, [el('strong', { text: 'Akkam?' }), ' Hello, how are you?']),
-            el('p', { style: { margin: 0 } }, [el('strong', { text: 'Galatoomi.' }), ' Thank you.'])
+            ...[{ om: 'Akkam?', en: 'Hello, how are you?' }, { om: 'Galatoomi.', en: 'Thank you.' }].concat(p.phrases || [])
+              .map(x => el('p', { style: { margin: '0 0 6px' } }, [el('strong', { lang: 'om', text: x.om }), ' ', el('span', { text: x.en })]))
           ]),
           p.nearby && p.nearby.length ? el('div', { class: 'side-card' }, [
             el('h3', { text: 'Nearby' }),

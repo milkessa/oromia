@@ -546,6 +546,16 @@
           "label": "Visit Oromia",
           "url": "https://visitoromia.org/destinations/sof-umar-cave"
         }
+      ],
+      "phrases": [
+        {
+          "om": "Qajeelchaa barbaada.",
+          "en": "I am looking for a guide."
+        },
+        {
+          "om": "Suuraa kaasuun ni danda'amaa?",
+          "en": "Is it all right to take photos?"
+        }
       ]
     },
     {
@@ -577,6 +587,16 @@
         {
           "label": "UNESCO Tentative List",
           "url": "https://whc.unesco.org/en/tentativelists/5649"
+        }
+      ],
+      "phrases": [
+        {
+          "om": "Seenuun ni danda'amaa?",
+          "en": "May we go in?"
+        },
+        {
+          "om": "Kophee baafachuu qabnaa?",
+          "en": "Should we take off our shoes?"
         }
       ]
     },
@@ -612,6 +632,16 @@
         {
           "label": "Visit Oromia",
           "url": "https://visitoromia.org/destinations/abba-jifar-palace"
+        }
+      ],
+      "phrases": [
+        {
+          "om": "Buna bituun barbaada.",
+          "en": "I would like to buy coffee."
+        },
+        {
+          "om": "Bunni kun baay'ee mi'aawaa dha.",
+          "en": "This coffee is delicious."
         }
       ]
     },
@@ -1071,7 +1101,17 @@
       ],
       "stay": [],
       "distance": "",
-      "fee": ""
+      "fee": "",
+      "phrases": [
+        {
+          "om": "Baga Irreechaan isin gahe!",
+          "en": "Happy Irreecha!"
+        },
+        {
+          "om": "Suuraa kaasuun ni danda'amaa?",
+          "en": "Is it all right to take photos?"
+        }
+      ]
     },
     {
       "id": "kumsa-moroda",
@@ -1117,6 +1157,159 @@
       "stay": [],
       "distance": "",
       "fee": ""
+    },
+    {
+      "id": "adadi-mariam",
+      "name": "Adadi Mariam rock-hewn church",
+      "zone": "south-west-shewa",
+      "type": "Rock-hewn church",
+      "summary": "The southernmost rock-hewn church in Ethiopia, carved down into the rock at Adadi village, about 66 km southwest of Finfinnee.",
+      "nearby": [
+        "melka-kunture"
+      ],
+      "source": "https://www.lonelyplanet.com/points-of-interest/adadi-maryam/1423609",
+      "lat": 8.447,
+      "lon": 38.31,
+      "wiki": "",
+      "about": [
+        "The church is cut down into the rock in the style of the far better-known churches of Lalibela, and is believed to date from the 12th or 13th century. It is simpler and rougher than its northern cousins, which is part of its charm: it is the one to see if you are not travelling north.",
+        "It is still a working church. The church holds old manuscripts in Ge’ez, some of which were microfilmed for scholars."
+      ],
+      "see": [
+        "The church itself, cut from a single block of rock",
+        "The trench and passages around it",
+        "Adadi village on the way in"
+      ],
+      "distance": "About 66 km southwest of Finfinnee",
+      "time_needed": "Half a day; a full day combined with Melka Kunture",
+      "getThere": [
+        "Take the road from Finfinnee towards Butajira.",
+        "Turn west and drive about 12 km to Adadi village; the church is on the far side of the village.",
+        "Melka Kunture is about 17 km away on the same road, so the two make an easy day trip."
+      ],
+      "tips": [
+        "Take off your shoes before going in, and dress modestly.",
+        "Ask before taking photos, especially during a service.",
+        "Hours and the entry fee are not published: check locally or with a guide."
+      ],
+      "phrases": [
+        {
+          "om": "Seenuun ni danda'amaa?",
+          "en": "May we go in?"
+        },
+        {
+          "om": "Kophee baafachuu qabnaa?",
+          "en": "Should we take off our shoes?"
+        },
+        {
+          "om": "Suuraa kaasuun ni danda'amaa?",
+          "en": "Is it all right to take photos?"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/points-of-interest/adadi-maryam/1423609"
+        },
+        {
+          "label": "HMML manuscript repository",
+          "url": "https://hmml.org/collections/repositories/Ethiopia/ad%C4%81di-m%C4%81ry%C4%81m-church"
+        },
+        {
+          "label": "Wikipedia: Kersana Malima",
+          "url": "https://en.wikipedia.org/wiki/Kersana_Malima"
+        },
+        {
+          "label": "Melka Kunture visitor page",
+          "url": "https://melkakunture.it/howto.html"
+        },
+        {
+          "label": "Afaan+ guide",
+          "url": "https://afanoromo.net/oromo-world/adadi-mariam"
+        }
+      ],
+      "fee": "",
+      "hours": "",
+      "city": "",
+      "season": "",
+      "address": ""
+    },
+    {
+      "id": "melka-kunture",
+      "name": "Melka Kunture prehistoric site",
+      "zone": "south-west-shewa",
+      "type": "Prehistoric site · Museum · UNESCO",
+      "summary": "A UNESCO World Heritage site on the Awash River, where people and their ancestors made stone tools for close to two million years.",
+      "nearby": [
+        "adadi-mariam"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Melka_Kunture",
+      "lat": 8.7051,
+      "lon": 38.5991,
+      "wiki": "Melka Kunture",
+      "about": [
+        "More than 30 ancient campsites line the upper Awash River here, at about 2,000 m. They record the long story of stone tools, from the simple Oldowan, through the handaxes of the Acheulean, to the Middle and Late Stone Age. Remains of Homo erectus and early Homo sapiens have been found.",
+        "Footprints about 700,000 years old, of adults and small children beside hippo tracks, were found at one site. In 2024 Melka Kunture and the nearby Balchit obsidian outcrops were added to UNESCO’s World Heritage List. Research has gone on since 1965, now led by an Italian–Spanish mission with the Oromia culture and tourism bureau."
+      ],
+      "see": [
+        "The site museum, with tools from the excavations and replica skulls",
+        "Two excavation areas left open and protected for visitors",
+        "Views over the Awash River gorge near the archaeological park",
+        "The Awash faults at the end of the village"
+      ],
+      "distance": "About 50 km south of Finfinnee by road",
+      "time_needed": "Half a day; a full day combined with Adadi Mariam",
+      "getThere": [
+        "Take the road from Finfinnee towards Butajira.",
+        "Just after the bridge over the Awash at Melka Awash village, a green sign on the right marks the site.",
+        "Adadi Mariam is about 17 km further along."
+      ],
+      "tips": [
+        "The site says it is open all year; hours and fees are not published, so check before you go.",
+        "Ask a site guide to explain the excavations: there is little signage.",
+        "The path to the dig areas is a few hundred metres over rough ground; wear good shoes."
+      ],
+      "phrases": [
+        {
+          "om": "Kun maal jechuudha?",
+          "en": "What does this mean?"
+        },
+        {
+          "om": "Qajeelchaa barbaada.",
+          "en": "I am looking for a guide."
+        },
+        {
+          "om": "Tuquun ni danda'amaa?",
+          "en": "May I touch it?"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia: Melka Kunture",
+          "url": "https://en.wikipedia.org/wiki/Melka_Kunture"
+        },
+        {
+          "label": "Italian Ministry of Foreign Affairs",
+          "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/diplomazia-culturale/2024/09/melka-kunture-etiopia-sito-unesco/"
+        },
+        {
+          "label": "Ethiopian News Agency",
+          "url": "https://www.ena.et/web/eng/w/eng_4860750"
+        },
+        {
+          "label": "Melka Kunture visitor page",
+          "url": "https://melkakunture.it/howto.html"
+        },
+        {
+          "label": "Afaan+ guide",
+          "url": "https://afanoromo.net/oromo-world/melka-kunture"
+        }
+      ],
+      "fee": "",
+      "hours": "",
+      "city": "",
+      "season": "",
+      "address": ""
     }
   ]
 }

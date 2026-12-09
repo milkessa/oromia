@@ -83,6 +83,7 @@ collections:
               - { label: "Opening hours (only if confirmed)", name: hours, widget: string, required: false }
               - { label: "Time to allow", name: time_needed, widget: string, required: false }
               - { label: "Good to know (tips)", name: tips, widget: list, required: false, field: { label: "Item", name: item, widget: string } }
+              - { label: "Phrases for this place", name: phrases, widget: list, required: false, fields: [ { label: "Afaan Oromoo", name: om, widget: string }, { label: "English", name: en, widget: string } ] }
               - { label: "Distance from Finfinnee", name: distance, widget: string, required: false }
               - { label: "Entry fee", name: fee, widget: string, required: false }
               - { label: "Best season", name: season, widget: string, required: false }
