@@ -1,5 +1,5 @@
 {
-  "_howto": "One entry per place. Leave a field as an empty string until the fact is confirmed; the page then shows 'to be confirmed'. 'source' links where the facts came from. lat/lon are approximate map pins; refine them with exact coordinates when known. 'wiki' is an English Wikipedia article title: its lead photo is shown (only if freely licensed on Wikimedia Commons) with author and licence. To use a Visit Oromia photo instead, add \"photo\": {\"src\": \"assets/photos/name.jpg\", \"credit\": \"Visit Oromia\"}.",
+  "_howto": "One entry per place. Leave a field as an empty string until the fact is confirmed; the page then shows 'to be confirmed'. 'source' links where the facts came from. lat/lon are approximate map pins; refine them with exact coordinates when known. 'wiki' is an English Wikipedia article title: its lead photo is shown (only if freely licensed on Wikimedia Commons) with author and licence. To use a Visit Oromia photo instead, add \"photo\": {\"src\": \"assets/photos/name.jpg\", \"credit\": \"Visit Oromia\"}. Fields: summary; about (paragraphs); see (things to see and do); address; hours; fee; time_needed; season; distance; getThere (steps); tips; stay; nearby (place ids); wiki (Wikipedia article title: its free photos are shown); sources [{label,url}]. Leave hours, fee and distance empty unless a source confirms them: the page then shows \"to be confirmed\".",
   "places": [
     {
       "id": "wanchi-dandi",
@@ -7,7 +7,7 @@
       "zone": "south-west-shewa",
       "type": "Crater lake · Eco-village",
       "summary": "A crater lake with an island monastery, reached on foot or on horseback, with boat trips across the water and a community-run eco-village on the rim.",
-      "distance": "",
+      "distance": "About 155 km west of Finfinnee",
       "fee": "",
       "season": "Birra (Sep – Nov)",
       "tour": "https://visitoromia.org/WanchiVR/WanchiVR.html",
@@ -18,7 +18,10 @@
         "Futetti Ifa",
         "Goroo"
       ],
-      "getThere": [],
+      "getThere": [
+        "Drive west from Finfinnee towards Ambo, or south-west through Woliso; the crater is about 155 km away.",
+        "At the visitor centre, book a community guide, a horse or a boat."
+      ],
       "stay": [
         "Wanchi Ija Eco Lodge"
       ],
@@ -29,14 +32,35 @@
       "source": "https://visitoromia.org/destinations/wanchi-dandi-eco-tourism-village",
       "lat": 8.79,
       "lon": 37.89,
-      "wiki": "Wonchi (volcano)"
+      "wiki": "Wonchi (volcano)",
+      "about": [
+        "Wanchi is a volcanic crater about 155 km west of Finfinnee, rising to some 3,450 m, with a lake in its caldera and small islands, one holding the old monastery of Chirkos. A community-run eco-tourism scheme organises guides, horses and boats.",
+        "You can hike or ride down into the crater, cross the lake by boat to the island monastery, and visit hot springs and waterfalls in the valley, staying at the eco-lodge on the rim."
+      ],
+      "see": [
+        "A boat trip to Chirkos island monastery",
+        "Hiking or horse riding down into the crater",
+        "Hot springs and waterfalls in the valley",
+        "Local honey and a coffee ceremony with the community"
+      ],
+      "time_needed": "A full day, better with a night",
+      "tips": [
+        "Bring good shoes, a warm layer for the rim and water.",
+        "Book the boat early in the day; the wind on the lake rises in the afternoon."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/wanchi-dandi-eco-tourism-village"
+        }
+      ]
     },
     {
       "id": "dendi",
       "name": "Dendi crater lake",
       "zone": "west-shewa",
       "type": "Crater lake",
-      "summary": "",
+      "summary": "A crater lake shaped almost like a figure of eight, reached on foot from the village of Boda near Ginchi.",
       "nearby": [
         "wanchi-dandi",
         "ambo"
@@ -44,21 +68,66 @@
       "source": "https://visitoromia.org/destinations/dendi-crater-lake",
       "lat": 8.83,
       "lon": 38.03,
-      "wiki": "Lake Dendi"
+      "wiki": "Lake Dendi",
+      "about": [
+        "Dendi is a highland crater lake in West Shewa, formed in an almost perfect figure of eight. There are no hotels or roads at the water: you park at the village of Boda and walk in, a little under 5 km, with a local guide.",
+        "From the caldera viewpoints both basins of the lake fit into a single photograph, and the walk passes through farming villages on the rim."
+      ],
+      "see": [
+        "The walk around the twin crater rim",
+        "Viewpoints where both lakes fit in one frame",
+        "The farming villages around the crater"
+      ],
+      "time_needed": "Half a day",
+      "getThere": [
+        "Drive west from Finfinnee to Ginchi, then take the track to the village of Boda.",
+        "Park at Boda; a village guide leads the walk to the lake."
+      ],
+      "tips": [
+        "There are no facilities at the lake: bring water and food."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/dendi-crater-lake"
+        }
+      ]
     },
     {
       "id": "ambo",
       "name": "Ambo and Gudar",
       "zone": "west-shewa",
       "type": "Hot springs · Waterfalls",
-      "summary": "",
+      "summary": "A green highland town known for its mineral water and hot springs, and the gateway to Wanchi and the waterfalls of West Shewa.",
       "nearby": [
         "dendi",
         "wanchi-dandi"
       ],
       "lat": 8.98,
       "lon": 37.86,
-      "wiki": "Ambo, Ethiopia"
+      "wiki": "Ambo, Ethiopia",
+      "about": [
+        "Ambo sits at about 2,100 m west of Finfinnee and is home to Ambo University. The fizzy Ambo mineral water bottled nearby is one of the best-known drinks in Ethiopia.",
+        "Waterfalls around the town include Huluka, Guder and Teltele, and the Wanchi crater lies to the south."
+      ],
+      "see": [
+        "The hot springs and pools in town",
+        "Huluka, Guder and Teltele waterfalls",
+        "A day trip to the Wanchi crater"
+      ],
+      "time_needed": "A day, or a base for Wanchi",
+      "getThere": [
+        "Buses and minibuses run west from Finfinnee to Ambo on the main road to Nekemte."
+      ],
+      "tips": [
+        "Ask locally which falls are flowing: they are best after the rains."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ambo,_Ethiopia"
+        }
+      ]
     },
     {
       "id": "bishoftu-lakes",
@@ -68,49 +137,146 @@
       "summary": "Crater lakes around the town of Bishooftuu. Hora Arsadi is where Irreecha is celebrated at the start of Birra.",
       "season": "Birra (Sep – Nov)",
       "nearby": [
-        "zuqualaa"
+        "zuqualaa",
+        "hora-arsadi"
       ],
       "lat": 8.75,
       "lon": 38.98,
-      "wiki": "Bishoftu"
+      "wiki": "Bishoftu",
+      "about": [
+        "Bishoftu, just east of Finfinnee, sits among several volcanic crater lakes: Hora Arsadi, Bishoftu, Kuriftu, Babogaya and Hora Kilole among them. They make an easy escape from the capital, with lakeside resorts, birdlife and walks around the rims.",
+        "Hora Arsadi, the largest, is where Irreecha is celebrated each year."
+      ],
+      "see": [
+        "Hora Arsadi, the Irreecha lake",
+        "Lakeside resorts on Kuriftu and Babogaya",
+        "Birdwatching on the wilder lakes",
+        "A day trip to Mount Zuqualaa nearby"
+      ],
+      "time_needed": "A day",
+      "getThere": [
+        "Take the expressway east from Finfinnee; buses and minibuses run often.",
+        "Use bajajs to get between the lakes."
+      ],
+      "tips": [
+        "Do not walk the wilder lake shores alone."
+      ],
+      "sources": [
+        {
+          "label": "Bishoftu city",
+          "url": "https://bishoftu.gov.et/landmarks/lake-arsedi"
+        }
+      ]
     },
     {
       "id": "zuqualaa",
       "name": "Mount Zuqualaa",
       "zone": "east-shewa",
       "type": "Crater · Monastery · Hike",
-      "summary": "",
+      "summary": "A lone extinct volcano south of Bishoftu, with a crater lake and an island monastery on its summit.",
       "nearby": [
         "bishoftu-lakes"
       ],
       "lat": 8.54,
       "lon": 38.85,
-      "wiki": "Mount Zuqualaa"
+      "wiki": "Mount Zuqualla",
+      "about": [
+        "Mount Zuqualaa rises to about 3,010 m from the plain some 30 km south of Bishoftu. Its crater holds Lake Dembel, about 1 km across, and a monastery said to have been founded on the site of a hermit’s cell. A path of about 6 km circles the crater.",
+        "The mountain appears on a 1450 Venetian world map, and an Oromo saying sums up its holiness: “Those who live far away worship it; those who live nearby plough it.”"
+      ],
+      "see": [
+        "The 6 km walk around the crater lake",
+        "The monastery on the summit",
+        "Views across the Rift Valley plain"
+      ],
+      "time_needed": "A full day",
+      "getThere": [
+        "From Bishoftu, take the rough road south to the foot of the mountain; a 4x4 helps on the final climb.",
+        "Hire a local guide in Bishoftu who knows the way to the summit."
+      ],
+      "tips": [
+        "Start early: clouds often build in the afternoon.",
+        "Dress modestly near the monastery."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mount_Zuqualla"
+        }
+      ]
     },
     {
       "id": "sodere",
       "name": "Sodere hot springs",
       "zone": "east-shewa",
       "type": "Hot springs",
-      "summary": "",
+      "summary": "A hot-spring resort on the Awash River, with warm pools among shady trees and monkeys in the grounds.",
       "nearby": [
         "awash"
       ],
       "lat": 8.4,
       "lon": 39.39,
-      "wiki": "Sodere"
+      "wiki": "Sodere",
+      "about": [
+        "Sodere lies about 25 km south of Adama and around 120 km from Finfinnee, at about 1,470 m. The government developed the hot springs as a resort in the early 1960s.",
+        "There is an Olympic-size pool, a hotel and a restaurant in shady grounds where vervet monkeys and warthogs wander. Crocodiles, and occasionally hippos, can be seen in the Awash River below."
+      ],
+      "see": [
+        "The warm spring-fed pools",
+        "Vervet monkeys and warthogs in the grounds",
+        "The Awash River, with crocodiles on the banks"
+      ],
+      "distance": "About 120 km from Finfinnee",
+      "time_needed": "A day",
+      "getThere": [
+        "Drive or take a bus to Adama, then a minibus 25 km south to Sodere."
+      ],
+      "tips": [
+        "Weekdays are quiet; weekends fill up with visitors from Finfinnee.",
+        "Do not swim in the river."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sodere"
+        }
+      ]
     },
     {
       "id": "awash",
       "name": "Awash National Park",
       "zone": "east-shewa",
       "type": "National park · Wildlife",
-      "summary": "",
+      "summary": "Ethiopia’s first national park: Beisa oryx on the plains, the Fantale volcano, Awash falls and hot springs among doum palms.",
       "season": "Bona (Dec – Feb)",
       "source": "https://visitoromia.org/destinations/awash-national-park",
       "lat": 8.85,
       "lon": 40.0,
-      "wiki": "Awash National Park"
+      "wiki": "Awash National Park",
+      "about": [
+        "Created in 1966, Awash National Park covers about 750 km² of the Rift Valley floor. Its plains hold Beisa oryx, Soemmerring’s gazelle, kudu and baboons, and over 450 bird species have been recorded.",
+        "Above it rises Mount Fantale, an extinct volcano with a summit crater. The Awash River drops over a series of falls with crocodiles below, and in the north the Filwoha hot springs bubble up among doum palms."
+      ],
+      "see": [
+        "Beisa oryx and gazelles on the Illala Sala plains",
+        "Awash falls and the gorge",
+        "Mount Fantale and its crater",
+        "The Filwoha hot springs among doum palms"
+      ],
+      "time_needed": "1–2 days",
+      "getThere": [
+        "Drive east from Finfinnee through Adama and Metehara to the park gate on the Awash road."
+      ],
+      "tips": [
+        "Travel with a park scout; Visit Oromia can arrange guides and permits.",
+        "It is hot: bring a hat and plenty of water."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/awash-national-park"
+        }
+      ]
     },
     {
       "id": "abijata-shalla",
@@ -125,55 +291,174 @@
       ],
       "lat": 7.47,
       "lon": 38.6,
-      "wiki": "Abijatta-Shalla National Park"
+      "wiki": "Abijatta-Shalla National Park",
+      "about": [
+        "The park covers about 887 km² of the Rift Valley around two very different lakes. Abijata is shallow and salty, a feeding ground where thousands of flamingos gather, especially from July to September. Shalla fills an old volcanic caldera and is among the deepest lakes in Africa, at over 260 m.",
+        "Islands in Shalla are a breeding colony for great white pelicans, and hot springs bubble up on its shore. Over 300 bird species have been recorded."
+      ],
+      "see": [
+        "Flamingos on the shore of Lake Abijata",
+        "Sunset over Lake Shalla from the hills",
+        "Hot springs on the Shalla shore",
+        "Ostriches and gazelles at park headquarters"
+      ],
+      "time_needed": "Half a day to a day",
+      "getThere": [
+        "Drive south from Finfinnee on the Hawassa road; the park lies west of the highway beside Lake Langano."
+      ],
+      "tips": [
+        "A guide and a park scout are recommended.",
+        "Bring binoculars."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/abijata-shalla-national-park"
+        }
+      ]
     },
     {
       "id": "batu",
       "name": "Lake Batu (Ziway)",
       "zone": "east-shewa",
       "type": "Lake · Town",
-      "summary": "",
+      "summary": "A wide, shallow Rift Valley lake beside the town of Batu, with island monasteries, hippos and rich birdlife.",
       "nearby": [
         "abijata-shalla",
         "langano"
       ],
       "lat": 7.93,
       "lon": 38.72,
-      "wiki": "Lake Ziway"
+      "wiki": "Lake Ziway",
+      "about": [
+        "Lake Batu (also called Ziway or Dambal) covers about 440 km² and is only a few metres deep. The town of Batu sits on its western shore, about 160 km south of Finfinnee.",
+        "It has five islands. The monastery on Tullu Gudo is said to have sheltered the Ark of the Covenant around the 9th century. The lake is known for hippos, many birds, and its fish."
+      ],
+      "see": [
+        "A boat trip to the island monasteries",
+        "Hippos and pelicans near the shore",
+        "The fish market by the jetty in Batu"
+      ],
+      "time_needed": "Half a day",
+      "getThere": [
+        "Batu is on the main road south from Finfinnee to Hawassa; buses run often.",
+        "Hire a boat at the jetty in town."
+      ],
+      "tips": [
+        "Agree the boat price and route before you set off."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lake_Ziway"
+        }
+      ]
     },
     {
       "id": "langano",
       "name": "Lake Langano",
       "zone": "east-shewa",
       "type": "Lake · Resorts",
-      "summary": "",
+      "summary": "A brown-water Rift Valley lake about 200 km south of Finfinnee, with beach resorts and safe swimming.",
       "nearby": [
         "abijata-shalla",
         "batu"
       ],
       "lat": 7.6,
       "lon": 38.75,
-      "wiki": "Lake Langano"
+      "wiki": "Lake Langano",
+      "about": [
+        "Lake Langano lies on the border of East Shewa and Arsi, just east of Abijata-Shalla, about 200 km by road from Finfinnee. Its water is brown from minerals, not dirt.",
+        "It is said to be free of bilharzia, unlike most Ethiopian lakes, so swimming and water sports are popular at its resorts. Monkeys, baboons and many birds live along the shore."
+      ],
+      "see": [
+        "Swimming and water sports",
+        "Birds and monkeys along the shore",
+        "Abijata-Shalla National Park next door"
+      ],
+      "distance": "About 200 km by road from Finfinnee",
+      "time_needed": "A day or a weekend",
+      "getThere": [
+        "Drive south on the Hawassa road; the resorts are signposted east of the highway."
+      ],
+      "tips": [
+        "Book resorts ahead for holiday weekends."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lake_Langano"
+        }
+      ]
     },
     {
       "id": "menagesha",
       "name": "Menagesha Suba forest",
       "zone": "sheger",
       "type": "Forest · Day trip",
-      "summary": "",
+      "summary": "One of the oldest protected forests in Africa, about 30 km west of Finfinnee: giant junipers, colobus monkeys and well-marked walking trails.",
       "lat": 9.03,
-      "lon": 38.57
+      "lon": 38.57,
+      "about": [
+        "Menagesha Suba forest covers the slopes of Mount Menagesha, where tradition says Ethiopian kings were crowned. Some giant juniper and wanza trees are said to be over 400 years old.",
+        "Almost a dozen signed trails, up to 9 km long, start at the park headquarters. One climbs above the trees to the 3,380 m summit of Mount Wuchacha. Look for black-and-white colobus monkeys, bushbuck and forest birds like the yellow-fronted parrot."
+      ],
+      "see": [
+        "Giant junipers centuries old",
+        "Black-and-white colobus monkeys",
+        "The trail above the treeline to Mount Wuchacha",
+        "Forest birds, including the yellow-fronted parrot"
+      ],
+      "distance": "About 30 km west of Finfinnee via Sebeta",
+      "time_needed": "Half a day to a day",
+      "getThere": [
+        "Drive west towards Sebeta; just before the town, turn at the green sign for Finfine Forest Enterprise (Dhaabbata Bosona Finfinnee).",
+        "Follow the road 17 km to the park headquarters, where the trails begin."
+      ],
+      "tips": [
+        "It is cool and can be wet: bring a layer and good shoes."
+      ],
+      "sources": [
+        {
+          "label": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/ethiopia/the-western-highlands/attractions/menagesha-national-forest/a/poi-sig/1424407/1330902"
+        }
+      ]
     },
     {
       "id": "arsi-mountains",
       "name": "Arsi Mountains National Park",
       "zone": "arsi",
       "type": "National park · Highland trekking",
-      "summary": "",
+      "summary": "High mountains between Bale and the Rift Valley: Chilalo and Kaka peaks, mountain nyala and heather moorland.",
       "source": "https://visitoromia.org/destinations/arsi-mountains-national-park",
       "lat": 7.93,
       "lon": 39.27,
-      "wiki": "Arsi Mountains National Park"
+      "wiki": "Arsi Mountains National Park",
+      "about": [
+        "Arsi Mountains National Park spans over 1,000 km² of highlands, with the peaks of Kaka, Chilalo, Arbagugu and Aluto. Forests of African pencil cedar and podo give way to heather, giant lobelias and moorland higher up.",
+        "It protects mountain nyala and Menelik’s bushbuck, with rare sightings of the Ethiopian wolf on the plateaus and over 100 bird species."
+      ],
+      "see": [
+        "Treks to viewpoints on Mount Chilalo and Mount Kaka",
+        "Mountain nyala and Menelik’s bushbuck",
+        "Giant lobelias and heather moorland",
+        "The escarpment above the Rift Valley"
+      ],
+      "time_needed": "1–3 days",
+      "getThere": [
+        "Drive south-east from Finfinnee through Adama towards Asella, the usual base for the park."
+      ],
+      "tips": [
+        "Trek with a guide and a park scout; Visit Oromia can arrange both.",
+        "Nights are cold at altitude."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/arsi-mountains-national-park"
+        }
+      ]
     },
     {
       "id": "bale-mountains",
@@ -192,80 +477,646 @@
       "source": "https://visitoromia.org/destinations/bale-national-park",
       "lat": 6.95,
       "lon": 39.75,
-      "wiki": "Bale Mountains National Park"
+      "wiki": "Bale Mountains National Park",
+      "about": [
+        "Bale Mountains National Park, a UNESCO World Heritage Site since 2023, covers about 2,000 km² from 1,500 m to the 4,377 m summit of Tullu Dimtu, about 400 km from Finfinnee. The Sanetti Plateau is the largest area of Afro-alpine habitat in Africa.",
+        "This is the best place on Earth to see the Ethiopian wolf. Mountain nyala and Menelik’s bushbuck graze around the Dinsho headquarters, and the Harenna forest falls away to the south, with wild coffee under its moss-draped trees."
+      ],
+      "see": [
+        "Ethiopian wolves hunting mole-rats on the Sanetti Plateau",
+        "Mountain nyala at Dinsho headquarters",
+        "The drive over Tullu Dimtu, the second-highest peak in Ethiopia",
+        "The cloud forest of Harenna, with wild coffee"
+      ],
+      "distance": "About 400 km from Finfinnee",
+      "time_needed": "2–4 days",
+      "getThere": [
+        "Drive south through Shashamane to Robe or Goba, or fly to Robe (Goba).",
+        "Dinsho headquarters is on the main road before Robe."
+      ],
+      "tips": [
+        "Go early in the morning for wolves.",
+        "The plateau is cold: bring warm clothes, a hat and sun protection."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/bale-national-park"
+        },
+        {
+          "label": "UNESCO",
+          "url": "https://whc.unesco.org/en/list/1663"
+        }
+      ]
     },
     {
       "id": "sof-umar",
       "name": "Sof Umar cave",
       "zone": "bale",
       "type": "Cave system",
-      "summary": "",
+      "summary": "One of the longest cave systems in Africa, carved by the Weyib River and sacred to Muslims as the retreat of Sheikh Sof Umar.",
       "nearby": [
         "bale-mountains"
       ],
       "source": "https://visitoromia.org/destinations/sof-umar-cave",
       "lat": 6.91,
       "lon": 40.85,
-      "wiki": "Sof Omar Caves"
+      "wiki": "Sof Omar Caves",
+      "about": [
+        "About 110 km east of Robe, the Weyib River has cut some 15 km of tunnels through limestone, with over 40 entrances. The usual walk follows the river for about 1.2 km, taking around two hours, through vaulted halls and the famous Chamber of Columns.",
+        "The caves are named after Sheikh Sof Umar, who is said to have lived and taught here; pilgrims still come twice a year. The site is on UNESCO’s Tentative List."
+      ],
+      "see": [
+        "The Chamber of Columns",
+        "The high vaulted hall known as the Astrodome, with its bats",
+        "The river passages and pools",
+        "The village and the gorge outside"
+      ],
+      "time_needed": "Half a day (2 hours in the cave)",
+      "getThere": [
+        "From Robe, drive about 110 km east to the village of Sof Umar.",
+        "Hire a guide with a strong torch at the village."
+      ],
+      "tips": [
+        "Expect to wade in places: wear shoes that can get wet.",
+        "Bring a torch even with a guide."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/sof-umar-cave"
+        }
+      ]
     },
     {
       "id": "dirree-sheek-huseen",
       "name": "Dirree Sheek Huseen",
       "zone": "bale",
       "type": "Pilgrimage site",
-      "summary": "",
+      "summary": "A walled pilgrimage town in Bale, founded around the shrine of Sheikh Nur Hussein and sometimes called the Little Mecca of Ethiopia.",
       "lat": 7.75,
-      "lon": 40.73
+      "lon": 40.73,
+      "about": [
+        "Dirree Sheek Huseen grew up around the shrine of Sheikh Nur Hussein, a saint associated with bringing Islam to the region. Its walled compound has twelve gates, with mosques, shrines, tombs and ritual ponds, in a style close to the walled city of Harar.",
+        "Many thousands of pilgrims gather here twice a year from across eastern Ethiopia and beyond. The site has been on UNESCO’s Tentative List since 2011."
+      ],
+      "see": [
+        "The walled compound and its twelve gates",
+        "The shrine and tomb of Sheikh Nur Hussein",
+        "The pilgrimage seasons, when the town fills with pilgrims"
+      ],
+      "time_needed": "Half a day",
+      "getThere": [
+        "The site is in Gololcha district of Bale; it is usually reached by 4x4 from Robe or Goba with a local guide."
+      ],
+      "tips": [
+        "Dress modestly and ask before photographing pilgrims or shrines."
+      ],
+      "wiki": "Sheikh Hussein (saint)",
+      "sources": [
+        {
+          "label": "UNESCO Tentative List",
+          "url": "https://whc.unesco.org/en/tentativelists/5649"
+        }
+      ]
     },
     {
       "id": "abba-jifar",
       "name": "Abba Jifar palace",
       "zone": "jimma",
       "type": "History · Coffee country",
-      "summary": "",
+      "summary": "The wooden palace of King Abba Jifar II on Jiren hill above Jimma, built in the late 1800s for the kingdom of Jimma.",
       "tour": "https://visitoromia.org/digital-resources",
       "source": "https://visitoromia.org/destinations/abba-jifar-palace",
       "lat": 7.69,
-      "lon": 36.83
+      "lon": 36.83,
+      "about": [
+        "King Abba Jifar built his palace on the heights of Jiren towards the end of the 1860s. Its two-storey main building is made of local hardwood, clay and stone, with carved pillars and lattice windows that mix south-western Ethiopian woodwork with Indo-Arab style.",
+        "The compound also holds the king’s mosque, council halls and the residence of his grandson. Much of what survived from the kingdom is shown in the Jimma Museum in town."
+      ],
+      "see": [
+        "The two-storey wooden palace and its carvings",
+        "The mosque of Abba Jifar",
+        "Views over Jimma from Jiren hill",
+        "The Jimma Museum in town"
+      ],
+      "time_needed": "1–2 hours",
+      "getThere": [
+        "Jimma is about 350 km south-west of Finfinnee by road, or a short flight.",
+        "In Jimma, take a bajaj up to Jiren."
+      ],
+      "tips": [
+        "Pair it with a visit to coffee farms around Jimma."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/abba-jifar-palace"
+        }
+      ]
     },
     {
       "id": "nekemte-museum",
       "name": "Nekemte museum",
       "zone": "east-wollega",
       "type": "Museum",
-      "summary": "",
+      "summary": "The Wollega Museum in Nekemte: musical instruments, crafts and the story of Oromo life in western Oromia.",
       "lat": 9.09,
-      "lon": 36.55
+      "lon": 36.55,
+      "about": [
+        "The museum shows traditional Wollega Oromo musical instruments and displays on daily life, from spinning and carving to basket weaving.",
+        "Outside stand the remains of an Italian military plane brought down by the Black Lion patriots in 1935."
+      ],
+      "see": [
+        "Traditional musical instruments",
+        "Spinning, carving and basket-weaving displays",
+        "The remains of the 1935 Italian plane",
+        "Kumsa Moroda Palace, about 1 km away"
+      ],
+      "time_needed": "1 hour",
+      "getThere": [
+        "Nekemte is on the road west from Finfinnee through Ambo."
+      ],
+      "tips": [
+        "Visit the town market on a Wednesday, Thursday or Saturday, when it is busiest."
+      ],
+      "nearby": [
+        "kumsa-moroda"
+      ],
+      "sources": [
+        {
+          "label": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/ethiopia/nekemte/attractions/wolega-museum/a/poi-sig/1423821/1330908"
+        }
+      ]
     },
     {
       "id": "borana-wells",
       "name": "Borana singing wells",
       "zone": "borena",
       "type": "Pastoral culture",
-      "summary": "",
+      "summary": "The singing wells of the Borana: hand-dug wells where a human chain passes water up in time to song.",
       "lat": 4.4,
-      "lon": 38.2
+      "lon": 38.2,
+      "about": [
+        "In the dry lowlands of Borena, Borana herders dug wells by hand, some as deep as 30 metres, so their cattle could drink when surface water disappears. Known as tulaa, they are shared and managed by the community under customary rules.",
+        "To water the herds, men and women form a chain down the well and pass buckets up to the trough, singing to keep the rhythm while the cattle wait their turn."
+      ],
+      "see": [
+        "A singing well at work, in the dry season",
+        "Cattle coming to drink in turn",
+        "El Sod, a crater where salt is harvested"
+      ],
+      "time_needed": "Half a day",
+      "getThere": [
+        "The wells are around Yabelo, far to the south on the road to Moyale; go with a local guide, who will know which wells are in use."
+      ],
+      "tips": [
+        "This is working life, not a show: ask permission before taking photos, and follow your guide."
+      ],
+      "sources": [
+        {
+          "label": "Boundless Ethiopia",
+          "url": "https://boundlessethiopia.com/destinations/southern-ethiopia/yabello-borana/"
+        }
+      ]
     },
     {
       "id": "babile",
       "name": "Babile Elephant Sanctuary",
       "zone": "east-hararghe",
       "type": "Wildlife sanctuary",
-      "summary": "",
+      "summary": "A huge sanctuary south-east of Harar protecting an isolated herd of elephants, beside the balanced rocks of the Valley of Marvels.",
       "source": "https://visitoromia.org/destinations/babile-elephant-sanctuary",
       "lat": 8.7,
       "lon": 42.5,
-      "wiki": "Babille Elephant Sanctuary"
+      "wiki": "Babille Elephant Sanctuary",
+      "about": [
+        "The Babile Elephant Sanctuary covers about 6,982 km² between Oromia and the Somali region, roughly 35 km south-east of Harar. Its elephants move between river valleys in the dry season and open pasture in the rains.",
+        "Black-maned lions, kudu and over 220 bird species live here too. In the Dakata valley, the granite stacks and balanced boulders of the Valley of Marvels look almost sculpted."
+      ],
+      "see": [
+        "Elephant herds along the river valleys",
+        "The balanced rocks of the Valley of Marvels",
+        "Walks along the Erer River",
+        "Birds, including Salvadori’s seedeater"
+      ],
+      "time_needed": "A day",
+      "getThere": [
+        "From Harar, drive south-east through Babile town to the sanctuary."
+      ],
+      "tips": [
+        "Elephant tracking needs a tracker and a ranger; arrange them in advance."
+      ],
+      "sources": [
+        {
+          "label": "Visit Oromia",
+          "url": "https://visitoromia.org/destinations/babile-elephant-sanctuary"
+        }
+      ]
     },
     {
       "id": "haramaya",
       "name": "Haramaya",
       "zone": "east-hararghe",
       "type": "University town · Lake",
-      "summary": "",
+      "summary": "A lake near Haramaya town in Hararghe that dried up in the early 2000s and has come back with heavy rains.",
       "lat": 9.4,
       "lon": 42.02,
-      "wiki": "Lake Haramaya"
+      "wiki": "Lake Haramaya",
+      "about": [
+        "Lake Haramaya lies in a farming valley in East Hararghe, near Haramaya University. Around the turn of the century it dried up almost completely, as water was pumped out faster than the rains could refill it.",
+        "After the very wet rainy season of 2020 the lake returned, and its level rose sharply. Its future depends on how its water and the land around it are managed."
+      ],
+      "see": [
+        "The restored lake and its birds",
+        "Haramaya University, an agricultural university",
+        "A stop on the road between Dire Dawa and Harar"
+      ],
+      "time_needed": "1 hour",
+      "getThere": [
+        "Haramaya is on the main road between Dire Dawa and Harar."
+      ],
+      "tips": [
+        "Ask locally how full the lake is before making a special trip."
+      ],
+      "sources": [
+        {
+          "label": "Ethiopia Observer",
+          "url": "https://ethiopiaobserver.com/?p=9495"
+        }
+      ]
+    },
+    {
+      "id": "oromo-cultural-center",
+      "name": "Oromo Cultural Center",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "Museum · Culture centre",
+      "lat": 9.0106,
+      "lon": 38.7469,
+      "summary": "A three-floor museum and culture centre in the heart of Finfinnee, telling the story of the Oromo people through art, clothing, crafts and everyday objects.",
+      "about": [
+        "Opened in 2015 near the Addis Ababa Stadium, the Oromo Cultural Center is the best single place in the capital to understand Oromo life and history. Its museum spreads over three floors and eight showrooms, with objects donated from Oromia’s cultural zones and by the public.",
+        "Beyond the museum the centre holds a library on Oromo culture and Ethiopian history, and hosts exhibitions, workshops and performances, so it is worth checking what is on before you go."
+      ],
+      "see": [
+        "The coffee-ceremony room, with the tools of buna from across Oromia",
+        "Clothing, jewellery and woven mats from different Oromo communities",
+        "Paintings of Oromo history, and a statue of the marathon champion Abebe Bikila",
+        "Furniture made without a single nail, in the ethnographic section",
+        "The library, for anyone researching Oromo culture"
+      ],
+      "address": "Near Addis Ababa Stadium, central Finfinnee",
+      "time_needed": "1½–2 hours",
+      "season": "All year",
+      "getThere": [
+        "Take a ride-hailing car (RIDE, Feres) or a blue-and-white minibus taxi towards the Stadium (Istadiyem).",
+        "The entrance is up a long flight of steps; allow a moment for the climb."
+      ],
+      "tips": [
+        "Ask at the entrance about performances or exhibitions that week.",
+        "Pair it with Meskel Square and the Red Terror Martyrs’ Memorial Museum, a short ride away."
+      ],
+      "sources": [
+        {
+          "label": "The Reporter Ethiopia",
+          "url": "https://www.thereporterethiopia.com/39329/"
+        }
+      ],
+      "nearby": [
+        "entoto",
+        "merkato",
+        "national-museum",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "entoto",
+      "name": "Mount Entoto",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "Mountain · Forest · History",
+      "lat": 9.0833,
+      "lon": 38.7667,
+      "wiki": "Mount Entoto",
+      "summary": "The eucalyptus-covered heights above Finfinnee: cool forest walks, wide views over the city, historic churches and Entoto Park.",
+      "about": [
+        "Mount Entoto rises to about 3,200 m on the northern edge of the city. Emperor Menelik II built his palace here before the capital moved down to the plain, and the slopes are still dotted with churches and monasteries, including St Raguel and St Mary.",
+        "The hills are covered in eucalyptus first brought in during Menelik’s reign. Entoto Natural Park covers about 1,300 hectares between 2,600 and 3,100 m, and its northern rim divides the waters flowing to the Blue Nile from those flowing to the Awash."
+      ],
+      "see": [
+        "Views across the whole of Finfinnee from the ridge",
+        "The historic churches of St Mary and St Raguel",
+        "Forest walks in Entoto Natural Park",
+        "The observatory on the summit, run by the Ethiopian Space Science Society"
+      ],
+      "address": "Northern edge of Finfinnee, above Shiro Meda",
+      "time_needed": "Half a day",
+      "season": "All year; clearest after the rains (Birra, Sep – Nov)",
+      "getThere": [
+        "Take a ride-hailing car up the Entoto road from Shiro Meda; it climbs steeply through the forest.",
+        "Agree a return pick-up time, as cars are scarcer on the hilltop."
+      ],
+      "tips": [
+        "It is several degrees cooler than the city: bring a warm layer.",
+        "Dress modestly and take off your shoes if you enter a church."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mount_Entoto"
+        }
+      ],
+      "nearby": [
+        "oromo-cultural-center",
+        "merkato",
+        "national-museum",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "merkato",
+      "name": "Merkato",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "Market",
+      "lat": 9.0333,
+      "lon": 38.7333,
+      "wiki": "Addis Mercato",
+      "summary": "Often called the largest open-air market in Africa: a city within the city, selling coffee, spices, crafts, recycled metal and everything else.",
+      "about": [
+        "Merkato fills the Addis Ketema district west of the centre and covers several square miles. Thousands of businesses trade here, from coffee and grain wholesalers to furniture makers and workshops turning scrap metal into new tools.",
+        "The market took its present place during the Italian occupation in the 1930s and has been a mainly local market ever since. It is less a shopping trip for souvenirs than an experience of the city’s commercial heart."
+      ],
+      "see": [
+        "The coffee and spice sections, for the smell alone",
+        "The recyclers’ quarter (Minalesh Tera), where old tins become new tools",
+        "Basket and craft stalls",
+        "Street snacks and coffee stands"
+      ],
+      "address": "Addis Ketema, west of central Finfinnee",
+      "time_needed": "2–3 hours",
+      "season": "All year; busiest on Saturdays",
+      "getThere": [
+        "Take a ride-hailing car or a minibus taxi to Merkato (Markaatoo).",
+        "Go with a local friend or a guide the first time: the lanes are a maze."
+      ],
+      "tips": [
+        "Keep your phone and wallet in front pockets: crowds attract pickpockets.",
+        "Ask before photographing people or stalls."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Addis_Mercato"
+        }
+      ],
+      "nearby": [
+        "oromo-cultural-center",
+        "entoto",
+        "national-museum",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "national-museum",
+      "name": "National Museum of Ethiopia",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "Museum",
+      "lat": 9.0386,
+      "lon": 38.7614,
+      "wiki": "National Museum of Ethiopia",
+      "summary": "Home of Dinkinesh (Lucy), the 3.2-million-year-old hominin skeleton, and of Ethiopia’s great collections of archaeology, art and royal history.",
+      "about": [
+        "The museum grew out of an archaeology institute founded in 1958 and stands near Addis Ababa University’s Sidist Kilo campus. Its basement is devoted to human origins, with Dinkinesh (Lucy) and the fossil child known as Selam.",
+        "Upstairs are ancient and medieval objects, the regalia of former emperors, a gallery of Ethiopian art arranged by period, and a floor on the peoples of Ethiopia."
+      ],
+      "see": [
+        "Dinkinesh (Lucy) and Selam in the palaeoanthropology gallery",
+        "Royal regalia, including Haile Selassie’s",
+        "Modern Ethiopian art, including works by Afewerk Tekle",
+        "The ethnographic floor on the peoples of Ethiopia"
+      ],
+      "address": "Near Sidist Kilo (Addis Ababa University), Finfinnee",
+      "time_needed": "1½–2 hours",
+      "season": "All year",
+      "getThere": [
+        "Take a ride-hailing car or minibus taxi to Sidist Kilo; the museum is a short walk from the university gate."
+      ],
+      "tips": [
+        "Combine it with Unity Park, a short ride away at Arat Kilo."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/National_Museum_of_Ethiopia"
+        }
+      ],
+      "nearby": [
+        "oromo-cultural-center",
+        "entoto",
+        "merkato",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "unity-park",
+      "name": "Unity Park",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "Palace grounds · Zoo · Gardens",
+      "lat": 9.0213,
+      "lon": 38.7618,
+      "wiki": "Unity Park",
+      "summary": "The grounds of the National Palace, opened to the public in 2019: historic buildings, gardens, a zoo and an aviary.",
+      "about": [
+        "Unity Park opened on 10 October 2019 inside the National Palace compound at Arat Kilo, where emperors and later governments ruled for over a century. Visitors can walk through historic palace buildings and gardens.",
+        "The park also has a zoo with giraffe, zebra, cheetah and African wild dogs, an aquarium and an aviary of indigenous birds, plus displays of historic objects and old religious books."
+      ],
+      "see": [
+        "The historic palace buildings and halls",
+        "The zoo: giraffe, zebra, cheetah and wild dogs",
+        "The aviary of Ethiopian birds",
+        "Gardens for a slow afternoon walk"
+      ],
+      "address": "National Palace compound, Arat Kilo, Finfinnee",
+      "hours": "Tuesday to Sunday, 9:00 – 16:00 (Ethiopian time 3:00 – 10:00 of the day). Closed Mondays.",
+      "time_needed": "2–3 hours",
+      "season": "All year",
+      "getThere": [
+        "Take a ride-hailing car or minibus taxi to Arat Kilo; the entrance is on the palace compound."
+      ],
+      "tips": [
+        "Buy your ticket before you go: online or by SMS through Ethio telecom, or through the Commercial Bank of Ethiopia. Some tickets are also sold at the gate.",
+        "Bags are checked at the entrance."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Unity_Park"
+        }
+      ],
+      "nearby": [
+        "oromo-cultural-center",
+        "entoto",
+        "merkato",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "meskel-square",
+      "name": "Meskel Square",
+      "zone": "",
+      "city": "finfinnee",
+      "type": "City square · Festivals",
+      "lat": 9.0108,
+      "lon": 38.7613,
+      "wiki": "Meskel Square",
+      "summary": "The city’s great open square: the stage for the Meskel bonfire every September, for concerts and races, and for morning runners every day.",
+      "about": [
+        "Meskel Square sits where several of the city’s main roads meet. It has carried different names through Ethiopia’s history and was rebuilt in 2021 with underground parking, shops and screens.",
+        "On Meskel (27 September, or 28 in an Ethiopian leap year) a huge torch-lit procession arrives and a great bonfire, the demera, burns until dawn. On ordinary mornings the steps fill with runners and football players."
+      ],
+      "see": [
+        "The Meskel bonfire and procession in late September",
+        "The Red Terror Martyrs’ Memorial Museum at the square’s edge",
+        "Early-morning runners on the terraces",
+        "Big matches on the public screens in the evening"
+      ],
+      "address": "Central Finfinnee, at the city end of Bole Road (Africa Avenue)",
+      "time_needed": "30 minutes to an hour; a full evening at Meskel",
+      "season": "Late September for Meskel",
+      "getThere": [
+        "Most minibus taxis and the light rail (Meskel Square stop) pass here."
+      ],
+      "tips": [
+        "At Meskel, arrive early in the afternoon for a place on the steps, and keep valuables close in the crowd."
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Meskel_Square"
+        }
+      ],
+      "nearby": [
+        "oromo-cultural-center",
+        "entoto",
+        "merkato",
+        "menagesha"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "hora-arsadi",
+      "name": "Hora Arsadi",
+      "zone": "east-shewa",
+      "city": "bishoftu",
+      "type": "Crater lake · Irreecha",
+      "lat": 8.757,
+      "lon": 38.985,
+      "summary": "The sacred crater lake in Bishoftu where Irreecha Malkaa is celebrated each year, giving thanks at the end of the rains.",
+      "about": [
+        "Hora Arsadi is the largest and oldest of Bishoftu’s crater lakes, about 2 km from the town centre. Its name is traced to Arsadi, a member of the Liban clan.",
+        "Each year, on the first Sunday after Meskel, huge crowds gather on its shore for Irreecha, carrying fresh grass and flowers to the water to give thanks to Waaqa for the passing of the rainy season. The rest of the year it is a calm place for birdwatching and walks."
+      ],
+      "see": [
+        "Irreecha Malkaa, on the first Sunday after Meskel",
+        "Birds along the shore (Bishoftu city counts 37 species)",
+        "The walk around the crater rim",
+        "Fishing boats bringing in tilapia"
+      ],
+      "address": "Bishoftu, about 2 km from the town centre",
+      "time_needed": "1–2 hours; a full day at Irreecha",
+      "season": "Birra (Sep – Nov); Irreecha in early October",
+      "getThere": [
+        "Bishoftu is on the expressway east of Finfinnee; buses and minibuses leave from Finfinnee often.",
+        "In Bishoftu, take a bajaj (three-wheeler) to the lake."
+      ],
+      "tips": [
+        "At Irreecha, wear white or traditional clothes, bring something green, and keep to the paths stewards show.",
+        "Walk the shore with company rather than alone."
+      ],
+      "sources": [
+        {
+          "label": "Bishoftu city",
+          "url": "https://bishoftu.gov.et/landmarks/lake-arsedi"
+        },
+        {
+          "label": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/ethiopia/attractions/lake-hora/a/poi-sig/1424869/355288"
+        }
+      ],
+      "nearby": [
+        "bishoftu-lakes",
+        "zuqualaa"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
+    },
+    {
+      "id": "kumsa-moroda",
+      "name": "Kumsa Moroda Palace",
+      "zone": "east-wollega",
+      "city": "nekemte",
+      "type": "Palace · History",
+      "lat": 9.093,
+      "lon": 36.55,
+      "summary": "The palace compound of Kumsa Moroda, ruler of Leeqa Naqamtee in the late 1800s: more than ten historic buildings on a hill in Nekemte.",
+      "about": [
+        "Kumsa Moroda built this compound of more than ten buildings in the 1870s, when he ruled the Leeqa Naqamtee state of Wollega. It remained the home of his family until the Derg period.",
+        "Its use has changed over the years, and in 2019 the site was reported to be used by the army. Lonely Planet later described it as reopened to visitors with a guide. Check locally whether it is open before you go."
+      ],
+      "see": [
+        "The historic buildings of the compound, with a guide explaining each",
+        "Traditional coffee served in the shaded grounds",
+        "The nearby Wollega Museum, about 1 km away"
+      ],
+      "address": "Nekemte, about 1 km north of the Wollega Museum",
+      "time_needed": "1 hour",
+      "season": "Bona (Dec – Feb)",
+      "getThere": [
+        "Nekemte is on the road west from Finfinnee through Ambo. In town, take a bajaj to the palace."
+      ],
+      "tips": [
+        "Check access and the zone’s safety status before travelling.",
+        "Sunday mornings are quiet, as many people are at church."
+      ],
+      "sources": [
+        {
+          "label": "Lonely Planet",
+          "url": "https://www.lonelyplanet.com/ethiopia/nekemte/attractions/kumsa-moroda-palace/a/poi-sig/1423823/1330908"
+        },
+        {
+          "label": "The Reporter Ethiopia",
+          "url": "https://www.thereporterethiopia.com/8739/"
+        }
+      ],
+      "nearby": [
+        "nekemte-museum"
+      ],
+      "stay": [],
+      "distance": "",
+      "fee": ""
     }
   ]
 }

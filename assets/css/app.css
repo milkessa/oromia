@@ -2401,3 +2401,49 @@ a.live-item:hover { color: var(--ink); text-decoration: underline; text-underlin
   .beta-row { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .fb-card { transition: none; } }
+
+/* =====================================================================
+   Place pages (v20): about, what to see, practical facts, gallery
+   ===================================================================== */
+.place-lede { margin: 6px 0 0; max-width: 62ch; font-size: 18px; line-height: 1.55; color: var(--text-soft); }
+.facts { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important; }
+.place-main section { margin-bottom: 36px; }
+.place-main h2 { font-size: 24px; font-weight: 800; margin: 0 0 12px; }
+.place-main p { line-height: 1.7; max-width: 68ch; }
+.see-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.see-list li { position: relative; padding: 10px 14px 10px 40px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.see-list li::before { content: ''; position: absolute; left: 15px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: var(--green-600); }
+[dir="rtl"] .see-list li { padding: 10px 40px 10px 14px; } [dir="rtl"] .see-list li::before { left: auto; right: 15px; }
+.steps-list { margin: 0 0 14px; padding-inline-start: 22px; display: grid; gap: 8px; line-height: 1.6; }
+.steps-list li::marker { font-weight: 800; color: var(--green-700); }
+.address-line { margin: 0 0 10px; }
+.map-links { gap: 8px; flex-wrap: wrap; }
+.map-links .btn { min-height: 40px; font-size: 14px; }
+.sources-card ul { font-size: 14px; }
+.side-card h3 { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; }
+
+/* Gallery */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.pg-item { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.pg-open { display: block; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: var(--surface-2); aspect-ratio: 4 / 3; }
+.pg-open img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.pg-open:hover img { transform: scale(1.04); }
+.pg-item figcaption { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-item figcaption a { color: var(--muted); }
+.pg-dialog { max-width: min(1100px, 94vw); width: 100%; padding: 12px; border: 0; border-radius: 18px; background: var(--surface); }
+.pg-dialog::backdrop { background: rgba(16, 20, 17, .82); }
+.pg-dialog img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; background: #000; }
+.pg-cap { margin: 10px 4px 8px; font-size: 13.5px; color: var(--text-soft); }
+.pg-nav { display: flex; justify-content: space-between; gap: 8px; }
+@media (max-width: 600px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg-nav .btn { flex: 1; padding: 0 8px; } }
+
+/* City highlights that open a place page */
+a.highlight.is-link { text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: translateY(-2px); }
+.hl-more { margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--green-700) !important; }
+.highlight { display: flex; flex-direction: column; }
+
+/* v20b: long facts (hours, addresses) take the full row and a calmer size */
+.facts .fact-long { grid-column: 1 / -1; }
+.facts .fact-long dd { font-family: var(--font-body, inherit); font-size: 16px; font-weight: 600; line-height: 1.45; }
+@media (max-width: 720px) { .facts .fact-fill { grid-column: 1 / -1; } }

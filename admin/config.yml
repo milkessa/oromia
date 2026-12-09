@@ -73,9 +73,16 @@ collections:
             fields:
               - { label: "ID (lowercase, no spaces)", name: id, widget: string }
               - { label: "Name", name: name, widget: string }
-              - { label: "Zone", name: zone, widget: string }
+              - { label: "Zone (empty for places in Finfinnee)", name: zone, widget: string, required: false }
               - { label: "Type", name: type, widget: string }
               - { label: "Summary", name: summary, widget: text, required: false }
+              - { label: "City (for places inside a city, e.g. finfinnee)", name: city, widget: string, required: false }
+              - { label: "About (one paragraph each)", name: about, widget: list, required: false, field: { label: "Paragraph", name: item, widget: text } }
+              - { label: "What to see and do", name: see, widget: list, required: false, field: { label: "Item", name: item, widget: string } }
+              - { label: "Address", name: address, widget: string, required: false }
+              - { label: "Opening hours (only if confirmed)", name: hours, widget: string, required: false }
+              - { label: "Time to allow", name: time_needed, widget: string, required: false }
+              - { label: "Good to know (tips)", name: tips, widget: list, required: false, field: { label: "Item", name: item, widget: string } }
               - { label: "Distance from Finfinnee", name: distance, widget: string, required: false }
               - { label: "Entry fee", name: fee, widget: string, required: false }
               - { label: "Best season", name: season, widget: string, required: false }
@@ -87,7 +94,15 @@ collections:
               - { label: "Source", name: source, widget: string, required: false }
               - { label: "Latitude", name: lat, widget: number, value_type: float, required: false }
               - { label: "Longitude", name: lon, widget: number, value_type: float, required: false }
-              - { label: "Wikipedia page title", name: wiki, widget: string, required: false }
+              - { label: "Wikipedia page title (its free photos are shown)", name: wiki, widget: string, required: false }
+              - label: "Sources"
+                name: sources
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Name", name: label, widget: string }
+                  - { label: "Link", name: url, widget: string }
 
       - name: events
         label: "Festivals and holidays"
