@@ -483,35 +483,6 @@
    "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.translate",
    "ios": "https://apps.apple.com/app/id414706506",
    "mono": "Tr"
-  },
-  {
-   "id": "afaanplus",
-   "name": "Afaan+",
-   "by": "Afaan",
-   "cat": "tools",
-   "what": "Learn Afaan Oromoo on your phone: everyday conversations with native audio, and phrases for places across Oromia.",
-   "who": [
-    "visitor",
-    "diaspora",
-    "resident"
-   ],
-   "android": "https://play.google.com/store/apps/details?id=com.westlight.afaan",
-   "ios": "https://apps.apple.com/app/id6770861588",
-   "mono": "A+"
-  },
-  {
-   "id": "afaanplus-kids",
-   "name": "Afaan+ Kids",
-   "by": "Afaan",
-   "cat": "tools",
-   "what": "Afaan Oromoo for children: a gentle way for diaspora kids to learn the language.",
-   "who": [
-    "diaspora",
-    "resident"
-   ],
-   "android": "https://play.google.com/store/apps/details?id=com.westlight.afaankids",
-   "ios": "https://apps.apple.com/app/id6818454679",
-   "mono": "AK"
   }
  ]
 }
