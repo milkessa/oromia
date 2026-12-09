@@ -26,12 +26,13 @@
   /* ------------------------------------------------------------ hero: live facts */
   async function heroLive() {
     const box = $('hero-live'); if (!box) return;
-    const chip = (label, value, href) => el(href ? 'a' : 'span', { class: 'live-chip', href: href || null }, [el('small', { text: label }), el('strong', { text: value })]);
+    // One quiet line of facts; each item keeps its label for screen readers and as a tooltip.
+    const chip = (label, value, href) => el(href ? 'a' : 'span', { class: 'live-item', href: href || null, title: label, 'aria-label': label + ': ' + value, text: value });
     const paint = (extra) => {
       const t = O.ethiopian.time();
       const [ey, em, ed] = O.ethiopian.today();
       box.replaceChildren(...[
-        chip('Ethiopian time', t.hour + ':' + String(t.minute).padStart(2, '0') + ' ' + t.part.en, 'tools.html'),
+        chip('Ethiopian time', t.hour + ':' + String(t.minute).padStart(2, '0') + ' ' + t.part.en + ' (Ethiopian time)', 'tools.html'),
         chip('Today', ed + ' ' + O.ethiopian.monthName(em, 'om') + ' ' + ey, 'tools.html'),
       ].concat(extra || []));
     };
@@ -44,7 +45,7 @@
     } catch (e) { /* offline */ }
     try {
       const n = await nextHoliday();
-      if (n) extra.push(chip('Next holiday', n.name + ' · ' + (n.days === 0 ? 'today' : 'in ' + n.days + 'd'), 'events.html'));
+      if (n) { const short = n.name.replace(/\s*\(.*\)\s*/, ''); extra.push(chip('Next holiday: ' + n.name, n.days === 0 ? short + ' is today' : short + ' in ' + n.days + (n.days === 1 ? ' day' : ' days'), 'events.html')); }
     } catch (e) { /* skip */ }
     paint(extra);
     setInterval(() => paint(extra), 30000);
