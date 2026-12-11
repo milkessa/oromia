@@ -1,63 +1,65 @@
 {
- "_howto": "Contributor rewards in Ethiopian birr, shown on the Contribute page. While 'coming_soon' is true the page only announces rewards: no amounts, no reward box in the form and no phone numbers collected. When the team is ready to pay: agree the real figures in each 'etb', fill 'min_payout', 'pay_within' and 'contact', set 'sample' to false, then set 'coming_soon' to false. 'type' must match a contribution type on the Contribute page. Payment details only travel through the team's private form.",
- "coming_soon": true,
+ "_howto": "Contributor points, shown on the Contribute page. Each accepted contribution earns the points in 'rates'; points turn into birr at 'etb_per_point' (0.5 means 100 points = 50 ETB). People can cash out once they reach 'min_points'. While 'cashout_open' is false the site says points can be cashed in 'soon': people still earn points (the team records them in the form's sheet) and give a phone number so they can be paid later. When the team is ready to pay, fill 'pay_within' and 'contact', set 'sample' to false and 'cashout_open' to true. 'coming_soon' true hides the whole points system. 'type' must match a contribution type on the Contribute page. Payment details only travel through the team's private form.",
+ "coming_soon": false,
+ "cashout_open": false,
  "sample": true,
  "currency": "ETB",
- "min_payout": 100,
+ "etb_per_point": 0.5,
+ "min_points": 200,
  "pay_within": "",
  "contact": "",
  "rates": [
   {
    "type": "place",
-   "etb": 75,
+   "points": 150,
    "label": "A new place to visit",
    "unit": "with a description and how to get there"
   },
   {
    "type": "translation",
-   "etb": 100,
+   "points": 200,
    "label": "Translation review",
    "unit": "for every 20 lines checked or fixed"
   },
   {
    "type": "operator",
-   "etb": 50,
+   "points": 100,
    "label": "A tour operator or business",
    "unit": "with a licence number we can check"
   },
   {
    "type": "photo",
-   "etb": 40,
+   "points": 80,
    "label": "Your own photo",
    "unit": "per photo we publish"
   },
   {
    "type": "address",
-   "etb": 25,
+   "points": 50,
    "label": "An address or phone number",
    "unit": "added or confirmed"
   },
   {
    "type": "voice",
-   "etb": 20,
+   "points": 40,
    "label": "A voice recording",
    "unit": "per phrase we publish"
   },
   {
    "type": "proverb",
-   "etb": 15,
+   "points": 30,
    "label": "A mammaaksa (proverb)",
    "unit": "with its meaning"
   },
   {
    "type": "music",
-   "etb": 15,
+   "points": 30,
    "label": "A song or film",
    "unit": "an official upload"
   },
   {
    "type": "error",
-   "etb": 10,
+   "points": 20,
    "label": "Something is wrong",
    "unit": "a mistake we fix"
   }
@@ -97,12 +99,12 @@
   }
  ],
  "rules": [
-  "Only contributions the team accepts are paid. Everything is checked first.",
-  "The first person to send a fact gets the reward. Repeats of the same fact are not paid.",
+  "Only contributions the team accepts earn points. Everything is checked first.",
+  "The first person to send a fact gets the points. Repeats of the same fact earn nothing.",
   "Send your own work: no text copied from other sites, no photos taken from the internet, no machine translation sent as your own.",
-  "Payments go only to an account in your own name, one account per person.",
-  "Rewards are paid once your accepted total reaches the minimum shown above.",
-  "If amounts change, you get the amount that was shown on the day you sent your contribution.",
-  "Payouts need an Ethiopian account. From abroad, you can still be thanked by name on the wall."
+  "Use the same phone number each time, so your points add up in one place.",
+  "Points turn into birr at the rate shown above, once your accepted points reach the minimum.",
+  "If point values change, you keep the points that were shown on the day you sent your contribution.",
+  "Cashing out needs an Ethiopian account in your own name, one per person. From abroad, you can still be thanked by name on the wall."
  ]
 }

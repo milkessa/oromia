@@ -1,14 +1,17 @@
 /* Contribute: the most-wanted board (worked out from the data), three missions (translate, record, local guide),
  * a suggestion form pre-filled from wherever the visitor came from, badges, the thank-you wall and guidelines.
  * Suggestions go to the team's private Google Form (data/contribute.json), recorded without leaving the page.
- * Rewards in birr come from data/rewards.json. Payment details only go through that private form. */
+ * Points come from data/rewards.json and turn into birr at its rate. Payment details only go through that private form. */
 (function () {
   const O = window.Oromia;
   const { el } = O;
   const params = new URLSearchParams(location.search);
   let cfg = {}, D = {}, R = { rates: [], methods: [], rules: [] };
-  const rate = type => R.coming_soon ? 0 : (R.rates.find(r => r.type === type) || {}).etb || 0;
-  const birr = n => n.toLocaleString('en-US') + ' ETB';
+  // Points for a contribution type, and what points are worth in birr.
+  const rate = type => R.coming_soon ? 0 : (R.rates.find(r => r.type === type) || {}).points || 0;
+  const birr = n => (Math.round(n * 100) / 100).toLocaleString('en-US') + ' ETB';
+  const toEtb = pts => pts * (R.etb_per_point || 0);
+  const pts = n => n.toLocaleString('en-US') + (n === 1 ? ' point' : ' points');
 
   const TYPES = [
     ['address', 'Fix or add an address', 'Name, city, street or landmark, phone, website, and how you know it is right.'],
@@ -27,7 +30,7 @@
   const sent = () => O.store.get('oromia.sent', []);
   const bump = o => {
     O.store.set('oromia.contribs', myCount() + 1);
-    if (o) O.store.set('oromia.sent', sent().concat([{ type: o.type, item: o.item || '', date: new Date().toISOString().slice(0, 10), etb: o.reward ? rate(o.type) : 0, method: o.pay_method || '' }]).slice(-50));
+    if (o) O.store.set('oromia.sent', sent().concat([{ type: o.type, item: o.item || '', date: new Date().toISOString().slice(0, 10), points: o.reward ? rate(o.type) : 0, method: o.pay_method || '' }]).slice(-50));
     drawBadges(); drawMine();
   };
 
@@ -40,7 +43,7 @@
       const m = R.methods.find(x => x.id === o.pay_method) || {};
       // Order matches the form: Type, Subject, Details, Name, Credit me, Reward, Phone for reward, Page, Language.
       google([label, [o.item, o.missing && 'missing: ' + o.missing].filter(Boolean).join(' · '), o.details, o.name, o.listme ? 'yes' : 'no',
-        o.reward ? (m.label || 'yes') + (o.reward_etb ? ' · about ' + o.reward_etb + ' ETB' : '') : 'no', o.reward ? o.pay_to : '', o.page || location.pathname.split('/').pop(), O.lang]);
+        o.reward ? (o.reward_points ? o.reward_points + ' points · ' : '') + (m.label || 'yes') : 'no', o.reward ? o.pay_to : '', o.page || location.pathname.split('/').pop(), O.lang]);
       const file = o.type === 'photo' || o.type === 'voice';
       return 'Sent to the team. Galatoomi! They check every suggestion before it goes live.' +
         (file ? ' Files can’t be sent from here: the team will contact you for it, so add a phone number or Telegram name in the details if you haven’t.' : '');
@@ -54,7 +57,7 @@
     return 'Sending isn’t set up yet. Use “Copy” and send it to the team.';
   }
   const plain = o => [o.item && 'About: ' + o.item, o.missing && 'Missing: ' + o.missing, o.details, o.page && 'Page: ' + o.page, o.name && 'From: ' + o.name,
-    o.reward && 'Reward: ' + ((R.methods.find(m => m.id === o.pay_method) || {}).label || '') + (o.pay_to ? ' · ' + o.pay_to : '')].filter(Boolean).join('\n');
+    o.reward && 'Points to: ' + ((R.methods.find(m => m.id === o.pay_method) || {}).label || '') + (o.pay_to ? ' · ' + o.pay_to : '')].filter(Boolean).join('\n');
 
   /* ------------------------------------------------------------ most wanted */
   function gaps() {
@@ -155,7 +158,8 @@
     const payTo = el('input', { id: 'c-pay', class: 'select', autocomplete: 'off', value: O.store.get('oromia.payTo', '') });
     const payNote = el('p', { class: 'note' });
     const privacy = el('p', { class: 'note reward-private', text: 'Your payment details go only to the team through a private form. They are never shown on the site.' });
-    const payBox = el('div', { class: 'reward-pay' }, [el('span', { class: 'age-label', text: 'How should we pay you?' }), payPills, payLabel, payTo, payNote, privacy]);
+    const later = R.cashout_open ? null : el('p', { class: 'note', text: 'Cashing in opens soon. Your points are kept under this number until then, so use the same one each time.' });
+    const payBox = el('div', { class: 'reward-pay' }, [el('span', { class: 'age-label', text: 'How should we pay you?' }), payPills, payLabel, payTo, payNote, later, privacy]);
     const drawPay = () => {
       const m = R.methods.find(x => x.id === method) || R.methods[0]; if (!m) return;
       payPills.replaceChildren(...R.methods.map(x => el('button', { type: 'button', class: 'pill', 'aria-pressed': String(x.id === m.id), onclick: () => { method = x.id; O.store.set('oromia.payMethod', method); drawPay(); } }, [x.label])));
@@ -164,12 +168,12 @@
     };
     const drawEst = () => {
       const n = rate(type);
-      est.textContent = n ? (type === 'translation' ? birr(n) + ' for every 20 lines' : 'About ' + birr(n)) + ' if accepted' + (R.sample ? ' (sample amount)' : '') : '';
+      est.textContent = n ? '+' + pts(n) + (type === 'translation' ? ' for every 20 lines' : '') + ' if accepted, worth ' + birr(toEtb(n)) + (R.sample ? ' (sample values)' : '') : '';
     };
     wants.addEventListener('change', () => { O.store.set('oromia.wantsReward', wants.checked); drawPay(); });
     const rewardBox = R.methods.length && !R.coming_soon ? el('fieldset', { class: 'reward-box' }, [
-      el('legend', { class: 'age-label', text: 'Reward' }),
-      el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, ['Pay me a reward in birr if this is accepted', el('br'), est])]),
+      el('legend', { class: 'age-label', text: 'Points' }),
+      el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, ['Collect points for this, to turn into birr', el('br'), est])]),
       payBox
     ]) : null;
     const phoneOk = v => /^(\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g, ''));
@@ -181,15 +185,15 @@
     drawPills(); drawPay();
     const collect = () => {
       const o = { type, item: about.value.trim(), missing, page, details: body.value.trim(), name: name.value.trim(), listme: listme.checked ? 'yes' : '' };
-      if (wants.checked) Object.assign(o, { reward: 'yes', reward_etb: String(rate(type)), pay_method: method, pay_to: payTo.value.trim() });
+      if (wants.checked) Object.assign(o, { reward: 'yes', reward_points: String(rate(type)), pay_method: method, pay_to: payTo.value.trim() });
       return o;
     };
     // Checks a reward request is complete; returns a message, or '' when fine.
     const payProblem = o => {
       if (!o.reward) return '';
       const m = R.methods.find(x => x.id === o.pay_method) || {};
-      if (!o.name) return 'Add your name so the team knows who to pay.';
-      if (!o.pay_to) return 'Add your ' + (m.field || 'payment details') + ', or untick the reward.';
+      if (!o.name) return 'Add your name so the team knows whose points these are.';
+      if (!o.pay_to) return 'Add your ' + (m.field || 'payment details') + ', or untick the points box.';
       if (m.kind === 'phone' && !phoneOk(o.pay_to)) return 'That doesn’t look like an Ethiopian mobile number. Use 09… or 07… (10 digits).';
       O.store.set('oromia.payTo', o.pay_to);
       return '';
@@ -240,16 +244,20 @@
   /* ------------------------------------------------------------ rewards */
   function drawMine() {
     const box = document.getElementById('my-rewards'); if (!box) return;
-    const list = sent().filter(x => x.etb);
-    if (!list.length) { box.replaceChildren(el('p', { class: 'note', text: 'Nothing yet. When you send a contribution and tick “Pay me a reward”, it shows here while the team reviews it.' })); return; }
-    const total = list.reduce((s, x) => s + x.etb, 0);
+    // Older versions stored birr ('etb'); count those as points at the current rate.
+    const list = sent().map(x => ({ ...x, points: x.points || (x.etb && R.etb_per_point ? Math.round(x.etb / R.etb_per_point) : 0) })).filter(x => x.points);
+    if (!list.length) { box.replaceChildren(el('p', { class: 'note', text: 'No points yet. Send a contribution and tick “Collect points”; it shows here while the team reviews it.' })); return; }
+    const total = list.reduce((s, x) => s + x.points, 0);
     box.replaceChildren(
-      el('p', { class: 'mine-total' }, [el('strong', { text: 'Up to ' + birr(total) }), el('span', { text: ' waiting for review · ' + list.length + (list.length === 1 ? ' contribution' : ' contributions') })]),
+      el('p', { class: 'mine-total' }, [el('strong', { text: pts(total) }), el('span', { text: ' waiting for review, worth ' + birr(toEtb(total)) + ' · ' + list.length + (list.length === 1 ? ' contribution' : ' contributions') })]),
+      R.min_points ? el('div', { class: 'pts-meter', role: 'img', 'aria-label': pts(Math.min(total, R.min_points)) + ' of ' + pts(R.min_points) + ' needed to cash in' }, [
+        el('span', { style: { width: Math.min(100, Math.round(total / R.min_points * 100)) + '%' } })]) : null,
+      R.min_points ? el('small', { class: 'note', text: total >= R.min_points ? 'Enough to cash in once these are accepted.' : (R.min_points - total).toLocaleString('en-US') + ' more points to reach ' + pts(R.min_points) + '.' }) : null,
       el('ul', { class: 'mine-list' }, list.slice(-6).reverse().map(x => el('li', {}, [
         el('span', { text: ((TYPES.find(t => t[0] === x.type) || [])[1] || x.type) + (x.item ? ': ' + x.item : '') }),
-        el('small', { text: x.date + ' · ' + birr(x.etb) })
+        el('small', { text: x.date + ' · ' + pts(x.points) })
       ]))),
-      el('p', { class: 'note', text: 'This list lives only on this device. The team confirms the final amount when it accepts your contribution.' })
+      el('p', { class: 'note', text: 'This list lives only on this device. The team confirms your points when it accepts each contribution.' })
     );
   }
   function rewards() {
@@ -262,37 +270,43 @@
         el('p', { class: 'note', text: 'Until then, every contribution you send still counts toward your badges, and you can be thanked by name on the contributors’ wall.' })
       ])
     ])]);
-    const min = R.min_payout ? 'Paid once your accepted total reaches ' + birr(R.min_payout) + '.' : '';
-    const when = R.pay_within ? ' Usually within ' + R.pay_within + ' of approval.' : ' Payment timing: to confirm.';
+    const rateLine = R.etb_per_point ? pts(100) + ' = ' + birr(toEtb(100)) : '';
+    const minLine = R.min_points ? 'Cash in from ' + pts(R.min_points) + ' (' + birr(toEtb(R.min_points)) + ').' : '';
+    const when = R.cashout_open ? (R.pay_within ? ' Usually paid within ' + R.pay_within + '.' : '') : ' Cashing in opens soon.';
     return el('section', { class: 'section', id: 'rewards' }, [el('div', { class: 'wrap' }, [
-      el('p', { class: 'kicker', text: 'Badhaasa · Rewards in birr' }),
-      el('h2', { class: 'section-title', text: 'Earn birr for what you add' }),
-      el('p', { class: 'lede-sm', text: 'Your knowledge is worth something. When the team accepts your contribution, you can be paid in birr by telebirr, CBE Birr, bank transfer or airtime.' }),
-      R.sample ? el('p', { class: 'sample-flag', role: 'note' }, [el('strong', { text: 'Sample amounts. ' }), 'These figures are placeholders while the team agrees the real ones. They are not a promise of payment yet.']) : null,
+      el('p', { class: 'kicker', text: 'Qabxii · Points' }),
+      el('h2', { class: 'section-title', text: 'Earn points, turn them into birr' }),
+      el('p', { class: 'lede-sm', text: 'Every contribution the team accepts earns points. Collect enough and cash them in for birr by telebirr, CBE Birr, bank transfer or airtime.' }),
+      el('div', { class: 'pts-rate' }, [
+        el('div', {}, [el('small', { text: 'Exchange rate' }), el('strong', { text: rateLine })]),
+        el('div', {}, [el('small', { text: 'Cash in from' }), el('strong', { text: R.min_points ? pts(R.min_points) : '—' })]),
+        el('div', {}, [el('small', { text: 'Cash-out' }), el('strong', { text: R.cashout_open ? 'Open' : 'Opens soon' })])
+      ]),
+      R.sample ? el('p', { class: 'sample-flag', role: 'note' }, [el('strong', { text: 'Sample values. ' }), 'The points and the rate may still change before cashing in opens. You keep the points shown on the day you sent.']) : null,
       el('div', { class: 'reward-grid' }, [
         el('div', {}, [
           el('h3', { class: 'reward-h', text: 'What each contribution earns' }),
           el('ul', { class: 'rate-list' }, R.rates.map(r => el('li', {}, [
             el('span', { class: 'rate-what' }, [el('strong', { text: r.label }), el('small', { text: r.unit })]),
-            el('span', { class: 'rate-etb' }, [el('strong', { text: r.etb.toLocaleString('en-US') }), el('small', { text: 'ETB' })])
+            el('span', { class: 'rate-etb' }, [el('strong', { text: r.points.toLocaleString('en-US') }), el('small', { text: 'points · ' + birr(toEtb(r.points)) })])
           ])))
         ]),
         el('div', { class: 'reward-side' }, [
           el('h3', { class: 'reward-h', text: 'How it works' }),
           el('ol', { class: 'steps' }, [
-            el('li', {}, [el('strong', { text: 'Send' }), el('span', { text: 'Use the form below and tick “Pay me a reward”.' })]),
+            el('li', {}, [el('strong', { text: 'Send' }), el('span', { text: 'Use the form below and tick “Collect points”.' })]),
             el('li', {}, [el('strong', { text: 'We check' }), el('span', { text: 'The team checks every fact, photo and translation.' })]),
-            el('li', {}, [el('strong', { text: 'Accepted' }), el('span', { text: 'It goes live on the site, and the reward is added to your total.' })]),
-            el('li', {}, [el('strong', { text: 'Paid' }), el('span', { text: (min + when).trim() })])
+            el('li', {}, [el('strong', { text: 'Accepted' }), el('span', { text: 'It goes live on the site, and the points are added to your total.' })]),
+            el('li', {}, [el('strong', { text: 'Cash in' }), el('span', { text: (minLine + when).trim() })])
           ]),
           el('h3', { class: 'reward-h', text: 'How you get paid' }),
           el('ul', { class: 'pay-list' }, R.methods.map(m => el('li', { text: m.label }))),
-          el('h3', { class: 'reward-h', text: 'Your rewards on this device' }),
+          el('h3', { class: 'reward-h', text: 'Your points on this device' }),
           el('div', { id: 'my-rewards' })
         ])
       ]),
       el('details', { class: 'fine' }, [el('summary', { text: 'The fine print' }), el('ul', { class: 'rules' }, R.rules.map(r => el('li', { text: r }))),
-        R.contact ? el('p', { class: 'note', text: 'Questions about a payment: ' + R.contact }) : null])
+        R.contact ? el('p', { class: 'note', text: 'Questions about your points: ' + R.contact }) : null])
     ])]);
   }
 
@@ -309,8 +323,8 @@
         el('div', {}, [
           el('p', { class: 'kicker', text: 'Gumaacha · Contribute' }),
           el('h1', { text: 'Little Oromia is built by all of us' }),
-          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : ', and earn birr for what the team accepts.') }),
-          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: R.coming_soon ? 'Rewards: coming soon' : 'How rewards work' })])
+          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : ', and earn points you can turn into birr.') }),
+          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: R.coming_soon ? 'Rewards: coming soon' : 'How points work' })])
         ]),
         el('div', { class: 'complete', role: 'img', 'aria-label': 'Little Oromia is ' + pct + ' percent complete', style: '--p:' + pct }, [el('strong', { text: pct + '%' }), el('small', { text: 'of the facts filled in' })])
       ])]),
@@ -323,7 +337,7 @@
           el('span', { class: 'want-what', text: x.what }),
           el('span', { class: 'want-bar', 'aria-hidden': 'true' }, [el('i', { style: '--w:' + Math.round((1 - x.n / x.total) * 100) + '%' })]),
           el('span', { class: 'want-where', text: x.where + ' →' }),
-          rate(x.reward) ? el('span', { class: 'want-etb', text: (x.reward === 'translation' ? '' : '+') + birr(rate(x.reward)) + (x.reward === 'translation' ? ' / 20 lines' : '') }) : null
+          rate(x.reward) ? el('span', { class: 'want-etb', text: '+' + pts(rate(x.reward)) + (x.reward === 'translation' ? ' / 20 lines' : '') }) : null
         ])))
       ])]),
       rewards(),

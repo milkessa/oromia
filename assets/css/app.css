@@ -2494,3 +2494,12 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
 .camp-targets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .camp-target { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff !important; font: 600 14px/1 var(--font-body); text-decoration: none !important; }
 .camp-target:hover { background: rgba(255,255,255,.26); }
+
+/* v24: points */
+.pts-rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; max-width: 760px; }
+.pts-rate > div { padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.pts-rate small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.pts-rate strong { font-size: 18px; }
+.pts-meter { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 4px; }
+.pts-meter span { display: block; height: 100%; background: linear-gradient(90deg, #0F7A4F, #E9A23B); border-radius: inherit; }
+@media (max-width: 600px) { .pts-rate { gap: 8px; } .pts-rate > div { padding: 10px 12px; border-radius: 14px; } .pts-rate small { font-size: 12px; } .pts-rate strong { font-size: 15px; } }

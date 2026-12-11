@@ -284,19 +284,21 @@ collections:
         file: data/rewards.json
         fields:
           - *notes
-          - { label: "Rewards coming soon (untick when the team is ready to pay)", name: coming_soon, widget: boolean }
-          - { label: "Sample amounts (untick once the team agrees the real ones)", name: sample, widget: boolean }
+          - { label: "Hide the whole points system (shows 'coming soon')", name: coming_soon, widget: boolean }
+          - { label: "Cashing in is open (tick when the team is ready to pay)", name: cashout_open, widget: boolean }
+          - { label: "Sample values (untick once the team agrees the real ones)", name: sample, widget: boolean }
           - { label: "Currency", name: currency, widget: string }
-          - { label: "Minimum payout (ETB)", name: min_payout, widget: number, value_type: int }
+          - { label: "Birr per point (0.5 means 100 points = 50 ETB)", name: etb_per_point, widget: number, value_type: float, min: 0 }
+          - { label: "Points needed to cash in", name: min_points, widget: number, value_type: int, min: 0 }
           - { label: "Usually paid within (e.g. 14 days)", name: pay_within, widget: string, required: false }
           - { label: "Contact for payment questions", name: contact, widget: string, required: false }
           - label: "Rates"
             name: rates
             widget: list
-            summary: "{{fields.label}}: {{fields.etb}} ETB"
+            summary: "{{fields.label}}: {{fields.points}} points"
             fields:
               - { label: "Contribution type", name: type, widget: select, options: [address, place, photo, translation, voice, proverb, music, operator, error] }
-              - { label: "ETB", name: etb, widget: number, value_type: int, min: 0 }
+              - { label: "Points", name: points, widget: number, value_type: int, min: 0 }
               - { label: "Label", name: label, widget: string }
               - { label: "Paid per", name: unit, widget: string }
           - label: "Payment methods"
