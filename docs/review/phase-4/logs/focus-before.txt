@@ -1,0 +1,56 @@
+stops checked 2668
+problems 54
+  360 apps: a.btn 'Save the emergency numbe'  UNDER HEADER/TAB BAR
+  360 apps: button.btn 'Send this list to my pho'  UNDER HEADER/TAB BAR
+  360 apps: button.pill 'Maps and language'  UNDER HEADER/TAB BAR
+  360 apps: a.store 'telebirr on Google Play'  UNDER HEADER/TAB BAR
+  360 city: a.btn 'Plan a trip'  UNDER HEADER/TAB BAR
+  360 coming-home: input#trip-date.select 'Arrival date' NO RING 
+  360 coming-home: a.strip-name 'M-PESA Safaricom Ethiopi'  UNDER HEADER/TAB BAR
+  360 contribute: input#c-list ''  UNDER HEADER/TAB BAR
+  360 contribute: a.btn 'I know it: Tikur Anbessa'  UNDER HEADER/TAB BAR
+  360 directory: button.cat 'Emergency4'  UNDER HEADER/TAB BAR
+  360 directory: a 'UK Foreign Office: 911'  UNDER HEADER/TAB BAR
+  360 directory: a.st-how 'how we check'  UNDER HEADER/TAB BAR
+  360 events: a 'Awash National Park'  UNDER HEADER/TAB BAR
+  360 events: a.gf-link 'Next →Irreecha'  UNDER HEADER/TAB BAR
+  360 home: a.gw-tile 'Cities and placesTowns, '  UNDER HEADER/TAB BAR
+  360 home: a 'Several zones are under '  UNDER HEADER/TAB BAR
+  360 irreecha: a.gf-progress '10 of 10 essentials'  UNDER HEADER/TAB BAR
+  360 irreecha: a.tell-us 'Notice something wrong? '  UNDER HEADER/TAB BAR
+  360 irreecha: a.foot-sos 'Police 991 · Ambulance 9'  UNDER HEADER/TAB BAR
+  360 music: button '04UshuruururuuAli Birra2'  UNDER HEADER/TAB BAR
+  360 music: a.note 'About'  UNDER HEADER/TAB BAR
+  360 music: a.btn 'YouTube'  UNDER HEADER/TAB BAR
+  360 my: a.btn 'Find places'  UNDER HEADER/TAB BAR
+  360 my: button.btn 'Save Phrasebook, lessons'  UNDER HEADER/TAB BAR
+  360 my: a.foot-sos 'Police 991 · Ambulance 9'  UNDER HEADER/TAB BAR
+  360 place: a.btn 'Open in OpenStreetMap'  UNDER HEADER/TAB BAR
+  360 place: a.foot-sos 'Police 991 · Ambulance 9'  UNDER HEADER/TAB BAR
+  360 plan: button.pill 'Wildlife'  UNDER HEADER/TAB BAR
+  360 qubee: button.letter 'w'  UNDER HEADER/TAB BAR
+  360 qubee: a.foot-sos 'Police 991 · Ambulance 9'  UNDER HEADER/TAB BAR
+  360 ready: input#r-visa ''  UNDER HEADER/TAB BAR
+  360 ready: input#r-apps ''  UNDER HEADER/TAB BAR
+  360 ready: a.note 'Open'  UNDER HEADER/TAB BAR
+  360 ready: input#r-power ''  UNDER HEADER/TAB BAR
+  360 ready: a.gf-progress '3 of 10 essentials'  UNDER HEADER/TAB BAR
+  360 review: button.pill 'Afaan Oromoo'  UNDER HEADER/TAB BAR
+  360 tools: input#gdate '' NO RING 
+  360 tools: input#amt ''  UNDER HEADER/TAB BAR
+  360 tools: select#cur 'USDEURGBPCADSARAEDKESCNY'  UNDER HEADER/TAB BAR
+  360 tools: button.btn '👍 Yes'  UNDER HEADER/TAB BAR
+  360 tours: button.pill 'Lake Batu (Ziway)'  UNDER HEADER/TAB BAR
+  360 tours: a.tag 'Lake Batu (Ziway)'  UNDER HEADER/TAB BAR
+  360 tours: summary '4 of these trips match'  UNDER HEADER/TAB BAR
+  360 travel: a.btn 'Jimmaa city guide →'  UNDER HEADER/TAB BAR
+  360 travel: a.mini-store 'My Ethiotel on Google Pl'  UNDER HEADER/TAB BAR
+  360 travel: a 'Ethiopian Airlines'  UNDER HEADER/TAB BAR
+  360 trust: button.fb-open 'Beta Send feedback'  UNDER HEADER/TAB BAR
+  360 words: a.tell-us '＋ Native speaker? Check '  UNDER HEADER/TAB BAR
+  360 city?c=jimma: a.btn 'Plan a trip'  UNDER HEADER/TAB BAR
+  360 city?c=jimma: button.fb-open 'Beta Send feedback'  UNDER HEADER/TAB BAR
+  360 words#lessons: button.btn 'Start'  UNDER HEADER/TAB BAR
+  360 words#lessons: a.gf-link 'Next →Festivals and holi'  UNDER HEADER/TAB BAR
+  1280 coming-home: input#trip-date.select 'Arrival date' NO RING 
+  1280 tools: input#gdate '' NO RING 

@@ -1,0 +1,4 @@
+offline home after one visit: {'tree': True, 'em': 3, 'phrase': 'Baga nagaan dhuftan. ', 'cities': 9, 'holiday': 'Next holiday: Genna (Ethiopian Christmas), in 21 days', 'h': 2916}
+tab order: ['Skip to content [ring]', 'oromiyaa.et home [ring]', 'Search oromiyaa.et [ring]', 'Language: English [ring]', 'My Oromiyaa: saved places an [ring]', 'Search a town, a place or a  [ring]', 'Cities and placesTowns, lake [ring]', 'MapEvery zone, with its trav [ring]', 'Plan a tripA day-by-day plan [ring]', 'Learn Afaan OromooShort less [ring]', 'DirectoryHospitals, offices, [ring]', 'HolidaysFestivals and dates  [ring]', 'Call Police, 991 [ring]', 'Call Ambulance, 907 [ring]']
+small targets: []
+errors []

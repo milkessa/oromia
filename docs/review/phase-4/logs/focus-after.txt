@@ -1,0 +1,6 @@
+stops checked 2668
+problems 4
+  360 coming-home: input#trip-date.select 'Arrival date' NO RING 
+  360 tools: input#gdate '' NO RING 
+  1280 coming-home: input#trip-date.select 'Arrival date' NO RING 
+  1280 tools: input#gdate '' NO RING 

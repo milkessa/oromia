@@ -1,0 +1,16 @@
+{"page": "home", "prof": "slow4g", "fcp": 776, "lcp": 776, "cls": 0, "load": 989, "kb": 92, "req": 13, "types": {"Document": 3, "Script": 31, "Stylesheet": 32, "Fetch": 23, "Image": 3}}
+{"page": "contribute", "prof": "slow4g", "fcp": 800, "lcp": 800, "cls": 0, "load": 1009, "kb": 198, "req": 21, "types": {"Document": 2, "Script": 39, "Stylesheet": 32, "Fetch": 123, "Image": 3}}
+{"page": "events", "prof": "slow4g", "fcp": 784, "lcp": 784, "cls": 0, "load": 1066, "kb": 70, "req": 10, "types": {"Document": 2, "Script": 30, "Stylesheet": 32, "Fetch": 3, "Image": 3}}
+{"page": "directory", "prof": "slow4g", "fcp": 760, "lcp": 760, "cls": 0, "load": 1000, "kb": 73, "req": 10, "types": {"Document": 1, "Script": 28, "Stylesheet": 32, "Fetch": 9, "Image": 3}}
+{"page": "apps", "prof": "slow4g", "fcp": 732, "lcp": 1168, "cls": 0, "load": 911, "kb": 72, "req": 9, "types": {"Document": 1, "Script": 31, "Stylesheet": 32, "Fetch": 5, "Image": 3}}
+{"page": "coming-home", "prof": "slow4g", "fcp": 720, "lcp": 1088, "cls": 0, "load": 905, "kb": 87, "req": 12, "types": {"Document": 1, "Script": 30, "Stylesheet": 32, "Fetch": 22, "Image": 3}}
+{"page": "map", "prof": "slow4g", "fcp": 776, "lcp": 776, "cls": 0.068, "load": 978, "kb": 248, "req": 95, "types": {"Document": 2, "Stylesheet": 35, "Script": 187, "Fetch": 21, "Image": 3}}
+{"page": "culture", "prof": "slow4g", "fcp": 712, "lcp": 876, "cls": 0, "load": 907, "kb": 67, "req": 8, "types": {"Document": 1, "Script": 29, "Stylesheet": 32, "Fetch": 2, "Image": 3}}
+{"page": "home", "prof": "slow3g", "fcp": 2296, "lcp": 2296, "cls": 0, "load": 2952, "kb": 92, "req": 13, "types": {"Document": 3, "Script": 31, "Stylesheet": 32, "Fetch": 23, "Image": 3}}
+{"page": "contribute", "prof": "slow3g", "fcp": 2376, "lcp": 2376, "cls": 0, "load": 3023, "kb": 100, "req": 16, "types": {"Document": 2, "Script": 39, "Stylesheet": 32, "Fetch": 25, "Image": 3}}
+{"page": "events", "prof": "slow3g", "fcp": 2196, "lcp": 2196, "cls": 0, "load": 2793, "kb": 70, "req": 10, "types": {"Document": 2, "Script": 30, "Stylesheet": 32, "Fetch": 3, "Image": 3}}
+{"page": "directory", "prof": "slow3g", "fcp": 2140, "lcp": 2140, "cls": 0, "load": 2702, "kb": 73, "req": 10, "types": {"Document": 1, "Script": 28, "Stylesheet": 32, "Fetch": 9, "Image": 3}}
+{"page": "apps", "prof": "slow3g", "fcp": 2180, "lcp": 3000, "cls": 0.008, "load": 2759, "kb": 72, "req": 9, "types": {"Document": 1, "Script": 31, "Stylesheet": 32, "Fetch": 5, "Image": 3}}
+{"page": "coming-home", "prof": "slow3g", "fcp": 2168, "lcp": 3136, "cls": 0.008, "load": 2730, "kb": 87, "req": 12, "types": {"Document": 1, "Script": 30, "Stylesheet": 32, "Fetch": 22, "Image": 3}}
+{"page": "map", "prof": "slow3g", "fcp": 2276, "lcp": 2276, "cls": 0.074, "load": 2889, "kb": 124, "req": 33, "types": {"Document": 2, "Stylesheet": 35, "Script": 62, "Fetch": 22, "Image": 3}}
+{"page": "culture", "prof": "slow3g", "fcp": 2148, "lcp": 2268, "cls": 0, "load": 2661, "kb": 67, "req": 8, "types": {"Document": 1, "Script": 29, "Stylesheet": 32, "Fetch": 2, "Image": 3}}

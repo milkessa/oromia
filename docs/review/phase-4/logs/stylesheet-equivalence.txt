@@ -1,0 +1,21 @@
+Stylesheet rebuild: proof that no page changed
+==============================================
+Method: computed style of every element (all CSS properties, plus ::before/::after) on 33 page views,
+at 360 px and 1280 px, in light and dark mode = 132 page views, about 62,400 elements.
+Two runs of the old stylesheet were compared with each other first, to find elements that change by themselves
+(map tiles still loading, live countdowns, scroll-reveal timing); those are ignored.
+
+Step 1  flatten.py   (overridden declarations removed, duplicate selectors merged, empty rules removed)
+        643 declarations dropped, 141 empty rules removed, 8 rules merged.
+        Result vs old: 0 real differences (49 noisy elements: map tiles, the live countdown on Holidays, video thumbnails).
+
+Step 2  imp.py       (!important flags removed one batch at a time; any flag whose removal changed an element is put back)
+        368 flags -> 190. Flags on hover/focus/active/hidden rules, print and reduced-motion were never touched (39).
+        Round 0: 2,504 elements changed -> 142 flags put back. Round 1: 125 -> 9 put back. Round 2: 0 changed.
+
+Step 3  final layout (one declaration per line, section banners, editing notes)
+        Result vs old: 0 real differences (48 noisy elements: map tiles on Map and Tours).
+
+Not covered by the snapshot: states that need a pointer or a click (hover, open menus, dialogs). Rules for
+hover/focus/active and hidden states kept their !important flags for that reason, and the interaction tests
+(menus, dialog, search palette, lessons, quiz) pass.

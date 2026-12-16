@@ -105,6 +105,8 @@
     box.replaceChildren();
     map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.5 }).setView([8.3, 38.6], 6);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>'); // plain text credit, without the decorative flag image
+    // The drawn zone outlines are decoration for screen readers: the same zones are listed in text below the map.
+    map.on('layeradd', () => box.querySelectorAll('.leaflet-overlay-pane svg').forEach(s => s.setAttribute('aria-hidden', 'true')));
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Zones: <a href="https://www.geoboundaries.org">geoBoundaries</a>' }).addTo(map);
     groups = { outline: L.layerGroup().addTo(map), cities: L.layerGroup().addTo(map), places: L.layerGroup().addTo(map), zones: L.layerGroup() };
 

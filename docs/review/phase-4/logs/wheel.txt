@@ -1,0 +1,4 @@
+360 light en ['season-birra:hid', 'season-bona:SHOW', 'season-arfaasaa:hid', 'season-ganna:hid'] ['season-tab-arfaasaa', ['season-arfaasaa'], 'Sep – Nov'] []
+1280 dark en ['season-birra:hid', 'season-bona:SHOW', 'season-arfaasaa:hid', 'season-ganna:hid'] ['season-tab-arfaasaa', ['season-arfaasaa'], 'Sep – Nov'] []
+360 light fr ['season-birra:hid', 'season-bona:SHOW', 'season-arfaasaa:hid', 'season-ganna:hid'] ['season-tab-arfaasaa', ['season-arfaasaa'], 'sept. – nov.'] []
+360 dark ar ['season-birra:hid', 'season-bona:SHOW', 'season-arfaasaa:hid', 'season-ganna:hid'] ['season-tab-birra', ['season-birra'], 'سبتمبر – نوفمبر'] []

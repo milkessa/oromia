@@ -1,0 +1,24 @@
+== small-target (11)
+   contribute: input#c-list 16x22
+   contribute: input#c-reward 22x22
+   directory: a.st-how 92x22
+   home: a.more-link 59x22
+   map: a 54x15
+   map: a 89x15
+   map: a 86x15
+   my: input.sr-only 2x2
+   plan: input#safe 22x22
+   tours: a 54x15
+   tours: a 89x15
+== heading-skip (3)
+   irreecha: h1→h3 Hora Finfinnee
+   review: h1→h3 Your review will appear here
+   travel: h1→h3 Jimmaa
+== svg-unlabelled (2)
+   map: svg
+   tours: svg
+== no-name (1)
+   my: input.sr-only
+== no-label (1)
+   my: input.sr-only
+TOTAL 18
