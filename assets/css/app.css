@@ -2503,3 +2503,56 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
 .pts-meter { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 4px; }
 .pts-meter span { display: block; height: 100%; background: linear-gradient(90deg, #0F7A4F, #E9A23B); border-radius: inherit; }
 @media (max-width: 600px) { .pts-rate { gap: 8px; } .pts-rate > div { padding: 10px 12px; border-radius: 14px; } .pts-rate small { font-size: 12px; } .pts-rate strong { font-size: 15px; } }
+
+/* Search: recent searches and suggestions (v25) */
+.recent { margin: 8px 0 18px; }
+.recent-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.recent-head strong { color: var(--text); }
+.recent-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* Lessons (v25) */
+.lesson-total { margin: 0 0 16px; color: var(--muted); }
+.lesson-total strong { color: var(--text); font-size: 20px; }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lesson { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.lesson.is-next { border-color: var(--red); box-shadow: 0 0 0 3px rgba(217, 43, 33, .08); }
+.lesson-num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--paper); color: var(--text); }
+.lesson.is-done .lesson-num { background: var(--green); color: #fff; }
+.lesson-body { display: grid; gap: 4px; min-width: 0; }
+.lesson-body strong { font-size: 18px; }
+.lesson .pts-meter { margin-top: 4px; }
+.lessons > .linkish { margin-top: 16px; }
+.flash .q { margin-top: 18px; }
+.flash-meaning { font-size: 24px; font-weight: 700; margin: 6px 0 0; }
+.flash-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 560px) { .lesson { grid-template-columns: 40px 1fr; } .lesson .btn { grid-column: 1 / -1; } }
+
+/* My Oromiyaa (v25) */
+.my-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.my-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.my-card h2 { margin: 0; font-size: 20px; }
+.my-card .big { font-size: 34px; font-weight: 800; line-height: 1; }
+.my-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.my-card li { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.my-card li a { font-weight: 600; }
+.my-card .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.x-btn { border: 0; background: var(--paper); border-radius: 999px; width: 30px; height: 30px; cursor: pointer; color: var(--muted); flex: none; }
+
+/* How we check (v25) */
+.trust-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 0 0 28px; }
+.trust-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.trust-stat strong { display: block; font-size: 30px; line-height: 1.1; }
+.trust-stat span { color: var(--muted); font-size: 14px; }
+.trust-key { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
+.trust-key li { display: flex; gap: 12px; align-items: baseline; }
+.tbadge { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.tbadge.ok { background: #DDF3E6; color: #0B5D3B; }
+.tbadge.src { background: #E4EEFB; color: #1D4F9C; }
+.tbadge.tbc { background: #FDEBD3; color: #8A5800; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.todo-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+.todo-list li small { color: var(--muted); display: block; }
+.my-card p { margin: 0; }
+.my-card .linkish { align-self: flex-start; }
+.my-card .big + .note { margin-top: -6px; }

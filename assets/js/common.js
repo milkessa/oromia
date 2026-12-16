@@ -201,7 +201,7 @@
             el('div', { class: 'lang-menu', id: 'lang-menu', hidden: true }, ALL_LANGS.map(([code, own, , en]) =>
               el('button', { class: 'lang-opt', type: 'button', 'data-lang': code }, [el('span', { lang: code, dir: RTL.includes(code) ? 'rtl' : null, text: own }), el('small', { lang: 'en', text: en })])))
           ]),
-          el('a', { href: 'plan#saved', class: 'icon-btn saved-link', 'aria-label': 'Saved places' }, [
+          el('a', { href: 'my', class: 'icon-btn saved-link', 'aria-label': 'My Oromiyaa: saved places and progress', title: 'My Oromiyaa' }, [
             el('span', { html: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
           ]),
@@ -282,7 +282,7 @@
           el('a', { class: 'foot-sos', href: 'tools#emergency', text: 'Emergency · 991 · 907' })
         ]),
         ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
-        col('oromiyaa.et', [['About and privacy', 'about'], ['Search', 'search', 'search'], ['Report a change', 'contribute', 'footer.report']]),
+        col('oromiyaa.et', [['My Oromiyaa', 'my'], ['About and privacy', 'about'], ['How we check our information', 'trust'], ['Search', 'search', 'search'], ['Report a change', 'contribute', 'footer.report']]),
         el('div', { class: 'foot-col' }, [el('p', { class: 'foot-h', text: 'Official' }), el('ul', {}, [
           ['Ethiopia e-Visa', 'https://www.evisa.gov.et'], ['National Bank of Ethiopia', 'https://nbe.gov.et'], ['Ethiopian Airlines', 'https://www.ethiopianairlines.com']
         ].map(([label, href]) => el('li', {}, [el('a', { href, target: '_blank', rel: 'noopener', text: label })])))])

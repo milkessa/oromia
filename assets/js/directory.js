@@ -41,7 +41,7 @@
         el('p', { class: 'where' }, [e.city + ' · ', e.address || el('span', { class: 'todo', text: 'Address to confirm' })]),
         e.cat !== 'emergency' && (!e.address || !e.phone) ? window.Oromia.tellUs({ type: 'address', item: e.name + ' (' + e.city + ')', missing: [!e.phone && 'phone number', !e.address && 'address'].filter(Boolean).join(', ') }, 'Know the ' + [!e.phone && 'number', !e.address && 'address'].filter(Boolean).join(' or ') + '? Tell us') : null,
         e.web ? el('p', { class: 'where' }, [el('a', { href: e.web, text: e.web.replace(/^https?:\/\//, '').replace(/\/$/, '') })]) : null,
-        el('p', { class: 'checked' + (e.checked ? ' yes' : ''), text: e.checked ? '✓ Checked ' + fmt(e.checked) : 'Being checked by our editors' })
+        el('p', { class: 'checked' + (e.checked ? ' yes' : ''), text: e.checked ? '✓ Checked ' + fmt(e.checked) : (e.phone && e.web ? 'Official website listed · not yet confirmed by phone' : 'Being checked by our editors') }, e.checked ? [] : [' · ', el('a', { href: 'trust', text: 'how we check' })])
       ]),
       el('div', { class: 'actions' }, [
         e.phone
