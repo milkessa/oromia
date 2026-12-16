@@ -33,7 +33,7 @@
         ['invest', 'Thinking of investing?', 'Start with Invest Oromia for the region’s rules and opportunities.', 'https://investinoromia.et/'],
         ['kids', 'Teach the children a little Afaan Oromoo', 'Start with greetings and numbers, then play the Qubee games together.', 'qubee'],
         ['irreecha', 'Plan around Irreecha', 'Early October brings families home. Book flights and cars early.', 'irreecha'],
-        ['offline2', 'Save emergency numbers', 'Police 991, ambulance 907. Save oromiyaa.et to your home screen.', 'tools#emergency']
+        ['offline2', 'Save emergency numbers', 'Police, ambulance and fire numbers, saved on your phone. Add oromiyaa.et to your home screen.', 'tools#emergency']
       ]
     }
   };

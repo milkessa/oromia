@@ -117,9 +117,9 @@
 
   /* ---------- Save emergency numbers as a contact ---------- */
   function saveSOS() {
-    const vcf = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Emergency;Ethiopia;;;', 'FN:Ethiopia emergency', 'ORG:oromiyaa.et', 'TEL;TYPE=voice;TYPE=pref:991', 'TEL;TYPE=voice:907', 'NOTE:Police 991 · Ambulance 907', 'END:VCARD'].join('\r\n');
-    const url = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
-    return el('a', { class: 'btn btn-red', href: url, download: 'ethiopia-emergency.vcf', text: 'Save 991 and 907 to my contacts' });
+    const a = el('a', { class: 'btn btn-red', href: 'tools#emergency', text: 'Save the emergency numbers to my contacts' });
+    O.emergencyVcard().then(vcf => { a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' })); a.download = 'ethiopia-emergency.vcf'; }).catch(() => {});
+    return a;
   }
   function shareBtn() {
     const b = el('button', { class: 'btn btn-line', type: 'button' }, ['Send this list to my phone']);

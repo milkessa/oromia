@@ -31,12 +31,25 @@
     );
   }
 
-  /* Three statuses, the same as on the "How we check" page. A date alone is not verification. */
-  function statusLine(e) {
-    const src = e.source || e.web;
-    if (e.verified_how && e.checked) return el('p', { class: 'status-line ok' }, [el('span', { class: 'tbadge ok', text: 'Verified' }), ' ' + e.verified_how]);
-    if (src) return el('p', { class: 'status-line' }, [el('span', { class: 'tbadge src', text: 'Source available' }), ' ', el('a', { href: src, target: '_blank', rel: 'noopener', text: 'see source' }), ' · not yet confirmed by our editors · ', el('a', { href: 'trust', text: 'how we check' })]);
-    return el('p', { class: 'status-line' }, [el('span', { class: 'tbadge tbc', text: 'Awaiting verification' }), ' ', el('a', { href: 'trust', text: 'how we check' })]);
+  /* Each field has its own status (data: checks.phone, checks.address), the same four as on "How we check":
+     Verified (an editor confirmed it, and says how), Source available, Sources disagree, Awaiting verification. */
+  const tf = window.Oromia.tf;
+  const BADGE = { verified: ['ok', 'Verified'], source: ['src', 'Source available'], conflict: ['conflict', 'Sources disagree'], awaiting: ['tbc', 'Awaiting verification'] };
+  function fieldStatus(label, c) {
+    if (!c) return null;
+    const [cls, word] = BADGE[c.status] || BADGE.awaiting;
+    const srcs = c.sources || (c.source ? [{ url: c.source }] : []);
+    return el('li', {}, [
+      el('span', { class: 'st-field', text: tf(label) }), ' ', el('span', { class: 'tbadge ' + cls, text: tf(word) }),
+      c.status === 'verified' && c.how ? ' ' + c.how + (c.date ? ' (' + fmt(c.date) + ')' : '') : null,
+      ...srcs.map((x, i) => el('span', {}, [' · ', el('a', { href: x.url, target: '_blank', rel: 'noopener', text: x.says ? (x.by || tf('source')) + ': ' + x.says : tf(srcs.length > 1 ? 'source {n}' : 'source', { n: i + 1 }) })]))
+    ]);
+  }
+  function statusList(e) {
+    const ch = e.checks || {};
+    const items = [fieldStatus('Phone', e.phone ? ch.phone : null), fieldStatus('Address', e.address ? ch.address : null), fieldStatus('Where it works', ch.coverage)].filter(Boolean);
+    if (!items.length) return null;
+    return el('div', { class: 'status-box' }, [el('ul', { class: 'status-list' }, items), el('a', { class: 'st-how', href: 'trust', text: tf('how we check') })]);
   }
 
   function entryCard(e) {
@@ -46,11 +59,11 @@
       el('span', { class: 'tag', style: { background: c.color }, text: pick(c) }),
       el('div', { class: 'body' }, [
         el('h2', { text: e.name }),
-        el('p', { class: 'where' }, [e.city + ' · ', e.address || el('span', { class: 'todo', text: 'Address to confirm' })]),
+        el('p', { class: 'where' }, e.cat === 'emergency' ? [tf('Where it works') + ': ' + (e.coverage === 'national' ? tf('All of Ethiopia') : e.coverage)] : [e.city + ' · ', e.address || el('span', { class: 'todo', text: 'Address to confirm' })]),
         e.cat !== 'emergency' && (!e.address || !e.phone) ? window.Oromia.tellUs({ type: 'address', item: e.name + ' (' + e.city + ')', missing: [!e.phone && 'phone number', !e.address && 'address'].filter(Boolean).join(', ') }, 'Know the ' + [!e.phone && 'number', !e.address && 'address'].filter(Boolean).join(' or ') + '? Tell us') : null,
         e.web ? el('p', { class: 'where' }, [el('a', { href: e.web, text: e.web.replace(/^https?:\/\//, '').replace(/\/$/, '') })]) : null,
         e.note ? el('p', { class: 'entry-note', text: e.note }) : null,
-        statusLine(e)
+        statusList(e)
       ]),
       el('div', { class: 'actions' }, [
         e.phone
@@ -78,8 +91,10 @@
     input.value = q;
     input.addEventListener('input', () => { q = input.value; render(); });
     try {
-      const [d, ci] = await Promise.all([loadJSON('data/directory.json'), loadJSON('data/cities.json').catch(() => null)]);
+      const [d, ci, em] = await Promise.all([loadJSON('data/directory.json'), loadJSON('data/cities.json').catch(() => null), window.Oromia.emergency().catch(() => [])]);
       data = d;
+      // Emergency services come from the shared list (data/emergency.json), shown first.
+      data.entries = em.map(x => ({ cat: 'emergency', subtype: x.subtype, name: window.Oromia.emName(x), city: x.coverage === 'national' ? 'All of Ethiopia' : x.coverage, coverage: x.coverage, address: '', phone: x.phone, web: '', note: x.note, checks: x.checks })).concat(data.entries);
       if (ci) {
         MAIN_CITIES = ci.cities.map(c => c.dir);
         ci.cities.forEach(c => { CITY_LABEL[c.dir] = c.name; });

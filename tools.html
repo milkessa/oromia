@@ -91,11 +91,8 @@
     <section class="tool" id="emergency">
       <h2>Emergency</h2>
       <p style="margin:0;color:var(--text-soft)">Tap to call. Saved on your phone for offline use.</p>
-      <div class="emergency-grid">
-        <a class="emergency" href="tel:991"><strong>991</strong><span data-bi>Poolisii · Police</span></a>
-        <a class="emergency" href="tel:907"><strong>907</strong><span data-bi>Ambulaansii · Ambulance</span></a>
-      </div>
-      <p class="note">Official travel advice does not all agree: some pages list 911 for police, and 907 is described as the Addis Ababa ambulance (Ethiopian Red Cross). If one number does not connect, try the other. <a href="directory?cat=emergency">Sources for each number</a>.</p>
+      <div class="emergency-grid" data-emergency-cards="all">      </div>
+      <p class="note">Each number shows how sure we are. Where official sources disagree, it says so: <a href="directory?cat=emergency">see the sources</a>.</p>
       <div class="row" style="margin-top:14px"><button class="btn btn-red" type="button" id="save-contacts">Save to my contacts</button></div>
       <p class="note" id="save-contacts-note">Adds these numbers to your phone's contacts, so they are there even with no signal and no browser.</p>
       <h3 style="margin:22px 0 6px;font-size:18px">Lost a passport or had something stolen?</h3>

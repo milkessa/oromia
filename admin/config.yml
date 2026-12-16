@@ -23,6 +23,40 @@ collections:
     format: json
     files:
 
+      - name: emergency
+        label: "Emergency numbers (the one list used everywhere)"
+        file: data/emergency.json
+        fields:
+          - { label: "Notes for editors", name: _howto, widget: text, required: false }
+          - label: "Services"
+            name: services
+            widget: list
+            summary: "{{fields.id}} · {{fields.phone}}"
+            fields:
+              - { label: "ID", name: id, widget: string }
+              - { label: "Kind", name: subtype, widget: select, options: [police, ambulance, fire] }
+              - { label: "Name", name: name, widget: object, fields: [{ label: "English", name: en, widget: string }, { label: "Afaan Oromoo", name: om, widget: string }, { label: "Amharic", name: am, widget: string }] }
+              - { label: "Phone", name: phone, widget: string }
+              - { label: "Where it works", name: coverage, widget: string, hint: "'national', a town, or 'not confirmed'." }
+              - label: "How we know"
+                name: checks
+                widget: object
+                fields:
+                  - label: "Phone"
+                    name: phone
+                    widget: object
+                    fields:
+                      - { label: "Status", name: status, widget: select, options: [verified, source, conflict, awaiting] }
+                      - { label: "Sources", name: sources, widget: list, required: false, fields: [{ label: "Link", name: url, widget: string }, { label: "What it says", name: says, widget: string }, { label: "Who", name: by, widget: string }] }
+                      - { label: "How an editor verified it", name: how, widget: string, required: false }
+                      - { label: "Date verified", name: date, widget: string, required: false }
+                  - label: "Where it works"
+                    name: coverage
+                    widget: object
+                    fields:
+                      - { label: "Status", name: status, widget: select, options: [verified, source, conflict, awaiting] }
+                      - { label: "Sources", name: sources, widget: list, required: false, fields: [{ label: "Link", name: url, widget: string }, { label: "What it says", name: says, widget: string }, { label: "Who", name: by, widget: string }] }
+              - { label: "Note for visitors", name: note, widget: text, required: false }
       - name: directory
         label: "Directory (addresses and phone numbers)"
         file: data/directory.json
@@ -33,16 +67,38 @@ collections:
             widget: list
             summary: "{{fields.name}} · {{fields.city}}"
             fields:
-              - { label: "Category", name: cat, widget: select, options: [emergency, gov, hotel, health, travel, bank, edu, culture] }
+              - { label: "Category", name: cat, widget: select, options: [gov, hotel, health, travel, bank, edu, culture, support], hint: "Emergency services are edited in 'Emergency numbers', not here." }
               - { label: "Name", name: name, widget: string }
               - { label: "City", name: city, widget: string, required: false }
               - { label: "Address", name: address, widget: string, required: false, hint: "Leave empty rather than guess." }
               - { label: "Phone", name: phone, widget: string, required: false, hint: "Only a number you found on an official source or confirmed by phone. Never guess." }
-              - { label: "Website", name: web, widget: string, required: false }
-              - { label: "Source link", name: source, widget: string, required: false, hint: "Where the details were found (an official page)." }
-              - { label: "How it was verified", name: verified_how, widget: string, required: false, hint: "e.g. Phoned 2027-01-10, reception confirmed. Only then does the entry show as Verified." }
-              - &checked { label: "Date verified (YYYY-MM-DD)", name: checked, widget: string, required: false }
+              - { label: "Website", name: web, widget: string, required: false, hint: "A website on its own is not a source for the phone or address." }
               - { label: "Note for visitors", name: note, widget: string, required: false, hint: "e.g. sources disagree on this number." }
+              - label: "How we know each detail"
+                name: checks
+                widget: object
+                required: false
+                fields:
+                  -
+                    label: "Phone"
+                    name: phone
+                    widget: object
+                    required: false
+                    fields:
+                      - { label: "Status", name: status, widget: select, options: [verified, source, conflict, awaiting], default: awaiting }
+                      - { label: "Source link", name: source, widget: string, required: false, hint: "The page that shows this detail." }
+                      - { label: "How an editor verified it", name: how, widget: string, required: false, hint: "e.g. Phoned, reception confirmed. Needed for 'verified'." }
+                      - { label: "Date verified (YYYY-MM-DD)", name: date, widget: string, required: false }
+                  -
+                    label: "Address"
+                    name: address
+                    widget: object
+                    required: false
+                    fields:
+                      - { label: "Status", name: status, widget: select, options: [verified, source, conflict, awaiting], default: awaiting }
+                      - { label: "Source link", name: source, widget: string, required: false, hint: "The page that shows this detail." }
+                      - { label: "How an editor verified it", name: how, widget: string, required: false, hint: "e.g. Phoned, reception confirmed. Needed for 'verified'." }
+                      - { label: "Date verified (YYYY-MM-DD)", name: date, widget: string, required: false }
           - label: "Category names"
             name: categories
             widget: object
@@ -142,7 +198,7 @@ collections:
         file: data/operators.json
         fields:
           - *notes
-          - *checked
+          - { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
           - { label: "Source", name: source, widget: string, required: false }
           - { label: "Source link", name: source_url, widget: string, required: false }
           - label: "Operators"
@@ -176,7 +232,7 @@ collections:
         file: data/songs.json
         fields:
           - *notes
-          - *checked
+          - { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
           - label: "Songs"
             name: songs
             widget: list
@@ -215,7 +271,7 @@ collections:
         file: data/videos.json
         fields:
           - *notes
-          - *checked
+          - { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
           - label: "Videos"
             name: videos
             widget: list
@@ -232,7 +288,7 @@ collections:
         file: data/apps.json
         fields:
           - *notes
-          - *checked
+          - { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
           - label: "Categories"
             name: categories
             widget: list

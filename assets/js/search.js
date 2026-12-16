@@ -60,7 +60,7 @@
       ]);
       kids.push(sec);
     });
-    if (r.cat && !(r.groups.find(g => g.id === 'local') || { items: [] }).items.length)
+    if (r.cats.length && !r.incomplete.length && !r.groups.some(g => g.id.startsWith('local') && g.items.length))
       kids.push(el('p', {}, [el('a', { class: 'btn btn-line', href: 'contribute?type=address&page=search#suggest', text: 'Know one? Suggest an address' })]));
     out.replaceChildren(...kids);
   }

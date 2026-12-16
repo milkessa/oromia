@@ -1,0 +1,76 @@
+{
+ "_howto": "The one list of emergency numbers. The header SOS button, the footer, the emergency card on Tools, the directory and search all read this file, so change a number here and nowhere else. Every number needs at least one source. 'status' for each field: 'verified' (an editor phoned it: fill 'how' and 'date'), 'source', 'conflict' (sources disagree: list them all and explain in 'note'), or 'awaiting'. 'coverage' says where the line is known to work. Customer-support lines (telecom, mobile money) are not emergency services: they are in directory.json under 'support'.",
+ "services": [
+  {
+   "id": "police",
+   "subtype": "police",
+   "name": {"en": "Police", "om": "Poolisii", "am": "ፖሊስ"},
+   "phone": "991",
+   "coverage": "national",
+   "checks": {
+    "phone": {
+     "status": "conflict",
+     "sources": [
+      {"url": "https://www.smartraveller.gov.au/destinations/africa/ethiopia", "says": "991", "by": "Australian Government, Smartraveller"},
+      {"url": "https://exteriores.gob.es/Embajadas/addisabeba/es/ViajarA/Paginas/Seguridad-y-otros-aspectos.aspx", "says": "991", "by": "Spanish Embassy in Addis Ababa"},
+      {"url": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help", "says": "911", "by": "UK Foreign Office"},
+      {"url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/afrika/etiopie/cestovani/health_care.html", "says": "911 or 916", "by": "Czech Ministry of Foreign Affairs"}
+     ],
+     "how": "", "date": ""
+    },
+    "coverage": {"status": "source", "sources": [{"url": "https://exteriores.gob.es/Embajadas/addisabeba/es/ViajarA/Paginas/Seguridad-y-otros-aspectos.aspx", "says": "police emergency number in Ethiopia", "by": "Spanish Embassy in Addis Ababa"}]}
+   },
+   "note": "Official travel advice disagrees: some pages give 911. If 991 does not connect, try 911."
+  },
+  {
+   "id": "ambulance",
+   "subtype": "ambulance",
+   "name": {"en": "Ambulance", "om": "Ambulaansii", "am": "አምቡላንስ"},
+   "phone": "907",
+   "coverage": "Finfinnee (Addis Ababa)",
+   "checks": {
+    "phone": {
+     "status": "source",
+     "sources": [
+      {"url": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help", "says": "907, ambulance (Addis Ababa)", "by": "UK Foreign Office"},
+      {"url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/afrika/etiopie/cestovani/health_care.html", "says": "907, Red Cross ambulance", "by": "Czech Ministry of Foreign Affairs"}
+     ],
+     "how": "", "date": ""
+    },
+    "coverage": {"status": "source", "sources": [{"url": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help", "says": "Addis Ababa", "by": "UK Foreign Office"}]}
+   },
+   "note": "Listed for Addis Ababa (Ethiopian Red Cross). Not confirmed for other towns: outside Finfinnee, also try the police line or the nearest hospital."
+  },
+  {
+   "id": "fire",
+   "subtype": "fire",
+   "name": {"en": "Fire and rescue", "om": "Ibidda fi baraarsa", "am": "እሳት አደጋ"},
+   "phone": "939",
+   "coverage": "not confirmed",
+   "checks": {
+    "phone": {
+     "status": "conflict",
+     "sources": [
+      {"url": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/afrika/etiopie/cestovani/health_care.html", "says": "939", "by": "Czech Ministry of Foreign Affairs"},
+      {"url": "https://www.smartraveller.gov.au/destinations/africa/ethiopia", "says": "991", "by": "Australian Government, Smartraveller"}
+     ],
+     "how": "", "date": ""
+    },
+    "coverage": {"status": "awaiting", "sources": []}
+   },
+   "note": "Official travel advice disagrees: Australia's lists 991 for fire."
+  },
+  {
+   "id": "traffic-police",
+   "subtype": "police",
+   "name": {"en": "Traffic police", "om": "Poolisii tiraafikaa", "am": "የትራፊክ ፖሊስ"},
+   "phone": "945",
+   "coverage": "not confirmed",
+   "checks": {
+    "phone": {"status": "awaiting", "sources": [], "how": "", "date": ""},
+    "coverage": {"status": "awaiting", "sources": []}
+   },
+   "note": "We have no source for this number yet. For an emergency on the road, call the police line."
+  }
+ ]
+}

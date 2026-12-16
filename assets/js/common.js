@@ -142,7 +142,7 @@
       ['qubee', 'qubee', 'Learn to read Afaan Oromoo'], ['words', 'words', 'Phrasebook, lessons and quiz'], ['music', 'music', 'The Oromo music player'] ] },
     { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', ar: 'معلومات عملية', zh: '实用', fr: 'Pratique', items: [
       ['directory', 'directory', 'Hospitals, offices, hotels, banks'], ['tools', 'tools', 'Calendar, prayer times, birr'], ['my', 'my', 'Saved places, trip and lessons'],
-      ['emergency', 'tools#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute', 'Help fill the gaps'] ] }
+      ['emergency', 'tools#emergency', 'Police, ambulance, fire'], ['contribute', 'contribute', 'Help fill the gaps'] ] }
   ];
   const PAGE_GROUP = { cities: 'explore', map: 'explore', visit: 'explore', tours: 'explore', events: 'explore', plan: 'plan', travel: 'plan', ready: 'plan', cominghome: 'plan', apps: 'plan',
     culture: 'culture', irreecha: 'culture', qubee: 'culture', words: 'culture', music: 'culture', directory: 'practical', tools: 'practical', contribute: 'practical' };
@@ -194,7 +194,7 @@
         el('a', { class: 'logo', href: './', 'aria-label': 'oromiyaa.et home', html: '<span class="mark">' + MARK + '</span><span class="logo-word">oromiyaa<em>.et</em></span>' }),
         el('nav', { class: 'main-nav', id: 'main-nav', 'aria-label': 'Main' }, [
           el('div', { class: 'drawer-top' }, [
-            el('a', { class: 'drawer-sos', href: 'tools#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Police 991 · Ambulance 907'])
+            el('a', { class: 'drawer-sos', href: 'tools#emergency' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { 'data-em-summary': '', text: 'Emergency numbers' })])
           ]),
           ...GROUPS.map(groupEl)
         ]),
@@ -214,7 +214,7 @@
             el('span', { html: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' }),
             el('span', { class: 'badge', id: 'saved-count', text: String(savedCount), hidden: savedCount ? null : true })
           ]),
-          el('a', { class: 'sos-pill', href: 'tools#emergency', 'aria-label': 'Emergency numbers: police 991, ambulance 907' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'SOS']),
+          el('a', { class: 'sos-pill', href: 'tools#emergency', 'aria-label': 'Emergency numbers', 'data-em-label': '' }, [el('span', { class: 'dot', 'aria-hidden': 'true' }), 'SOS']),
           el('button', { class: 'icon-btn menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'main-nav', 'aria-label': 'Menu' }, [el('span', { html: icon('more') })])
         ])
       ])
@@ -271,6 +271,43 @@
     const tpl = (lang !== 'en' && TR[lang] && TR[lang][key]) || key;
     return tpl.replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
   }
+
+  /* ---------- Emergency numbers: one shared, sourced list (data/emergency.json) ----------
+   * Header, footer, Tools, the city pages, the directory and search all read it, so a number changes in one place.
+   * Elements can ask for it: [data-em-summary] gets "Police 991 · Ambulance 907 · Fire 939", [data-em-label] gets an
+   * aria-label with the numbers, [data-emergency-cards] gets tap-to-call cards with their status. */
+  let emLoading = null;
+  function emergency() { return emLoading || (emLoading = loadJSON('data/emergency.json').then(d => d.services).catch(e => { emLoading = null; throw e; })); }
+  const emName = x => (x.name && (x.name[lang] || x.name.en)) || x.id;
+  const emMain = list => list.filter(x => ['police', 'ambulance', 'fire'].includes(x.id));
+  function emStatus(x) {
+    const st = (x.checks && x.checks.phone && x.checks.phone.status) || 'awaiting';
+    return { verified: ['ok', tf('Verified')], source: ['src', tf('Source available')], conflict: ['conflict', tf('Sources disagree')], awaiting: ['tbc', tf('Awaiting verification')] }[st] || ['tbc', tf('Awaiting verification')];
+  }
+  function emCard(x, opts) {
+    const [cls, label] = emStatus(x);
+    return el('div', { class: 'em-card' }, [
+      el('a', { class: 'emergency', href: 'tel:' + x.phone, 'aria-label': tf('Call {name}, {phone}', { name: emName(x), phone: x.phone }) }, [el('strong', { text: x.phone }), el('span', { text: emName(x) })]),
+      el('p', { class: 'em-status' }, [el('span', { class: 'tbadge ' + cls, text: label }), x.coverage && x.coverage !== 'national' ? ' ' + tf('Where: {where}', { where: x.coverage }) : null]),
+      opts && opts.notes && x.note ? el('p', { class: 'em-note', text: x.note }) : null
+    ]);
+  }
+  function drawEmergency() {
+    emergency().then(list => {
+      const main = emMain(list);
+      const summary = main.map(x => emName(x) + ' ' + x.phone).join(' · ');
+      document.querySelectorAll('[data-em-summary]').forEach(n => { n.textContent = summary; });
+      document.querySelectorAll('[data-em-label]').forEach(n => n.setAttribute('aria-label', tf('Emergency numbers') + ': ' + summary));
+      document.querySelectorAll('[data-emergency-cards]').forEach(n => n.replaceChildren(...(n.dataset.emergencyCards === 'all' ? list : main).map(x => emCard(x, { notes: n.dataset.notes !== 'no' }))));
+    }).catch(() => {
+      document.querySelectorAll('[data-emergency-cards]').forEach(n => { if (!n.children.length) n.replaceChildren(el('p', { class: 'note', text: tf('The emergency numbers could not load. Check your connection.') })); });
+    });
+  }
+  // A contact card (vCard) with the main numbers, so they work with no signal and no browser.
+  function emergencyVcard() {
+    return emergency().then(list => emMain(list).map(x => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + emName(x) + ' (Ethiopia)', 'N:' + emName(x) + ' (Ethiopia);;;;', 'ORG:Emergency · oromiyaa.et', 'TEL;TYPE=VOICE:' + x.phone, x.note ? 'NOTE:' + x.note.replace(/[\r\n]+/g, ' ') : '', 'END:VCARD'].filter(Boolean).join('\r\n')).join('\r\n'));
+  }
+  document.addEventListener('DOMContentLoaded', () => { drawEmergency(); new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('[data-emergency-cards],[data-em-summary]') || n.querySelector('[data-emergency-cards],[data-em-summary]'))))) drawEmergency(); }).observe(document.body, { childList: true, subtree: true }); });
 
   /* ---------- Confirm before something can't be undone ----------
    * A real modal dialog: focus moves into it, Escape cancels, focus returns to where it was. Resolves true or false. */
@@ -354,7 +391,7 @@
         el('div', { class: 'foot-brand' }, [
           el('p', { class: 'foot-logo', html: 'oromiyaa<em>.et</em>' }),
           el('p', { 'data-i18n': 'footer.tag', text: t('footer.tag') }),
-          el('a', { class: 'foot-sos', href: 'tools#emergency', text: 'Emergency · 991 · 907' })
+          el('a', { class: 'foot-sos', href: 'tools#emergency' }, [el('span', { 'data-em-summary': '', text: 'Emergency numbers' })])
         ]),
         ...GROUPS.map(g => col(g.en, g.items.map(([k, h]) => [k, h, 'nav.' + k]))),
         col('oromiyaa.et', [['My Oromiyaa', 'my'], ['About and privacy', 'about'], ['How we check our information', 'trust'], ['Search', 'search', 'search'], ['Report a change', 'contribute', 'footer.report']]),
@@ -470,6 +507,7 @@
     document.querySelectorAll('[data-glabel]').forEach(n => { const g = GROUPS.find(x => x.id === n.dataset.glabel); if (g) n.textContent = gLabel(g); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     listeners.forEach(fn => fn(lang));
+    if (emLoading) drawEmergency();
     translatePage();
   }
 
@@ -819,7 +857,7 @@
     ['Get ready', 'ready', 'Visa, SIM, money and safety: the checklist'],
     ['Coming home', 'coming-home', 'Yellow Card, money and your home zone, for the diaspora'],
     ['Directory', 'directory', 'Hospitals, offices, hotels, banks and universities'],
-    ['Emergency numbers', 'tools#emergency', 'Police 991 · Ambulance 907 · and what to do'],
+    ['Emergency numbers', 'tools#emergency', 'Police, ambulance, fire, and what to do'],
     ['Calendar and time', 'tools', 'Ethiopian date and time, prayer times, birr converter'],
     ['Phrasebook', 'words', 'Words that open every door, with a quiz'],
     ['Festivals and holidays', 'events', 'Every holiday this year, with countdowns'],
@@ -854,7 +892,7 @@
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
     loadAllTranslations: () => Promise.all(['om', 'am', 'ar', 'zh', 'fr'].map(l => loadJSON('data/i18n/' + l + '.json').then(d => { const c = { ...d }; delete c._howto; return [l, c]; }))).then(list => Object.fromEntries(list)),
-    confirm: confirmDialog, tf,
+    confirm: confirmDialog, tf, emergency, emergencyVcard, emName,
     getSaved, isSaved, toggleSaved, saveButton, weather, weatherMany, whenNear, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, googleForm, ESSENTIALS,
     onLang(fn) { listeners.push(fn); }
   };

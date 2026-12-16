@@ -158,7 +158,7 @@
     const payTo = el('input', { id: 'c-pay', class: 'select', autocomplete: 'off', value: O.store.get('oromia.payTo', '') });
     const payNote = el('p', { class: 'note' });
     const privacy = el('p', { class: 'note reward-private', text: 'Your payment details go only to the team through a private form. They are never shown on the site.' });
-    const later = R.cashout_open ? null : el('p', { class: 'note', text: 'Cashing in opens soon. Your points are kept under this number until then, so use the same one each time.' });
+    const later = R.cashout_open ? null : el('p', { class: 'note', text: 'Cashing in is not open yet. Your points are kept under this number until it opens, so use the same one each time.' });
     const payBox = el('div', { class: 'reward-pay' }, [el('span', { class: 'age-label', text: 'How should we pay you?' }), payPills, payLabel, payTo, payNote, later, privacy]);
     const drawPay = () => {
       const m = R.methods.find(x => x.id === method) || R.methods[0]; if (!m) return;
@@ -168,12 +168,12 @@
     };
     const drawEst = () => {
       const n = rate(type);
-      est.textContent = n ? '+' + pts(n) + (type === 'translation' ? ' for every 20 lines' : '') + ' if accepted, worth ' + birr(toEtb(n)) + (R.sample ? ' (sample values)' : '') : '';
+      est.textContent = n ? '+' + pts(n) + (type === 'translation' ? ' for every 20 lines' : '') + ' if accepted' + (R.cashout_open ? ', worth ' : ' (planned value ') + birr(toEtb(n)) + (R.cashout_open ? '' : ')') + (R.sample ? ' (sample values)' : '') : '';
     };
     wants.addEventListener('change', () => { O.store.set('oromia.wantsReward', wants.checked); drawPay(); });
     const rewardBox = R.methods.length && !R.coming_soon ? el('fieldset', { class: 'reward-box' }, [
       el('legend', { class: 'age-label', text: 'Points' }),
-      el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, ['Collect points for this, to turn into birr', el('br'), est])]),
+      el('label', { class: 'check-line', for: 'c-reward' }, [wants, el('span', {}, [R.cashout_open ? 'Collect points for this, to turn into birr' : 'Collect points for this (turning points into birr is not open yet)', el('br'), est])]),
       payBox
     ]) : null;
     const phoneOk = v => /^(\+?251|0)?[79]\d{8}$/.test(v.replace(/[\s-]/g, ''));
@@ -249,10 +249,10 @@
     if (!list.length) { box.replaceChildren(el('p', { class: 'note', text: 'No points yet. Send a contribution and tick “Collect points”; it shows here while the team reviews it.' })); return; }
     const total = list.reduce((s, x) => s + x.points, 0);
     box.replaceChildren(
-      el('p', { class: 'mine-total' }, [el('strong', { text: pts(total) }), el('span', { text: ' waiting for review, worth ' + birr(toEtb(total)) + ' · ' + list.length + (list.length === 1 ? ' contribution' : ' contributions') })]),
+      el('p', { class: 'mine-total' }, [el('strong', { text: pts(total) }), el('span', { text: ' waiting for review' + (R.cashout_open ? ', worth ' : ', planned value ') + birr(toEtb(total)) + ' · ' + list.length + (list.length === 1 ? ' contribution' : ' contributions') })]),
       R.min_points ? el('div', { class: 'pts-meter', role: 'img', 'aria-label': pts(Math.min(total, R.min_points)) + ' of ' + pts(R.min_points) + ' needed to cash in' }, [
         el('span', { style: { width: Math.min(100, Math.round(total / R.min_points * 100)) + '%' } })]) : null,
-      R.min_points ? el('small', { class: 'note', text: total >= R.min_points ? 'Enough to cash in once these are accepted.' : (R.min_points - total).toLocaleString('en-US') + ' more points to reach ' + pts(R.min_points) + '.' }) : null,
+      R.min_points ? el('small', { class: 'note', text: total >= R.min_points ? (R.cashout_open ? 'Enough to cash in once these are accepted.' : 'Enough for the minimum once these are accepted and cashing in opens.') : (R.min_points - total).toLocaleString('en-US') + ' more points to reach ' + pts(R.min_points) + '.' }) : null,
       el('ul', { class: 'mine-list' }, list.slice(-6).reverse().map(x => el('li', {}, [
         el('span', { text: ((TYPES.find(t => t[0] === x.type) || [])[1] || x.type) + (x.item ? ': ' + x.item : '') }),
         el('small', { text: x.date + ' · ' + pts(x.points) })
@@ -272,15 +272,15 @@
     ])]);
     const rateLine = R.etb_per_point ? pts(100) + ' = ' + birr(toEtb(100)) : '';
     const minLine = R.min_points ? 'Cash in from ' + pts(R.min_points) + ' (' + birr(toEtb(R.min_points)) + ').' : '';
-    const when = R.cashout_open ? (R.pay_within ? ' Usually paid within ' + R.pay_within + '.' : '') : ' Cashing in opens soon.';
+    const when = R.cashout_open ? (R.pay_within ? ' Usually paid within ' + R.pay_within + '.' : '') : ' Cashing in is not open yet.';
     return el('section', { class: 'section', id: 'rewards' }, [el('div', { class: 'wrap' }, [
       el('p', { class: 'kicker', text: 'Qabxii · Points' }),
-      el('h2', { class: 'section-title', text: 'Earn points, turn them into birr' }),
-      el('p', { class: 'lede-sm', text: 'Every contribution the team accepts earns points. Collect enough and cash them in for birr by telebirr, CBE Birr, bank transfer or airtime.' }),
+      el('h2', { class: 'section-title', text: R.cashout_open ? 'Earn points, turn them into birr' : 'Earn points now, birr later' }),
+      el('p', { class: 'lede-sm', text: R.cashout_open ? 'Every contribution the team accepts earns points. Collect enough and cash them in for birr by telebirr, CBE Birr, bank transfer or airtime.' : 'Every contribution the team accepts earns points. Turning points into birr is not open yet. When it opens, it will be by telebirr, CBE Birr, bank transfer or airtime.' }),
       el('div', { class: 'pts-rate' }, [
         el('div', {}, [el('small', { text: 'Exchange rate' }), el('strong', { text: rateLine })]),
         el('div', {}, [el('small', { text: 'Cash in from' }), el('strong', { text: R.min_points ? pts(R.min_points) : '—' })]),
-        el('div', {}, [el('small', { text: 'Cash-out' }), el('strong', { text: R.cashout_open ? 'Open' : 'Opens soon' })])
+        el('div', {}, [el('small', { text: 'Cash-out' }), el('strong', { text: R.cashout_open ? 'Open' : 'Not open yet' })])
       ]),
       R.sample ? el('p', { class: 'sample-flag', role: 'note' }, [el('strong', { text: 'Sample values. ' }), 'The points and the rate may still change before cashing in opens. You keep the points shown on the day you sent.']) : null,
       el('div', { class: 'reward-grid' }, [
@@ -299,7 +299,7 @@
             el('li', {}, [el('strong', { text: 'Accepted' }), el('span', { text: 'It goes live on the site, and the points are added to your total.' })]),
             el('li', {}, [el('strong', { text: 'Cash in' }), el('span', { text: (minLine + when).trim() })])
           ]),
-          el('h3', { class: 'reward-h', text: 'How you get paid' }),
+          el('h3', { class: 'reward-h', text: R.cashout_open ? 'How you get paid' : 'How payment will work' }),
           el('ul', { class: 'pay-list' }, R.methods.map(m => el('li', { text: m.label }))),
           el('h3', { class: 'reward-h', text: 'Your points on this device' }),
           el('div', { id: 'my-rewards' })
@@ -323,7 +323,7 @@
         el('div', {}, [
           el('p', { class: 'kicker', text: 'Gumaacha · Contribute' }),
           el('h1', { text: 'Little Oromia is built by all of us' }),
-          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : ', and earn points you can turn into birr.') }),
+          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : R.cashout_open ? ', and earn points you can turn into birr.' : ', and earn points. Turning points into birr is not open yet.') }),
           el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: R.coming_soon ? 'Rewards: coming soon' : 'How points work' })])
         ]),
         el('div', { class: 'complete', role: 'img', 'aria-label': 'Little Oromia is ' + pct + ' percent complete', style: '--p:' + pct }, [el('strong', { text: pct + '%' }), el('small', { text: 'of the facts filled in' })])

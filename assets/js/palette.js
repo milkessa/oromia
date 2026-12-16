@@ -18,22 +18,10 @@
     holiday: ['Holiday', 'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5'],
     zone: ['Zone', 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14']
   };
-  const PAGES = [
-    ['Cities', 'cities', 'Finfinnee, Adama, Jimma, Bishooftuu and more'], ['Map of Oromia', 'map', 'zones, places, safety status'],
-    ['Plan a trip', 'plan', 'day by day itinerary'], ['Getting around', 'travel', 'flights coaches train ride apps taxi minibus'],
-    ['Get ready checklist', 'ready', 'visa SIM money yellow card'], ['Coming home: diaspora guide', 'coming-home', 'diaspora yellow card invest'],
-    ['Apps to download', 'apps', 'telebirr bank ride delivery'], ['Tours and vlogs', 'tours', 'tour operators videos films'],
-    ['Festivals and holidays', 'events', 'calendar Timket Meskel Eid'], ['Irreecha guide', 'irreecha', 'thanksgiving Hora Arsadi'],
-    ['Culture and Gadaa', 'culture', 'Gadaa food dress proverb'], ['Learn Qubee', 'qubee', 'alphabet reading letters'],
-    ['Phrasebook and quiz', 'words', 'Afaan Oromoo words phrases'], ['Music player', 'music', 'songs artists Oromo music'],
-    ['Directory', 'directory', 'hospital hotel office bank university'], ['Tools', 'tools', 'Ethiopian calendar time converter prayer times birr exchange'],
-    ['Emergency numbers', 'tools#emergency', 'police 991 ambulance 907'], ['Contribute', 'contribute', 'suggest add fix translate record'],
-    ['About and privacy', 'about', 'credits licences privacy']
-  ];
   const POPULAR = [
     { kind: 'place', t: 'Bale Mountains National Park', sub: 'National park', h: 'place?p=bale-mountains' }, { kind: 'city', t: 'Finfinnee', sub: 'Addis Ababa', h: 'city?c=finfinnee' },
     { kind: 'page', t: 'Irreecha guide', sub: '', h: 'irreecha' }, { kind: 'page', t: 'Getting around', sub: '', h: 'travel' },
-    { kind: 'page', t: 'Emergency numbers', sub: 'Police 991 · Ambulance 907', h: 'tools#emergency' }, { kind: 'page', t: 'Apps to download', sub: '', h: 'apps' }];
+    { kind: 'page', t: 'Emergency numbers', sub: 'Police, ambulance, fire', h: 'tools#emergency' }, { kind: 'page', t: 'Apps to download', sub: '', h: 'apps' }];
 
   const S = window.OromiaSearch;
   const KIND_OF = { city: 'city', place: 'place', zone: 'zone', address: 'address', phrase: 'phrase', holiday: 'holiday', app: 'app', song: 'song', guide: 'page' };

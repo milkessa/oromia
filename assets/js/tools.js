@@ -116,9 +116,9 @@
 /* Emergency: save the numbers to the phone's contacts as a vCard, so they work with no signal or browser. */
 (function () {
   const btn = document.getElementById('save-contacts'); if (!btn) return;
-  const CONTACTS = [['Police (Ethiopia)', '991'], ['Ambulance (Ethiopia)', '907']];
-  btn.addEventListener('click', () => {
-    const vcf = CONTACTS.map(([n, tel]) => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + n, 'N:' + n + ';;;;', 'ORG:Emergency · oromiyaa.et', 'TEL;TYPE=VOICE:' + tel, 'END:VCARD'].join('\r\n')).join('\r\n');
+  btn.addEventListener('click', async () => {
+    let vcf;
+    try { vcf = await window.Oromia.emergencyVcard(); } catch (e) { const note = document.getElementById('save-contacts-note'); if (note) note.textContent = 'The numbers could not load. Check your connection.'; return; }
     const url = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
     const a = document.createElement('a'); a.href = url; a.download = 'oromia-emergency-numbers.vcf'; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);

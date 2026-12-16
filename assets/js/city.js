@@ -133,7 +133,7 @@
       ]),
       el('div', { class: 'side-card' }, [
         el('h3', { text: 'EMERGENCY' }),
-        el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: 'tel:991', text: 'Police 991' }), el('a', { class: 'btn btn-red', href: 'tel:907', text: 'Ambulance 907' })])
+        el('div', { class: 'em-mini', 'data-emergency-cards': '', 'data-notes': 'no' })
       ])
     ]);
 

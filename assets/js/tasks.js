@@ -16,7 +16,7 @@
     const [dr, pl, ph] = await Promise.all(['directory', 'places', 'phrases'].map(f => loadJSON('data/' + f + '.json')));
     const href = o => O.tellHref({ ...o, page: 'contribute#tasks' });
     const missing = dr.entries.filter(e => !e.phone);
-    const confirm = dr.entries.filter(e => e.phone && !(e.verified_how && e.checked));
+    const confirm = dr.entries.filter(e => e.phone && ((e.checks || {}).phone || {}).status !== 'verified');
     const phrases = ph.groups.flatMap(g => g.items).filter(p => !p.checked);
     const fees = pl.places.filter(p => !p.fee);
     const N = 6;
