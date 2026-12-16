@@ -31,14 +31,14 @@
   /* ---------- Proverb of the day ---------- */
   const dayNo = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   O.loadJSON('data/proverbs.json').then(d => {
-    const list = (d.proverbs || []).filter(p => p.om); if (!list.length) return;
+    const list = (d.proverbs || []).filter(p => p.om); if (!list.length) { $('proverb-day').classList.add('gone'); return; }
     const p = list[dayNo % list.length];
     $('pd-om').textContent = p.om;
     $('pd-en').textContent = '“' + p.en + '”';
     $('pd-meaning').replaceChildren(p.meaning || '', p.checked ? '' : O.el('span', { class: 'pd-draft', text: ' Draft translation.' }), ' ',
       O.el('a', { href: p.source_url, target: '_blank', rel: 'noopener', text: 'Source: ' + p.source }));
     $('proverb-day').hidden = false;
-  }).catch(() => {});
+  }).catch(() => { $('proverb-day').classList.add('gone'); });
 
   /* ---------- Did you know? ---------- */
   O.loadJSON('data/facts.json').then(d => {

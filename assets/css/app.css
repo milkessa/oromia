@@ -2637,3 +2637,18 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, te
 #site-header { min-height: 65px; }
 @media (max-width: 760px) { #site-header { min-height: 59px; } }
 main { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); }
+[id] { scroll-margin-top: 84px; }
+/* The proverb of the day sits above the tree on phones and tablets: keep its space while it loads, so the tree
+   doesn't jump down. If it can't load, the space is released (class .gone). */
+@media (max-width: 1023px) {
+  #proverb-day[hidden]:not(.gone) { display: block !important; visibility: hidden; min-height: 151px; }
+}
+@media (max-width: 599px) {
+  #proverb-day[hidden]:not(.gone) { min-height: 197px; }
+}
+/* Directory: hold the space of the town and category filters while the data loads. */
+#cats:empty { min-height: 530px; }
+#cities:empty { min-height: 44px; }
+@media (max-width: 1279px) { #cities:empty { min-height: 96px; } }
+@media (max-width: 767px) { #cities:empty { min-height: 148px; } }
+@media (max-width: 599px) { #cities:empty { min-height: 200px; } }

@@ -391,7 +391,7 @@
 
 
   /* ---------- Page text translations (drafts) ----------
-   * data/translations.json maps exact English text to Afaan Oromoo and Amharic. Any text node on the page that
+   * data/i18n/<lang>.json maps exact English text to that language. Any text node on the page that
    * matches is swapped; everything else stays in English. A note says the wording is a draft for review. */
   const trNodes = new Map(); // text node -> original English
   const SKIP = 'script, style, svg, textarea, input, select, .kicker:not([data-nobi]), .bi, [data-bi], [data-i18n], .lang-switch, .tr-note, .leaflet-container';

@@ -49,7 +49,7 @@ All content lives in the files in `data/`. Edit them on GitHub (open the file, c
 - **`data/circuits.json`** — the routes the trip planner builds plans from.
 - **`data/events.json`** — holidays. Add Irreecha's date each year once it is announced.
 - **`data/phrases.json`** — the phrasebook. Set `checked` to true once a native speaker has confirmed a phrase. Add `"audio": "assets/audio/akkam.mp3"` to show a play button (see `assets/audio/README.md`).
-- **`data/translations.json`** — Afaan Oromoo, Amharic, Arabic (`ar`), Chinese (`zh`) and French (`fr`) for page text, keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
+- **`data/i18n/om.json, am.json, ar.json, zh.json, fr.json`** — Afaan Oromoo, Amharic, Arabic, Chinese and French for page text, one file per language (a visitor downloads only theirs), keyed by the exact English words on the page. **All of it is a draft written by AI and must be reviewed by native speakers before launch.** Text without an entry stays in English, and a note on every translated page asks readers to help improve it.
 - **`data/apps.json`** — the apps: store links, category, who it is for, and `essential: true` for the starter pack. Icons are letter tiles; add an official icon only with the company's permission.
 - **`data/operators.json`** — tour operators and their trips (from their SafariBookings profiles; update `checked` when you re-check). Add phone numbers only once confirmed.
 - **`data/videos.json`** — films and vlogs: the YouTube id (after `watch?v=`), a place id, and `official: true` for Visit Oromia's own films.
@@ -101,7 +101,7 @@ Then open http://localhost:8000.
 
 ## What needs the team
 
-- Native-speaker review of `data/translations.json` and `data/phrases.json`.
+- Native-speaker review of `data/i18n/*.json` and `data/phrases.json`.
 - Phone numbers, addresses and websites for directory entries (only filled once confirmed).
 - Visit Oromia photos, voice recordings, and artists' official channels.
 - Registering oromiyaa.et.
@@ -149,7 +149,7 @@ Proverbs and facts can be edited in `/admin`.
 
 ## Languages
 
-Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chinese and French in the globe menu next to them. Arabic turns the page right-to-left. Interface words (menus, footer) are in `assets/js/common.js` (`STRINGS`, `GROUPS`, `ET_MONTHS`, `TR_NOTE`); page text is in `data/translations.json`. Everything in Arabic, Chinese and French is an AI draft for native-speaker review, like the Afaan Oromoo and Amharic. Translators can check any of the five on `review.html`.
+Six languages: Afaan Oromoo, English and Amharic in the top bar, and Arabic, Chinese and French in the globe menu next to them. Arabic turns the page right-to-left. Interface words (menus, footer) are in `assets/js/common.js` (`STRINGS`, `GROUPS`, `ET_MONTHS`, `TR_NOTE`); page text is in `data/i18n/<lang>.json`. Everything in Arabic, Chinese and French is an AI draft for native-speaker review, like the Afaan Oromoo and Amharic. Translators can check any of the five on `review.html`.
 
 ## Contributor rewards in birr
 
@@ -168,7 +168,7 @@ A form-based editor for the team, so nobody has to edit JSON on GitHub. It runs 
 
 **What they can edit:** directory, places, festivals, tour operators, songs, music artists, travel films, apps, phrasebook, reward amounts and the contribute settings with the thank-you wall. Each Save is a commit on `main`, and the live site updates within a couple of minutes.
 
-**Deliberately not in the editor:** `zones.json` (travel safety: change only with an official source), `cities.json`, `circuits.json` and `translations.json`. Edit those on GitHub.
+**Deliberately not in the editor:** `zones.json` (travel safety: change only with an official source), `cities.json`, `circuits.json` and the translation files in `data/i18n/`. Edit those on GitHub.
 
 If you add a field to a data file, add it to `admin/config.yml` as well, or the editor will not show it. The editor's script is pinned to one version in `admin/index.html`; update the number there to upgrade.
 
