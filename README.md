@@ -97,7 +97,7 @@ Then open http://localhost:8000.
 
 ## Offline app
 
-`sw.js` saves the pages and data on a visitor's phone, so the directory and emergency numbers work without signal. When you change a page, style or script, bump `VERSION` at the top of `sw.js` so visitors get the new copy.
+`sw.js` saves the pages and data on a visitor's phone, so the directory and emergency numbers work without signal. When you change a page, style or script, run `python3 scripts/bump-version.py`. It raises `VERSION` in `sw.js` and stamps the same number on every script and style link in the pages (`common.js?v=70`), so a phone never mixes a new page with an old script. Don't edit the numbers by hand.
 
 ## What needs the team
 

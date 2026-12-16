@@ -6,6 +6,9 @@
  * - Helpers: JSON loading, element building, saved places, live weather, Ethiopian calendar and time.
  */
 (function () {
+  // The page loads this file as common.js?v=N; scripts loaded later get the same N, so a phone never mixes old and new files.
+  const V = (() => { try { return new URL(document.currentScript.src).searchParams.get('v') || ''; } catch (e) { return ''; } })();
+  const asset = p => V ? p + '?v=' + V : p;
   // Show clean addresses: /about instead of /about.html (GitHub Pages serves both). Old links still work.
   try {
     const p = location.pathname;
@@ -372,7 +375,7 @@
   let paletteLoading = null;
   function openSearch(q) {
     if (window.OromiaPalette) return window.OromiaPalette.open(q);
-    const add = src => new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+    const add = src => new Promise((res, rej) => { if (document.querySelector('script[src^="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = asset(src); s.onload = res; s.onerror = rej; document.head.append(s); });
     if (!paletteLoading) paletteLoading = add('assets/js/search-core.js').then(() => add('assets/js/palette.js'));
     paletteLoading.then(() => window.OromiaPalette.open(q)).catch(() => { location.href = 'search' + (q ? '?q=' + encodeURIComponent(q) : ''); });
   }
@@ -664,7 +667,7 @@
     drawHeader();
     drawFooter();
     // Visitor feedback (beta weeks): loaded after the page is ready so it never slows it down.
-    setTimeout(() => { const f = document.createElement('script'); f.src = 'assets/js/feedback.js'; f.defer = true; document.head.append(f); }, 1200);
+    setTimeout(() => { const f = document.createElement('script'); f.src = asset('assets/js/feedback.js'); f.defer = true; document.head.append(f); }, 1200);
     guideFooter();
     applyLang();
     watchReveals();
