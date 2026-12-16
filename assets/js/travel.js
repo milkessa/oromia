@@ -42,7 +42,7 @@
         el('div', { class: 'route-head' }, [
           el('div', {}, [
             el('p', { class: 'note', text: 'From Finfinnee to' }),
-            el('h3', { text: c.name }),
+            el('h2', { text: c.name }),
             el('p', { class: 'note', text: c.alt })
           ]),
           el('div', { class: 'route-km' }, [el('b', { text: c.km ? String(c.km) : '–' }), el('span', { text: 'km by road, approx.' })])

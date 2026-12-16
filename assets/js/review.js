@@ -64,7 +64,7 @@
     const msg = el('p', { class: 'note', 'aria-live': 'polite' });
     const name = el('input', { class: 'select', placeholder: 'Your name (optional)', 'aria-label': 'Your name' });
     box.replaceChildren(
-      el('h3', { text: s.count ? 'Send your review: ' + s.count + ' lines, ' + s.fixes + (s.fixes === 1 ? ' fix' : ' fixes') : 'Your review will appear here' }),
+      el('h2', { text: s.count ? 'Send your review: ' + s.count + ' lines, ' + s.fixes + (s.fixes === 1 ? ' fix' : ' fixes') : 'Your review will appear here' }),
       s.count ? el('div', { class: 'row' }, [
         name,
         el('button', { class: 'btn btn-red', type: 'button', onclick: () => {

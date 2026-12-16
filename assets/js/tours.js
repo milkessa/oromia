@@ -221,6 +221,7 @@
     const box = document.getElementById('vid-map');
     if (!window.L) { box.replaceChildren(el('p', { class: 'note', style: { padding: '16px' }, text: 'The map needs an internet connection; the places are listed above it.' })); return; }
     vmap = L.map(box, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([8.2, 39], 6);
+    vmap.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(vmap);
     O.loadJSON('data/oromia-zones.geojson').then(g => {
       const ol = g.features.find(f => f.properties.outline);

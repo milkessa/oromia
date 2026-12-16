@@ -67,7 +67,7 @@
   function render() {
     const dateCards = DATES.map(d => el('div', { class: 'date-card' }, [
       el('span', { class: 'note', text: d.where }),
-      el('h3', { text: d.place }),
+      el('h2', { text: d.place }),
       el('p', { class: 'big-date', text: fmt(d.date) }),
       el('p', { class: 'eth', text: etDate(d.date) + ' (Ethiopian calendar)' })
     ]));
