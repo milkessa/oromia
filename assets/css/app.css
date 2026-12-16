@@ -2117,3 +2117,23 @@ html[dir="rtl"] h1[lang="om"], html[dir="rtl"] p[lang="om"], html[dir="rtl"] p[l
 /* Focus and motion stay the same everywhere */
 :focus-visible { outline: 3px solid var(--c-focus) !important; outline-offset: 2px; box-shadow: 0 0 0 5px var(--c-bg); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* ---------- App strips (Coming home, Travel, City, Apps): an even grid of tiles ----------
+   Laptop: tiles in rows of equal width. Phone: two columns, icon on top, one store button for that phone. */
+.app-strip { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+.strip-app { background: var(--c-surface) !important; border: 1px solid var(--c-line) !important; border-radius: var(--r-lg) !important; padding: var(--sp-3) !important; gap: var(--sp-3) !important; align-items: center; transition: border-color .15s ease; }
+.strip-app:hover { border-color: var(--c-brand) !important; }
+.strip-app .app-icon { width: 48px !important; height: 48px !important; flex: 0 0 48px !important; border-radius: 12px !important; }
+.strip-name { min-height: 0 !important; font-size: var(--fs-base) !important; color: var(--c-text) !important; }
+.strip-body { gap: var(--sp-2) !important; flex: 1; }
+.strip-links .mini-store { min-height: 36px !important; }
+@media (max-width: 560px) {
+  .app-strip { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .strip-app { flex-direction: column; align-items: flex-start !important; padding: var(--sp-3) !important; }
+  .strip-app .app-icon { width: 44px !important; height: 44px !important; flex-basis: auto !important; border-radius: 14px !important; }
+  .strip-body { width: 100%; }
+  .strip-name { display: block !important; font-size: 15px !important; line-height: 1.25; min-height: 2.5em !important; overflow-wrap: anywhere; }
+  .strip-links { flex-direction: column; gap: var(--sp-1) !important; }
+  .strip-links .mini-store { justify-content: center; width: 100%; min-height: 40px !important; }
+  .route-opt .app-strip { grid-template-columns: 1fr 1fr; }
+}

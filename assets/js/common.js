@@ -805,10 +805,13 @@
       const list = ids.map(id => d.apps.find(a => a.id === id)).filter(Boolean);
       box.replaceChildren(...list.map(a => {
         const links = [];
-        const gp = a.android && el('a', { class: 'mini-store', href: a.android, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on Google Play', html: PLAY_SVG + '<span>Android</span>' });
-        const as = a.ios && el('a', { class: 'mini-store', href: a.ios, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on the App Store', html: APPLE_SVG + '<span>iPhone</span>' });
-        if (isIOS) { if (as) links.push(as); if (gp && !opts.onlyMine) links.push(gp); }
-        else if (isAndroid) { if (gp) links.push(gp); if (as && !opts.onlyMine) links.push(as); }
+        // On a phone there is one button, named after that phone's store; on a computer, one per phone type.
+        const phone = isIOS || isAndroid;
+        const gp = a.android && el('a', { class: 'mini-store', href: a.android, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on Google Play', html: PLAY_SVG + '<span>' + (phone ? 'Google Play' : 'Android') + '</span>' });
+        const as = a.ios && el('a', { class: 'mini-store', href: a.ios, target: '_blank', rel: 'noopener', 'aria-label': a.name + ' on the App Store', html: APPLE_SVG + '<span>' + (phone ? 'App Store' : 'iPhone') + '</span>' });
+        // On a phone, show only that phone's store (the other one is no use there); fall back to the other if missing.
+        if (isIOS) { if (as) links.push(as); else if (gp) links.push(gp); }
+        else if (isAndroid) { if (gp) links.push(gp); else if (as) links.push(as); }
         else { if (gp) links.push(gp); if (as) links.push(as); }
         return el('div', { class: 'strip-app' }, [
           appTile(a, cats),
