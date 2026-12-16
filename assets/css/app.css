@@ -2556,3 +2556,8 @@ a.highlight.is-link:hover { border-color: var(--line-2) !important; transform: t
 .my-card p { margin: 0; }
 .my-card .linkish { align-self: flex-start; }
 .my-card .big + .note { margin-top: -6px; }
+.result strong { color: var(--text); }
+@media (max-width: 560px) {
+  .result { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; }
+  .result .kind { width: auto; }
+}

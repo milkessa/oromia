@@ -570,7 +570,10 @@
   "Official website listed · not yet confirmed by phone": "Marsariitiin isaa galmaa'eera · ammallee bilbilaan hin mirkanoofne",
   "how we check": "akkamitti akka mirkaneessinu",
   "Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.": "Sirreeffamni hundi dura gulaaltotatti dhaqa. Qabxii gara birriitti jijjiiramu argachuuf foormii irratti “Qabxii walitti qabi” mallatteessi.",
-  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "Marsariitii kana irratti dogoggora argitee? Fuula kamiyyuu jalatti “Jijjiirama gabaasi” fayyadami."
+  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "Marsariitii kana irratti dogoggora argitee? Fuula kamiyyuu jalatti “Jijjiirama gabaasi” fayyadami.",
+  "Saved places, trip and lessons": "Bakkeewwan kuufaman, imalaa fi barnoota",
+  "Phrasebook, lessons and quiz": "Kitaaba gaaleewwanii, barnootaa fi qormaata",
+  "My Oromiyaa": "Oromiyaa koo"
  },
  "am": {
   "Home": "መነሻ",
@@ -1207,7 +1210,10 @@
   "Official website listed · not yet confirmed by phone": "ኦፊሴላዊ ድረ-ገጽ ተዘርዝሯል · ገና በስልክ አልተረጋገጠም",
   "how we check": "እንዴት እንደምናረጋግጥ",
   "Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.": "እያንዳንዱ እርማት መጀመሪያ ወደ አርታዒዎች ይሄዳል። ወደ ብር የሚቀየሩ ነጥቦችን ለማግኘት በቅጹ ላይ «ነጥቦችን ሰብስብ» ይምረጡ።",
-  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "በድረ-ገጹ ላይ ስህተት አዩ? በማንኛውም ገጽ ግርጌ «ለውጥ ይጠቁሙ» ይጠቀሙ።"
+  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "በድረ-ገጹ ላይ ስህተት አዩ? በማንኛውም ገጽ ግርጌ «ለውጥ ይጠቁሙ» ይጠቀሙ።",
+  "Saved places, trip and lessons": "የተቀመጡ ቦታዎች፣ ጉዞ እና ትምህርቶች",
+  "Phrasebook, lessons and quiz": "የሐረግ መጽሐፍ፣ ትምህርቶች እና ጥያቄዎች",
+  "My Oromiyaa": "የእኔ ኦሮሚያ"
  },
  "ar": {
   "Home": "الرئيسية",
@@ -1873,7 +1879,10 @@
   "Official website listed · not yet confirmed by phone": "الموقع الرسمي مدرج · لم يُؤكَّد بالهاتف بعد",
   "how we check": "كيف نتحقق",
   "Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.": "يذهب كل تصحيح إلى المحررين أولًا. ضع علامة على «اجمع النقاط» في النموذج لتكسب نقاطًا تتحول إلى بِر.",
-  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "هل لاحظت خطأ في أي مكان على الموقع؟ استخدم «أبلغ عن تغيير» أسفل أي صفحة."
+  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "هل لاحظت خطأ في أي مكان على الموقع؟ استخدم «أبلغ عن تغيير» أسفل أي صفحة.",
+  "Saved places, trip and lessons": "الأماكن المحفوظة والرحلة والدروس",
+  "Phrasebook, lessons and quiz": "كتاب العبارات والدروس والاختبار",
+  "My Oromiyaa": "أوروميا الخاصة بي"
  },
  "zh": {
   "Home": "首页",
@@ -2539,7 +2548,10 @@
   "Official website listed · not yet confirmed by phone": "已列出官网 · 尚未电话核实",
   "how we check": "我们如何核实",
   "Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.": "每条修正都会先交给编辑审核。在表单上勾选“积分”，即可赚取可兑换比尔的积分。",
-  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "在网站上发现错误？请使用任意页面底部的“报告更正”。"
+  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "在网站上发现错误？请使用任意页面底部的“报告更正”。",
+  "Saved places, trip and lessons": "收藏地点、行程和课程",
+  "Phrasebook, lessons and quiz": "常用语、课程和测验",
+  "My Oromiyaa": "我的奥罗米亚"
  },
  "fr": {
   "Home": "Accueil",
@@ -3193,6 +3205,9 @@
   "Official website listed · not yet confirmed by phone": "Site officiel indiqué · pas encore confirmé par téléphone",
   "how we check": "comment nous vérifions",
   "Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.": "Chaque correction passe d’abord par les éditeurs. Cochez « Collecter des points » sur le formulaire pour gagner des points convertibles en birr.",
-  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "Une erreur sur le site ? Utilisez « Signaler un changement » en bas de n’importe quelle page."
+  "Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.": "Une erreur sur le site ? Utilisez « Signaler un changement » en bas de n’importe quelle page.",
+  "Saved places, trip and lessons": "Lieux enregistrés, voyage et leçons",
+  "Phrasebook, lessons and quiz": "Guide de conversation, leçons et quiz",
+  "My Oromiyaa": "Mon Oromiyaa"
  }
 }

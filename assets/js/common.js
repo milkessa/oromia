@@ -18,7 +18,7 @@
     om: {
       'tab.home': 'Fuula duraa', 'tab.explore': 'Daawwannaa', 'tab.plan': 'Karoora',
       'nav.cities': 'Magaalota', 'nav.map': 'Kaartaa', 'nav.plan': "Karoora imalaa", 'nav.directory': 'Teessoo',
-      'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame',
+      'nav.events': 'Ayyaanota', 'nav.words': 'Jechoota', 'nav.tools': 'Meeshaalee', 'nav.saved': 'Kan kuufame', 'nav.my': 'Oromiyaa koo',
       'nav.travel': 'Geejjiba', 'nav.culture': 'Aadaa', 'nav.more': 'Dabalata', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Qubee', 'nav.ready': 'Qophii', 'nav.cominghome': 'Gara biyyaatti', 'nav.tours': 'Imala fi viidiyoo', 'nav.apps': 'Appiiwwan', 'nav.emergency': 'Lakkoofsota balaa tasaa', 'nav.music': 'Muuziqaa', 'nav.contribute': 'Gumaachi',
       'menu': 'Baafata', 'search': 'Barbaadi',
       'footer.tag': 'Oromiyaa xiqqoo: Oromiyaa guutuu bakka tokkotti.', 'footer.made': 'Jaalalaan hojjetame ❤',
@@ -27,7 +27,7 @@
     en: {
       'tab.home': 'Home', 'tab.explore': 'Explore', 'tab.plan': 'Plan',
       'nav.cities': 'Cities', 'nav.map': 'Map', 'nav.plan': 'Plan a trip', 'nav.directory': 'Directory',
-      'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved',
+      'nav.events': 'Events', 'nav.words': 'Phrasebook', 'nav.tools': 'Tools', 'nav.saved': 'Saved', 'nav.my': 'My Oromiyaa',
       'nav.travel': 'Getting around', 'nav.culture': 'Culture', 'nav.more': 'More', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Learn Qubee', 'nav.ready': 'Get ready', 'nav.cominghome': 'Coming home', 'nav.tours': 'Tours and vlogs', 'nav.apps': 'Apps to download', 'nav.emergency': 'Emergency numbers', 'nav.music': 'Music', 'nav.contribute': 'Contribute',
       'menu': 'Menu', 'search': 'Search',
       'footer.tag': 'Little Oromia: all of Oromia in one place.', 'footer.made': 'Made with jaalala ❤ (that’s love)',
@@ -36,7 +36,7 @@
     am: {
       'tab.home': 'መነሻ', 'tab.explore': 'ያስሱ', 'tab.plan': 'ዕቅድ',
       'nav.cities': 'ከተሞች', 'nav.map': 'ካርታ', 'nav.plan': 'ጉዞ ያቅዱ', 'nav.directory': 'አድራሻዎች',
-      'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ',
+      'nav.events': 'በዓላት', 'nav.words': 'ቃላት', 'nav.tools': 'መሳሪያዎች', 'nav.saved': 'የተቀመጡ', 'nav.my': 'የእኔ ኦሮሚያ',
       'nav.travel': 'መጓጓዣ', 'nav.culture': 'ባህል', 'nav.more': 'ተጨማሪ', 'nav.irreecha': 'ኢሬቻ', 'nav.qubee': 'ቁቤ', 'nav.ready': 'ዝግጅት', 'nav.cominghome': 'ወደ ሀገር ቤት', 'nav.tours': 'ጉብኝትና ቪዲዮዎች', 'nav.apps': 'መተግበሪያዎች', 'nav.emergency': 'የአደጋ ጊዜ ቁጥሮች', 'nav.music': 'ሙዚቃ', 'nav.contribute': 'ያበርክቱ',
       'menu': 'ማውጫ', 'search': 'ይፈልጉ',
       'footer.tag': 'ትንሿ ኦሮሚያ፦ መላው ኦሮሚያ በአንድ ቦታ።', 'footer.made': 'በጃለላ (በፍቅር) የተሰራ ❤',
@@ -45,7 +45,7 @@
     ar: {
       'tab.home': 'الرئيسية', 'tab.explore': 'استكشف', 'tab.plan': 'خطّط',
       'nav.cities': 'المدن', 'nav.map': 'الخريطة', 'nav.plan': 'خطّط لرحلة', 'nav.directory': 'الدليل',
-      'nav.events': 'الفعاليات', 'nav.words': 'كتاب العبارات', 'nav.tools': 'أدوات', 'nav.saved': 'المحفوظات',
+      'nav.events': 'الفعاليات', 'nav.words': 'كتاب العبارات', 'nav.tools': 'أدوات', 'nav.saved': 'المحفوظات', 'nav.my': 'أوروميا الخاصة بي',
       'nav.travel': 'التنقل', 'nav.culture': 'الثقافة', 'nav.more': 'المزيد', 'nav.irreecha': 'إريتشا', 'nav.qubee': 'تعلّم كوبي', 'nav.ready': 'استعد', 'nav.cominghome': 'العودة إلى الوطن', 'nav.tours': 'الجولات والفيديو', 'nav.apps': 'تطبيقات للتنزيل', 'nav.emergency': 'أرقام الطوارئ', 'nav.music': 'الموسيقى', 'nav.contribute': 'ساهم',
       'menu': 'القائمة', 'search': 'بحث',
       'footer.tag': 'أوروميا الصغيرة: كل أوروميا في مكان واحد.', 'footer.made': 'صُنع بـ«جالالا» ❤ (أي بالحب)',
@@ -54,7 +54,7 @@
     zh: {
       'tab.home': '首页', 'tab.explore': '探索', 'tab.plan': '规划',
       'nav.cities': '城市', 'nav.map': '地图', 'nav.plan': '规划行程', 'nav.directory': '实用名录',
-      'nav.events': '活动', 'nav.words': '常用语', 'nav.tools': '工具', 'nav.saved': '收藏',
+      'nav.events': '活动', 'nav.words': '常用语', 'nav.tools': '工具', 'nav.saved': '收藏', 'nav.my': '我的奥罗米亚',
       'nav.travel': '交通出行', 'nav.culture': '文化', 'nav.more': '更多', 'nav.irreecha': '伊雷查节', 'nav.qubee': '学习 Qubee', 'nav.ready': '出行准备', 'nav.cominghome': '回家', 'nav.tours': '旅游与视频', 'nav.apps': '必备应用', 'nav.emergency': '紧急电话', 'nav.music': '音乐', 'nav.contribute': '参与贡献',
       'menu': '菜单', 'search': '搜索',
       'footer.tag': '小奥罗米亚：整个奥罗米亚，尽在一处。', 'footer.made': '用 jaalala ❤ 制作（意思是“爱”）',
@@ -63,7 +63,7 @@
     fr: {
       'tab.home': 'Accueil', 'tab.explore': 'Explorer', 'tab.plan': 'Préparer',
       'nav.cities': 'Villes', 'nav.map': 'Carte', 'nav.plan': 'Préparer un voyage', 'nav.directory': 'Annuaire',
-      'nav.events': 'Événements', 'nav.words': 'Guide de conversation', 'nav.tools': 'Outils', 'nav.saved': 'Enregistrés',
+      'nav.events': 'Événements', 'nav.words': 'Guide de conversation', 'nav.tools': 'Outils', 'nav.saved': 'Enregistrés', 'nav.my': 'Mon Oromiyaa',
       'nav.travel': 'Se déplacer', 'nav.culture': 'Culture', 'nav.more': 'Plus', 'nav.irreecha': 'Irreecha', 'nav.qubee': 'Apprendre le Qubee', 'nav.ready': 'Se préparer', 'nav.cominghome': 'Le retour au pays', 'nav.tours': 'Circuits et vidéos', 'nav.apps': 'Applis à télécharger', 'nav.emergency': 'Numéros d’urgence', 'nav.music': 'Musique', 'nav.contribute': 'Contribuer',
       'menu': 'Menu', 'search': 'Rechercher',
       'footer.tag': 'La petite Oromia : toute l’Oromia en un seul endroit.', 'footer.made': 'Fait avec jaalala ❤ (c’est-à-dire avec amour)',
@@ -130,9 +130,9 @@
       ['ready', 'ready', 'Visa, SIM, money: the checklist'], ['cominghome', 'coming-home', 'For the diaspora coming back'], ['apps', 'apps', 'Every app to download'] ] },
     { id: 'culture', om: 'Aadaa', en: 'Culture', am: 'ባህል', ar: 'الثقافة', zh: '文化', fr: 'Culture', items: [
       ['culture', 'culture', 'Gadaa, food, dress and proverbs'], ['irreecha', 'irreecha', 'The festival of thanksgiving'],
-      ['qubee', 'qubee', 'Learn to read Afaan Oromoo'], ['words', 'words', 'Phrasebook and quiz'], ['music', 'music', 'The Oromo music player'] ] },
+      ['qubee', 'qubee', 'Learn to read Afaan Oromoo'], ['words', 'words', 'Phrasebook, lessons and quiz'], ['music', 'music', 'The Oromo music player'] ] },
     { id: 'practical', om: 'Tajaajila', en: 'Practical', am: 'አገልግሎት', ar: 'معلومات عملية', zh: '实用', fr: 'Pratique', items: [
-      ['directory', 'directory', 'Hospitals, offices, hotels, banks'], ['tools', 'tools', 'Calendar, prayer times, birr'],
+      ['directory', 'directory', 'Hospitals, offices, hotels, banks'], ['tools', 'tools', 'Calendar, prayer times, birr'], ['my', 'my', 'Saved places, trip and lessons'],
       ['emergency', 'tools#emergency', 'Police 991 · Ambulance 907'], ['contribute', 'contribute', 'Help fill the gaps'] ] }
   ];
   const PAGE_GROUP = { cities: 'explore', map: 'explore', visit: 'explore', tours: 'explore', events: 'explore', plan: 'plan', travel: 'plan', ready: 'plan', cominghome: 'plan', apps: 'plan',
