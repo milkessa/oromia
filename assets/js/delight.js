@@ -41,7 +41,7 @@
   }).catch(() => { $('proverb-day').classList.add('gone'); });
 
   /* ---------- Did you know? ---------- */
-  O.loadJSON('data/facts.json').then(d => {
+  if ($('dyk')) O.loadJSON('data/facts.json').then(d => {
     const facts = d.facts || []; if (!facts.length) return;
     let i = (dayNo + Math.floor(Math.random() * facts.length)) % facts.length;
     const show = () => {

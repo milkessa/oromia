@@ -1,0 +1,83 @@
+/* =====================================================================
+   oromiyaa.et design system (phase 3)
+   One set of tokens for every page, in light and dark. Change colours, type, spacing and shapes here only.
+   COLOUR  forest green (brand), warm ivory (ground), neutral surfaces, restrained terracotta (accent).
+           Emergency red is kept separate from the accent, for SOS and danger only.
+   TYPE    Plus Jakarta Sans, with Noto Sans Ethiopic for Ge'ez; one size scale.
+   DARK    follows the phone or computer setting (prefers-color-scheme).
+   ===================================================================== */
+:root {
+  color-scheme: light dark;
+  /* Ground and surfaces */
+  --c-bg: #FBF8F1;            /* warm ivory page */
+  --c-surface: #FFFFFF;       /* cards, inputs */
+  --c-surface-2: #F4EFE5;     /* quiet panels */
+  --c-surface-3: #ECE5D8;     /* pressed, tracks */
+  /* Text */
+  --c-text: #1B211C;
+  --c-text-soft: #3D463F;
+  --c-muted: #5A625B;
+  /* Lines */
+  --c-line: #E3DCCF;
+  --c-line-strong: #CEC5B5;
+  --c-field: #757E76;         /* input borders: 3:1 or more */
+  /* Brand: forest green */
+  --c-brand: #1F5A3D;
+  --c-brand-strong: #164530;
+  --c-brand-soft: #E4EEE6;
+  --c-on-brand: #FFFFFF;
+  /* Accent: terracotta, used sparingly (highlights, kickers, one key action per view) */
+  --c-accent: #B4532F;
+  --c-accent-text: #9A4325;
+  --c-accent-soft: #F7E6DD;
+  /* Meaning */
+  --c-danger: #B3261E;
+  --c-danger-soft: #FBE3E0;
+  --c-ok: #0B5D3B;  --c-ok-soft: #DDF0E4;
+  --c-info: #1D4F9C; --c-info-soft: #E3ECF8;
+  --c-warn: #7A4A00; --c-warn-soft: #FBEBD2;
+  --c-focus: #1D4FD7;
+  /* Inverse: deep forest panels with light text (city hero, place photo frame) */
+  --c-inverse: #1B3326; --c-inverse-2: #14261D; --c-on-inverse: #FFFFFF; --c-accent-on-inverse: #F2AE90;
+  --c-shadow: 27, 33, 28;
+
+  /* Type */
+  --font: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 12.5px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px; --fs-lg: 20px; --fs-xl: 24px;
+  --fs-2xl: clamp(26px, 3.6vw, 32px); --fs-3xl: clamp(30px, 5vw, 42px); --fs-4xl: clamp(36px, 6.4vw, 58px);
+  --lh: 1.6; --lh-tight: 1.15;
+  /* Space (4px steps) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  /* Shape */
+  --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(var(--c-shadow), .06);
+  --shadow-md: 0 1px 2px rgba(var(--c-shadow), .05), 0 8px 24px -14px rgba(var(--c-shadow), .22);
+  --shadow-lg: 0 2px 6px rgba(var(--c-shadow), .06), 0 24px 48px -24px rgba(var(--c-shadow), .32);
+  --max: 1200px; --appbar: 64px; --tabbar: 64px; --tap: 44px;
+
+  /* Older names used across the stylesheet, all pointed at the tokens above */
+  --bg: var(--c-bg); --surface: var(--c-surface); --surface-2: var(--c-surface-2); --paper: var(--c-surface-2); --tint: var(--c-brand-soft); --cowrie: var(--c-surface-2);
+  --ink: var(--c-text); --text: var(--c-text); --text-soft: var(--c-text-soft); --muted: var(--c-muted);
+  --line: var(--c-line); --line-2: var(--c-line-strong); --field-border: var(--c-field);
+  --green-700: var(--c-brand-strong); --green-600: var(--c-brand); --green-100: var(--c-brand-soft);
+  --green: var(--c-brand); --green-2: var(--c-brand); --green-glow: var(--c-brand); --forest: var(--c-brand); --forest-2: var(--c-brand);
+  --red: var(--c-brand); --red-dark: var(--c-brand-strong); --red-glow: var(--c-brand); --oxblood: var(--c-brand-strong); --oxblood-2: var(--c-brand);
+  --sun: var(--c-accent); --sun-text: var(--c-accent-text); --ochre: var(--c-accent); --ochre-deep: var(--c-accent-text);
+  --gold: var(--c-accent); --gold-soft: var(--c-accent-soft); --gold-text: var(--c-accent-text);
+  --danger: var(--c-danger); --blue: var(--c-info); --sky: var(--c-info); --orange: var(--c-accent); --accent: var(--c-brand); --accent-bg: var(--c-brand-soft);
+  --r-legacy: var(--r); --radius: var(--r); --shadow: var(--shadow-md);
+  --font-display: var(--font); --font-body: var(--font); --beads: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #101512; --c-surface: #171E19; --c-surface-2: #1E2620; --c-surface-3: #27302A;
+    --c-text: #ECEAE3; --c-text-soft: #CDCAC0; --c-muted: #A2A79F;
+    --c-line: #2B352E; --c-line-strong: #3C4840; --c-field: #8C968E;
+    --c-brand: #86C9A0; --c-brand-strong: #A9DDBC; --c-brand-soft: #1C3126; --c-on-brand: #0D140F;
+    --c-accent: #E99472; --c-accent-text: #F0A98C; --c-accent-soft: #3A2419;
+    --c-danger: #F28B82; --c-danger-soft: #3B1C19;
+    --c-ok: #8FD3A9; --c-ok-soft: #173023; --c-info: #9DBDF2; --c-info-soft: #1A2638; --c-warn: #F2C27A; --c-warn-soft: #33270F;
+    --c-inverse: #1C2B22; --c-inverse-2: #16221B; --c-on-inverse: #F1EFE8; --c-accent-on-inverse: #F2AE90;
+    --c-focus: #8AB4FF; --c-shadow: 0, 0, 0;
+  }
+}

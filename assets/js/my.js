@@ -191,8 +191,19 @@
           el('span', { class: 'pack-btns' }, [btn, st ? el('button', { class: 'btn btn-line', type: 'button', 'aria-label': 'Remove ' + p.title + ' from this phone', onclick: () => removePack(p) }, ['Remove']) : null].filter(Boolean))
         ]);
       })),
-      el('p', { class: 'note', text: 'Saved copies update themselves whenever you open those pages online. Maps need signal.' })
+      el('p', { class: 'note', text: 'Saved copies update themselves whenever you open those pages online. Maps need signal.' }),
+      installLine()
     ]);
+  }
+
+  /* ---------- Add to home screen (moved here from the home page) ---------- */
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; draw(); });
+  function installLine() {
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (standalone) return el('p', { class: 'note', text: O.tf('Installed on this phone.') });
+    if (deferredInstall) return el('button', { class: 'btn btn-line', type: 'button', onclick: async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; draw(); } }, [O.tf('Add to home screen')]);
+    return el('p', { class: 'note', text: /iPhone|iPad|iPod/.test(navigator.userAgent) ? O.tf('On iPhone: tap Share in Safari, then “Add to Home Screen”.') : O.tf('To keep it like an app: open your browser menu and choose “Install app” or “Add to Home screen”.') });
   }
 
   function draw() {

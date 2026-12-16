@@ -122,7 +122,7 @@
     const others = quiz.all.filter(x => x !== q).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
     const opts = quiz.optsFor === quiz.i ? quiz.opts : (quiz.opts = [q, ...others].map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), quiz.optsFor = quiz.i, quiz.opts);
     return el('div', { class: 'quiz' }, [
-      el('p', { class: 'note', style: { color: '#6B6A60', margin: 0 }, text: 'Question ' + (quiz.i + 1) + ' of ' + quiz.qs.length + ' · score ' + quiz.score }),
+      el('p', { class: 'note', style: { color: 'var(--c-muted)', margin: 0 }, text: 'Question ' + (quiz.i + 1) + ' of ' + quiz.qs.length + ' · score ' + quiz.score }),
       el('p', { class: 'q', tabindex: '-1', lang: 'om', text: q.om }),
       el('p', { style: { margin: '0 0 12px', fontWeight: 600 }, text: 'What does it mean?' }),
       el('div', { class: 'opts' }, opts.map(o => {

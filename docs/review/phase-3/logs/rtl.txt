@@ -1,0 +1,5 @@
+ar-my ['rtl', 0, '']
+ar-trust ['rtl', 0, '']
+ar-search ['rtl', 0, 'مدينة أو مكان أو «مستشفيات في جيما»']
+ar-lessons ['rtl', 0, '']
+ar-tasks ['rtl', 0, '']

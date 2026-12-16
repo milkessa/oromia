@@ -5,13 +5,14 @@
  * - Pages and data: network first, saved copy when offline. Images and libraries: saved copy first.
  * - A data or script file that cannot be fetched fails as an error, never as the home page.
  * Bump VERSION whenever you change a file listed in CORE, so visitors get the new copy. */
-const VERSION = 'oromia-v68';
+const VERSION = 'oromia-v69';
 const PACKS = 'oromia-packs';
 const CORE = [
   './', 'tools', 'directory', 'offline.html',
   'assets/css/app.css', 'assets/js/common.js', 'assets/js/tools.js', 'assets/js/praytimes.js', 'assets/js/directory.js',
+  'assets/js/home.js', 'assets/js/delight.js', 'assets/img/odaa-tree.svg',
   'assets/img/favicon.png', 'assets/img/odaa-mark.png', 'manifest.webmanifest',
-  'data/directory.json', 'data/cities.json', 'data/emergency.json'
+  'data/directory.json', 'data/cities.json', 'data/emergency.json', 'data/phrases.json', 'data/proverbs.json', 'data/events.json'
 ];
 
 self.addEventListener('install', event => {
