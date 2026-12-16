@@ -1,5 +1,5 @@
 {
-  "_howto": "One entry per address. Set 'checked' to the date (YYYY-MM-DD) an editor confirmed it by phone or visit; leave it empty until then. Leave phone or address empty rather than guessing. Entries with an empty 'checked' are listed by name only: confirm the address, phone and website before filling them in.",
+  "_howto": "One entry per address. Leave phone or address empty rather than guessing. Status shown to visitors: 'Verified' only when 'verified_how' says how an editor confirmed it (for example 'Phoned 2027-01-10, reception confirmed') and 'checked' has that date; 'Source available' when 'source' or 'web' links to where the details were found; otherwise 'Awaiting verification'. Use 'note' for anything a visitor should know, such as sources that disagree.",
   "categories": {
     "emergency": {
       "en": "Emergency",
@@ -58,7 +58,10 @@
       "address": "National emergency line",
       "phone": "991",
       "web": "",
-      "checked": "2026-12-05"
+      "checked": "",
+      "source": "https://www.smartraveller.gov.au/destinations/africa/ethiopia",
+      "verified_how": "",
+      "note": "Some foreign-government travel pages list 911 instead. We are confirming which line answers."
     },
     {
       "cat": "emergency",
@@ -67,7 +70,10 @@
       "address": "National emergency line",
       "phone": "907",
       "web": "",
-      "checked": "2026-12-05"
+      "checked": "",
+      "source": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help",
+      "verified_how": "",
+      "note": "Listed as the Addis Ababa ambulance line (Ethiopian Red Cross)."
     },
     {
       "cat": "emergency",
@@ -76,7 +82,10 @@
       "address": "Customer support line, free from a Safaricom line",
       "phone": "733",
       "web": "https://m-pesa.safaricom.et/contact-us",
-      "checked": "2026-12-07"
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "emergency",
@@ -85,7 +94,10 @@
       "address": "",
       "phone": "939",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "https://mzv.gov.cz/jnp/cz/encyklopedie_statu/afrika/etiopie/cestovani/health_care.html",
+      "verified_how": "",
+      "note": "Australia’s travel advice lists 991 for fire instead. We are confirming."
     },
     {
       "cat": "emergency",
@@ -94,7 +106,10 @@
       "address": "",
       "phone": "945",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "emergency",
@@ -103,7 +118,10 @@
       "address": "Lost or blocked SIM, network problems",
       "phone": "994",
       "web": "https://www.ethiotelecom.et",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "emergency",
@@ -112,7 +130,10 @@
       "address": "Lost or blocked SIM, network problems",
       "phone": "700",
       "web": "https://www.safaricom.et",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -121,7 +142,10 @@
       "address": "Bole, Noah Plaza, 7th floor",
       "phone": "+251 11 668 6479",
       "web": "https://visitoromia.org/",
-      "checked": "2026-12-05"
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -130,7 +154,10 @@
       "address": "",
       "phone": "",
       "web": "https://oromia.gov.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -139,7 +166,10 @@
       "address": "",
       "phone": "",
       "web": "https://investinoromia.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -148,7 +178,10 @@
       "address": "Gotera Interchange, Kirkos",
       "phone": "8133",
       "web": "https://ics.gov.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -157,7 +190,10 @@
       "address": "Churchill Road",
       "phone": "",
       "web": "https://www.ethiotelecom.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -166,7 +202,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -175,7 +214,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -184,7 +226,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -193,7 +238,10 @@
       "address": "",
       "phone": "+251 471 111 327",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -202,7 +250,10 @@
       "address": "Bole, near the airport",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -211,7 +262,10 @@
       "address": "Meskel Square",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -220,7 +274,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -229,7 +286,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -238,7 +298,10 @@
       "address": "At the hot springs",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -247,7 +310,10 @@
       "address": "On the crater rim",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "hotel",
@@ -256,7 +322,10 @@
       "address": "Harenna forest",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -265,7 +334,10 @@
       "address": "Bole",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -274,7 +346,10 @@
       "address": "Lebu",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -283,7 +358,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -292,7 +370,10 @@
       "address": "Africa Avenue, Bole Road",
       "phone": "+251 115 183 880",
       "web": "https://oromiabank.com/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -301,7 +382,10 @@
       "address": "Africa Avenue, Bole, near the Rwanda Embassy",
       "phone": "+251 115 150 229",
       "web": "https://coopbankoromia.com.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -310,7 +394,10 @@
       "address": "Sidist Kilo main campus",
       "phone": "",
       "web": "https://www.aau.edu.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -319,7 +406,10 @@
       "address": "Kebele 14",
       "phone": "+251 221 110 400",
       "web": "https://www.astu.edu.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -328,7 +418,10 @@
       "address": "",
       "phone": "+251 471 112 202",
       "web": "https://www.ju.edu.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -337,7 +430,10 @@
       "address": "",
       "phone": "+251 255 530 319",
       "web": "https://www.haramaya.edu.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -346,7 +442,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -355,7 +454,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -364,7 +466,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -373,7 +478,10 @@
       "address": "",
       "phone": "+251 222 380 252",
       "web": "https://arsiun.edu.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -382,7 +490,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -391,7 +502,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -400,7 +514,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -409,7 +526,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "edu",
@@ -418,7 +538,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -427,7 +550,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -436,7 +562,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -445,7 +574,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -454,7 +586,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -463,7 +598,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -472,7 +610,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -481,7 +622,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "health",
@@ -490,7 +634,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -499,7 +646,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -508,7 +658,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "gov",
@@ -517,7 +670,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -526,7 +682,10 @@
       "address": "Bole",
       "phone": "+251 116 179 900",
       "web": "https://www.ethiopianairlines.com/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -535,7 +694,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -544,7 +706,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "travel",
@@ -553,7 +718,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -562,7 +730,10 @@
       "address": "",
       "phone": "",
       "web": "https://www.combanketh.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -571,7 +742,10 @@
       "address": "Sudan Street",
       "phone": "+251 115 517 430",
       "web": "https://nbe.gov.et/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -580,7 +754,10 @@
       "address": "Awash Towers, Ras Abebe Aregay Street",
       "phone": "+251 115 571 254",
       "web": "https://awashbank.com/",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "bank",
@@ -589,7 +766,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "culture",
@@ -598,7 +778,10 @@
       "address": "Near Addis Ababa Stadium",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "culture",
@@ -607,7 +790,10 @@
       "address": "Arat Kilo area",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "culture",
@@ -616,7 +802,10 @@
       "address": "Jiren hill",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     },
     {
       "cat": "culture",
@@ -625,7 +814,10 @@
       "address": "",
       "phone": "",
       "web": "",
-      "checked": ""
+      "checked": "",
+      "source": "",
+      "verified_how": "",
+      "note": ""
     }
   ]
 }

@@ -37,9 +37,12 @@ collections:
               - { label: "Name", name: name, widget: string }
               - { label: "City", name: city, widget: string, required: false }
               - { label: "Address", name: address, widget: string, required: false, hint: "Leave empty rather than guess." }
-              - { label: "Phone", name: phone, widget: string, required: false, hint: "Only numbers confirmed by phone or visit." }
+              - { label: "Phone", name: phone, widget: string, required: false, hint: "Only a number you found on an official source or confirmed by phone. Never guess." }
               - { label: "Website", name: web, widget: string, required: false }
-              - &checked { label: "Last checked (YYYY-MM-DD)", name: checked, widget: string, required: false }
+              - { label: "Source link", name: source, widget: string, required: false, hint: "Where the details were found (an official page)." }
+              - { label: "How it was verified", name: verified_how, widget: string, required: false, hint: "e.g. Phoned 2027-01-10, reception confirmed. Only then does the entry show as Verified." }
+              - &checked { label: "Date verified (YYYY-MM-DD)", name: checked, widget: string, required: false }
+              - { label: "Note for visitors", name: note, widget: string, required: false, hint: "e.g. sources disagree on this number." }
           - label: "Category names"
             name: categories
             widget: object

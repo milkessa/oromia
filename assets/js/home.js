@@ -49,7 +49,9 @@
   }
 
   function makeLeaves() {
-    if (reduceMotion) return;
+    // No drifting leaves for reduced motion, data saver, or phones with very little memory.
+    const c = navigator.connection;
+    if (reduceMotion || (c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
     const box = document.getElementById('leaves');
     const spots = [[18, 30], [36, 14], [56, 16], [74, 26], [28, 38], [62, 36], [46, 30], [84, 34]];
     box.replaceChildren(...spots.map(([x, y], i) => el('span', {
@@ -322,11 +324,13 @@
         return [card, wx, c];
       });
       document.getElementById('home-cities').replaceChildren(...strip.map(x => x[0]));
-      [[null, capWx, cap], ...strip].forEach(([, node, c]) => O.weather(c.lat, c.lon).then(w => {
-        const d = O.describeWeather(w.current.weather_code);
+      // Weather only once the strip is about to be seen, in one request for all cities.
+      const all = [[null, capWx, cap], ...strip];
+      O.whenNear(document.getElementById('home-cities'), () => O.weatherMany(all.map(x => x[2])).then(list => list.forEach((w, i) => {
+        const node = all[i][1], d = O.describeWeather(w.current.weather_code);
         node.classList.remove('loading');
         node.innerHTML = d.svg(20) + ' ' + Math.round(w.current.temperature_2m) + '°';
-      }).catch(() => { node.textContent = ''; }));
+      })).catch(() => all.forEach(x => { x[1].textContent = ''; x[1].classList.remove('loading'); })));
     } catch (e) { /* the section simply stays empty */ }
   }
 

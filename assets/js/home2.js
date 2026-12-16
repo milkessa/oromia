@@ -488,7 +488,12 @@
 
   /* ------------------------------------------------------------ start */
   document.addEventListener('DOMContentLoaded', async () => {
-    heroLive(); heroSearch(); essentials(); drawInstall(); tripSection();
+    heroLive(); heroSearch(); essentials(); drawInstall();
+    O.whenNear($('trip'), tripSection);
+    // The moods, videos and play sections sit below the fold: load their data only when the visitor scrolls near.
+    O.whenNear($('moods') || $('watch'), loadBelow);
+  });
+  async function loadBelow() {
     let apps = [];
     try {
       const [p, c, v, o, s, a] = await Promise.all([
@@ -501,6 +506,6 @@
     buildIndex(apps); suggest();
     if ($('mood-tabs')) { drawTabs(); drawStage(); $('surprise').addEventListener('click', surprise); }
     glance(); watch(); playSection();
-    O.onLang(() => { drawTabs(); });
-  });
+    O.onLang(() => { if ($('mood-tabs')) drawTabs(); });
+  }
 })();

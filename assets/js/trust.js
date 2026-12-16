@@ -1,71 +1,73 @@
-/* How we check our information: counted live from the site's own data files,
-   with the open tasks anyone can help with. */
+/* How we check our information: three statuses, and where each part of the site stands today,
+   counted live from the data files. Open tasks live on the Contribute page, not here. */
 (function () {
   const O = window.Oromia;
   const { el, loadJSON } = O;
 
-  const stat = (n, label) => el('div', { class: 'trust-stat' }, [el('strong', { text: n }), el('span', { text: label })]);
-  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '0%';
+  const LANGS = [['om', 'Afaan Oromoo'], ['am', 'Amharic'], ['ar', 'Arabic'], ['zh', 'Chinese'], ['fr', 'French']];
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-  function todo(title, sub, href, action) {
-    return el('li', {}, [el('span', {}, [el('strong', { text: title }), sub ? el('small', { text: sub }) : null]), el('a', { class: 'btn btn-line', href, text: action })]);
+  // One row: a label, a three-part bar, and the numbers in words (the bar is decoration; the words carry it).
+  function bar(label, v, s, a) {
+    const total = v + s + a;
+    return el('div', { class: 'tr-row' }, [
+      el('p', { class: 'tr-label' }, [el('strong', { text: label }), el('span', { text: total + ' in total' })]),
+      el('div', { class: 'tr-bar', 'aria-hidden': 'true' }, [
+        el('span', { class: 'ok', style: { width: pct(v, total) + '%' } }), el('span', { class: 'src', style: { width: pct(s, total) + '%' } }), el('span', { class: 'tbc', style: { width: pct(a, total) + '%' } })
+      ]),
+      el('p', { class: 'tr-nums' }, [v + ' verified · ' + s + ' with a source · ' + a + ' awaiting verification'])
+    ]);
   }
 
   async function draw() {
     const box = document.getElementById('trust-body');
-    let dr, pl, ph, ev, tr;
+    let dr, pl, ph, langs;
     try {
-      [dr, pl, ph, ev, tr] = await Promise.all(['directory', 'places', 'phrases', 'events', 'translations'].map(f => loadJSON('data/' + f + '.json')));
+      [dr, pl, ph] = await Promise.all(['directory', 'places', 'phrases'].map(f => loadJSON('data/' + f + '.json')));
+      langs = await Promise.all(LANGS.map(([l]) => loadJSON('data/i18n/' + l + '.json').then(d => Object.keys(d).filter(k => k !== '_howto').length).catch(() => null)));
     } catch (e) {
       box.replaceChildren(el('p', { class: 'empty', text: 'The figures could not load. ' + e.message }));
       return;
     }
     const entries = dr.entries;
-    const withPhone = entries.filter(e => e.phone);
-    const confirmed = entries.filter(e => e.checked);
-    const fromSite = withPhone.filter(e => !e.checked && e.web);
-    const missing = entries.filter(e => !e.phone);
+    const dV = entries.filter(e => e.verified_how && e.checked).length;
+    const dS = entries.filter(e => !(e.verified_how && e.checked) && (e.source || e.web)).length;
+    const dA = entries.length - dV - dS;
+    const noPhone = entries.filter(e => !e.phone).length;
     const places = pl.places;
-    const placeSrc = places.filter(p => (p.sources && p.sources.length) || p.source);
-    const noFee = places.filter(p => !p.fee);
+    const pS = places.filter(p => (p.sources && p.sources.length) || p.source).length;
     const items = ph.groups.flatMap(g => g.items);
-    const checkedPh = items.filter(p => p.checked);
-    const voiced = items.filter(p => p.audio);
-    const langs = Object.keys(tr).filter(k => !k.startsWith('_'));
-    const lines = langs.length ? Object.keys(tr[langs[0]] || {}).length : 0;
+    const phV = items.filter(p => p.checked).length;
+    const voiced = items.filter(p => p.audio).length;
 
     box.replaceChildren(
-      el('h2', { class: 'section-title', style: { fontSize: '28px' }, text: 'What the labels mean' }),
+      el('h2', { class: 'section-title trust-h', text: 'Three statuses' }),
       el('ul', { class: 'trust-key' }, [
-        el('li', {}, [el('span', { class: 'tbadge ok', text: 'Confirmed' }), el('span', { text: 'An editor called or visited, and the date is shown on the entry.' })]),
-        el('li', {}, [el('span', { class: 'tbadge src', text: 'From an official source' }), el('span', { text: 'Copied from the organisation’s own website or a public authority, with the link. Not yet confirmed by phone.' })]),
-        el('li', {}, [el('span', { class: 'tbadge tbc', text: 'To be confirmed' }), el('span', { text: 'We don’t have it yet, or haven’t been able to check it. We never guess a number, a price or an address.' })])
+        el('li', {}, [el('span', { class: 'tbadge ok', text: 'Verified' }), el('span', { text: 'An editor confirmed it, and the entry says how and when (for example: phoned on a given date).' })]),
+        el('li', {}, [el('span', { class: 'tbadge src', text: 'Source available' }), el('span', { text: 'It comes from a page you can open, such as the organisation’s own website or a government travel page. Not yet confirmed by our editors.' })]),
+        el('li', {}, [el('span', { class: 'tbadge tbc', text: 'Awaiting verification' }), el('span', { text: 'We have no confirmation or source yet. We never guess a number, a price or an address: if we don’t know, it says so.' })])
       ]),
 
-      el('h2', { class: 'section-title', style: { fontSize: '28px' }, text: 'Where things stand today' }),
-      el('div', { class: 'trust-stats' }, [
-        stat(withPhone.length + ' of ' + entries.length, 'directory entries with a phone number (' + pct(withPhone.length, entries.length) + ')'),
-        stat(String(confirmed.length), 'confirmed by an editor, with a date'),
-        stat(String(fromSite.length), 'with the organisation’s official website, not yet confirmed by phone'),
-        stat(placeSrc.length + ' of ' + places.length, 'place guides that list their sources'),
-        stat(checkedPh.length + ' of ' + items.length, 'phrases checked by a native speaker'),
-        stat(voiced.length + ' of ' + items.length, 'phrases with a native speaker’s recording'),
-        stat(String(langs.length + 1), 'languages, with ' + lines.toLocaleString('en-US') + ' translated lines each, still drafts awaiting native review'),
-        stat(String(ev.fixed.length + ev.dated.length), 'holidays and events, dates worked out from the calendars')
+      el('h2', { class: 'section-title trust-h', text: 'Where things stand' }),
+      bar('Directory entries', dV, dS, dA),
+      el('p', { class: 'note', text: noPhone + ' of ' + entries.length + ' entries have no phone number yet. Where sources disagree, the entry says so.' }),
+      bar('Place guides', 0, pS, places.length - pS),
+      bar('Phrases (native-speaker check)', phV, 0, items.length - phV),
+      el('p', { class: 'note', text: voiced + ' of ' + items.length + ' phrases have a recording by a native speaker.' }),
+
+      el('h2', { class: 'section-title trust-h', text: 'Translations' }),
+      el('p', { class: 'lede-sm', text: 'Every language other than English is a draft. None has been signed off by a native speaker yet, and text without a translation stays in English.' }),
+      el('table', { class: 'trust-table' }, [
+        el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: 'Language' }), el('th', { scope: 'col', text: 'Lines translated' }), el('th', { scope: 'col', text: 'Native review' })])]),
+        el('tbody', {}, LANGS.map(([l, name], i) => el('tr', {}, [el('th', { scope: 'row', text: name }), el('td', { text: langs[i] == null ? 'Could not load' : langs[i].toLocaleString('en-US') }), el('td', { text: 'Not yet' })])))
       ]),
 
-      el('h2', { class: 'section-title', style: { fontSize: '28px' }, text: 'Help us check' }),
-      el('p', { class: 'lede-sm', text: 'Each fix goes to the editors first. Tick “Collect points” on the form to earn points toward birr.' }),
-      el('h3', { text: 'Phone numbers we still need' }),
-      el('ul', { class: 'todo-list' }, missing.slice(0, 12).map(e => todo(e.name, e.city, O.tellHref({ type: 'address', item: e.name, missing: 'phone number', page: 'trust' }), 'I know it'))),
-      missing.length > 12 ? el('p', { class: 'note' }, [(missing.length - 12) + ' more in the ', el('a', { href: 'directory', text: 'directory' }), '.']) : null,
-      el('h3', { text: 'Numbers to confirm by phone' }),
-      el('ul', { class: 'todo-list' }, fromSite.slice(0, 8).map(e => todo(e.name, e.phone + ' · official website listed', O.tellHref({ type: 'address', item: e.name + ' ' + e.phone, missing: 'confirmed by calling', page: 'trust' }), 'I called it'))),
-      el('h3', { text: 'Phrases waiting for a native speaker' }),
-      el('ul', { class: 'todo-list' }, items.filter(p => !p.checked).slice(0, 8).map(p => todo(p.om, p.en, O.tellHref({ type: 'translation', item: p.om + ' = ' + p.en, missing: 'native speaker check', page: 'trust' }), 'Check it'))),
-      noFee.length ? el('h3', { text: 'Entry fees we don’t know yet' }) : null,
-      noFee.length ? el('ul', { class: 'todo-list' }, noFee.slice(0, 8).map(p => todo(p.name, p.type || '', O.tellHref({ type: 'place', item: p.name, missing: 'entry fee', page: 'trust' }), 'I know it'))) : null,
-      el('p', { class: 'note', style: { marginTop: '28px' }, text: 'Spotted something wrong anywhere on the site? Use “Report a change” at the bottom of any page.' })
+      el('div', { class: 'trust-help' }, [
+        el('h2', { text: 'Can you help close a gap?' }),
+        el('p', { text: 'The open tasks (missing numbers, numbers to confirm by phone, phrases to check) are on the Contribute page.' }),
+        el('p', { class: 'note', text: 'Points for accepted contributions are recorded now, but turning them into birr is not open yet. We will announce when it starts.' }),
+        el('a', { class: 'btn btn-red', href: 'contribute#tasks', text: 'See open tasks' })
+      ])
     );
   }
 

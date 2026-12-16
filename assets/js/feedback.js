@@ -1,7 +1,7 @@
 /* Visitor feedback for the first weeks (settings: data/feedback.json).
- * 1. A thin "beta" bar under the header with a link to give feedback. Dismissible, stays dismissed.
- * 2. After a visitor's second page or ~40 seconds, a small card in the corner: three one-tap answers,
- *    then an optional comment. Asked once per visitor; never covers the page or takes focus.
+ * 1. A quiet "Beta · Send feedback" button in the footer of every page (no bar, no pop-ups).
+ * 2. That button opens a small card: three one-tap answers, then an optional comment. It only ever opens
+ *    when someone asks for it, and focus goes back to the button when it closes.
  * 3. The guides' "Was this useful?" votes are sent too.
  * Answers go to a Google Form (recorded in the background) or a Tally form (opened, pre-filled).
  * Nothing shows until a destination is set, and everything switches off after the end date. */
@@ -45,8 +45,9 @@
     window.addEventListener('oromia:helpful', e => { if (google) send({ kind: 'guide', rating: e.detail.vote === 'yes' ? 'Helpful' : 'Not helpful', page: e.detail.page }); });
 
     /* ---------- 2. The one-tap card ---------- */
-    const card = el('section', { class: 'fb-card', 'aria-label': 'Feedback', hidden: true });
-    const close = remember => { card.classList.remove('in'); setTimeout(() => { card.hidden = true; }, 200); if (remember) store.set('oromia.fb.asked', true); };
+    const card = el('section', { class: 'fb-card', role: 'dialog', 'aria-label': 'Send feedback', hidden: true });
+    let opener = null;
+    const close = remember => { card.classList.remove('in'); setTimeout(() => { card.hidden = true; }, 200); if (remember) store.set('oromia.fb.asked', true); if (opener) opener.focus(); };
     const drawThanks = text => card.replaceChildren(el('p', { class: 'fb-q', text }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close(true) }));
     const drawComment = rating => {
       const box = el('textarea', { class: 'fb-text', rows: '3', placeholder: 'What should we fix or add? (optional)', 'aria-label': 'What should we fix or add?' });
@@ -75,29 +76,21 @@
         el('p', { class: 'fb-note', text: 'Anonymous. Takes one tap.' })
       );
     };
-    const open = mode => {
+    const open = (mode, from) => {
+      opener = from || null;
       if (!card.isConnected) document.body.append(card);
       if (mode === 'comment' && google) drawComment(''); else if (mode === 'comment') { send({ kind: 'bar' }); return; } else drawAsk();
       card.hidden = false; requestAnimationFrame(() => card.classList.add('in'));
+      if (mode !== 'comment') { const first = card.querySelector('.fb-face'); if (first) first.focus(); }
     };
     card.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
 
-    if (!store.get('oromia.fb.asked', false)) {
-      const pages = store.get('oromia.fb.pages', 0) + 1; store.set('oromia.fb.pages', pages);
-      const ready = () => { if (!store.get('oromia.fb.asked', false) && card.hidden !== false) open('ask'); };
-      if (pages >= (cfg.ask_after_pages || 2)) setTimeout(ready, 4000);
-      else setTimeout(ready, (cfg.ask_after_seconds || 40) * 1000);
-    }
-
-    /* ---------- 1. The beta bar ---------- */
-    if (!store.get('oromia.fb.bar', false)) {
-      const header = document.querySelector('.site-header');
-      const bar = el('div', { class: 'beta-bar', role: 'region', 'aria-label': 'Beta notice' }, [el('div', { class: 'wrap beta-row' }, [
-        el('span', { class: 'beta-tag', text: 'Beta' }),
-        el('p', {}, [siteName() + ' is new. ', el('button', { class: 'beta-link', type: 'button', text: 'Tell us what you think', onclick: () => open('comment') })]),
-        el('button', { class: 'beta-x', type: 'button', 'aria-label': 'Hide this notice', text: '×', onclick: () => { store.set('oromia.fb.bar', true); bar.remove(); } })
-      ])]);
-      if (header) header.after(bar);
+    /* ---------- 1. The footer button ---------- */
+    const base = document.querySelector('.foot-base');
+    if (base && !base.querySelector('.fb-open')) {
+      const btn = el('button', { class: 'fb-open', type: 'button' }, [el('span', { class: 'beta-tag', text: 'Beta' }), ' Send feedback']);
+      btn.addEventListener('click', () => open('ask', btn));
+      base.prepend(btn);
     }
   }).catch(() => {});
 })();

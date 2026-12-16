@@ -113,10 +113,19 @@
     return node;
   }
 
-  async function loadJSON(path) {
-    const res = await fetch(path, { cache: 'no-cache' });
-    if (!res.ok) throw new Error('Could not load ' + path + ' (' + res.status + ')');
-    return res.json();
+  /* Data files. A failed or garbled file gives one plain message; the details go to the console. */
+  // Each file is fetched once per page, however many parts of the page ask for it.
+  const jsonCache = new Map();
+  function loadJSON(path) {
+    if (!jsonCache.has(path)) jsonCache.set(path, fetchJSON(path).catch(e => { jsonCache.delete(path); throw e; }));
+    return jsonCache.get(path).then(d => (d && typeof d === 'object') ? structuredCloneSafe(d) : d);
+  }
+  const structuredCloneSafe = d => (typeof structuredClone === 'function' ? structuredClone(d) : JSON.parse(JSON.stringify(d)));
+  async function fetchJSON(path) {
+    let res;
+    try { res = await fetch(path, { cache: 'no-cache' }); } catch (e) { console.warn(path, e); throw new Error(navigator.onLine === false ? 'You seem to be offline, and this part was not saved on your phone yet.' : 'Check your connection and try again.'); }
+    if (!res.ok) { console.warn(path, res.status); throw new Error('Check your connection and try again.'); }
+    try { return await res.json(); } catch (e) { console.warn(path, e); throw new Error('Please reload the page.'); }
   }
 
   /* ---------- Header and footer ---------- */
@@ -256,12 +265,78 @@
     }).catch(() => {});
   }
 
+  /* Text built in code ("3 results", "In Jimma"): look up a template in the chosen language's file and fill it.
+     tf('{n} results', { n: 3 }) gives "3 results" in English, or the draft translation when there is one. */
+  function tf(key, vars) {
+    const tpl = (lang !== 'en' && TR[lang] && TR[lang][key]) || key;
+    return tpl.replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
+  }
+
+  /* ---------- Confirm before something can't be undone ----------
+   * A real modal dialog: focus moves into it, Escape cancels, focus returns to where it was. Resolves true or false. */
+  function confirmDialog(message, okLabel, detail) {
+    return new Promise(resolve => {
+      const back = document.activeElement;
+      const done = v => { dlg.close(); dlg.remove(); if (back && back.focus) back.focus(); resolve(v); };
+      const ok = el('button', { class: 'btn btn-red', type: 'button', onclick: () => done(true) }, [okLabel || 'Yes']);
+      const cancel = el('button', { class: 'btn btn-line', type: 'button', onclick: () => done(false) }, ['Cancel']);
+      const dlg = el('dialog', { class: 'confirm-dlg', 'aria-labelledby': 'confirm-h', 'aria-describedby': detail ? 'confirm-p' : null }, [
+        el('h2', { id: 'confirm-h', text: message }),
+        detail ? el('p', { id: 'confirm-p', text: detail }) : null,
+        el('div', { class: 'confirm-row' }, [cancel, ok])
+      ]);
+      dlg.addEventListener('cancel', e => { e.preventDefault(); done(false); });
+      document.body.append(dlg);
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      cancel.focus();
+    });
+  }
+
+  /* ---------- Tabs ----------
+   * Every [role=tablist] on the site behaves the same: one tab in the Tab order (the selected one), arrow keys move
+   * between tabs (reversed in Arabic), Home and End jump, and moving selects. A tablist with data-panel="id"
+   * labels that element as the tab panel. */
+  function syncTabs() {
+    document.querySelectorAll('[role="tablist"]').forEach(list => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      if (!tabs.length) return;
+      const sel = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      tabs.forEach(t => { t.tabIndex = t === sel ? 0 : -1; if (!t.id) t.id = 'tab-' + Math.random().toString(36).slice(2, 8); });
+      const panel = list.dataset.panel && document.getElementById(list.dataset.panel);
+      if (panel) { panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', sel.id); tabs.forEach(t => t.setAttribute('aria-controls', panel.id)); }
+      list.querySelectorAll('li').forEach(li => li.setAttribute('role', 'presentation'));
+    });
+  }
+  let tabTimer = 0;
+  new MutationObserver(() => { cancelAnimationFrame(tabTimer); tabTimer = requestAnimationFrame(syncTabs); })
+    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  document.addEventListener('keydown', e => {
+    const tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (!tab) return;
+    const list = tab.closest('[role="tablist"]');
+    const tabs = [...list.querySelectorAll('[role="tab"]')].filter(t => !t.disabled);
+    const rtl = getComputedStyle(list).direction === 'rtl';
+    const i = tabs.indexOf(tab);
+    let next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + (rtl && e.key === 'ArrowRight' ? -1 : 1) + tabs.length) % tabs.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i + (rtl && e.key === 'ArrowLeft' ? 1 : -1) + tabs.length) % tabs.length];
+    else if (e.key === 'Home') next = tabs[0];
+    else if (e.key === 'End') next = tabs[tabs.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    const label = next.textContent;
+    next.click();
+    // The click may redraw the tabs; focus whichever tab now carries that label.
+    requestAnimationFrame(() => { const again = [...list.querySelectorAll('[role="tab"]')].find(t => t.textContent === label) || next; again.focus(); });
+  });
+
   /* ---------- Search palette (Ctrl/⌘ K or /) ----------
-   * The palette code and the fuzzy matcher load only when someone opens it. */
+   * The palette code and the shared search engine (search-core.js) load only when someone opens it. */
   let paletteLoading = null;
   function openSearch(q) {
     if (window.OromiaPalette) return window.OromiaPalette.open(q);
-    if (!paletteLoading) paletteLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/palette.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
+    const add = src => new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+    if (!paletteLoading) paletteLoading = add('assets/js/search-core.js').then(() => add('assets/js/palette.js'));
     paletteLoading.then(() => window.OromiaPalette.open(q)).catch(() => { location.href = 'search' + (q ? '?q=' + encodeURIComponent(q) : ''); });
   }
   document.addEventListener('keydown', e => {
@@ -321,7 +396,7 @@
   const trNodes = new Map(); // text node -> original English
   const SKIP = 'script, style, svg, textarea, input, select, .kicker:not([data-nobi]), .bi, [data-bi], [data-i18n], .lang-switch, .tr-note, .leaflet-container';
   function translateTree(root) {
-    if (!root || !TR.om) return 0;
+    if (!root || (lang !== 'en' && !TR[lang] && !trNodes.size)) return 0;
     const dict = TR[lang] || {};
     let n = 0;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -335,6 +410,17 @@
       if (hit) { if (!trNodes.has(t)) trNodes.set(t, orig); t.nodeValue = orig.replace(key, hit); n++; }
       else if (trNodes.has(t)) { t.nodeValue = orig; trNodes.delete(t); }
     }
+    // Placeholders and screen-reader labels are translated too.
+    root.querySelectorAll('[placeholder], [aria-label]').forEach(node => {
+      ['placeholder', 'aria-label'].forEach(a => {
+        if (!node.hasAttribute(a)) return;
+        const key = 'tr' + (a === 'placeholder' ? 'Ph' : 'Al');
+        const orig = node.dataset[key] || node.getAttribute(a);
+        const hit = lang !== 'en' && dict[orig.trim()];
+        if (hit) { node.dataset[key] = orig; node.setAttribute(a, hit); n++; }
+        else if (node.dataset[key]) { node.setAttribute(a, node.dataset[key]); delete node.dataset[key]; }
+      });
+    });
     return n;
   }
   const TR_NOTE = {
@@ -348,20 +434,30 @@
     const main = document.querySelector('main');
     if (!main) return;
     let note = main.querySelector('.tr-note');
-    if (lang === 'en' || !TR.om) { if (note) note.remove(); return; }
+    if (lang === 'en' || !TR[lang]) { if (note) note.remove(); return; }
     const [txt, link] = TR_NOTE[lang] || TR_NOTE.am;
     const fresh = el('p', { class: 'tr-note', role: 'note' }, [txt, el('a', { href: 'contribute?type=translation', text: link })]);
     note ? note.replaceWith(fresh) : main.prepend(fresh);
   }
   let trTimer = 0;
-  function translatePage() { clearTimeout(trTimer); trTimer = setTimeout(() => { document.querySelectorAll('.site-header, .beta-bar, main, .guide-foot, .fb-card, .site-footer').forEach(translateTree); trNote(); }, 30); }
-  fetch('data/translations.json').then(r => r.ok ? r.json() : {}).then(d => {
-    TR = d || {};
-    applyBi(document.body);
-    translatePage();
+  function translatePage() { clearTimeout(trTimer); trTimer = setTimeout(() => { document.querySelectorAll('.site-header, main, .guide-foot, .fb-card, .site-footer, .palette, .confirm-dlg, .tabbar').forEach(translateTree); trNote(); }, 30); }
+  /* Only the chosen language's file is downloaded (data/i18n/<lang>.json); English needs none. */
+  const trLoading = {};
+  function loadTr(l) {
+    if (l === 'en' || TR[l]) return Promise.resolve(TR[l]);
+    return trLoading[l] || (trLoading[l] = fetch('data/i18n/' + l + '.json')
+      .then(r => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error('missing'); return r.json(); })
+      .then(d => { delete d._howto; TR[l] = d; return d; })
+      .catch(() => { delete trLoading[l]; return null; }));
+  }
+  let trWatching = false;
+  function watchTr() {
+    if (trWatching) return;
+    trWatching = true;
     new MutationObserver(list => { if (list.some(m => m.addedNodes.length && !(m.addedNodes[0].classList && m.addedNodes[0].classList.contains('tr-note')))) translatePage(); })
       .observe(document.body, { childList: true, subtree: true });
-  }).catch(() => {});
+  }
+  if (lang !== 'en') loadTr(lang).then(() => { applyBi(document.body); translatePage(); watchTr(); });
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -382,6 +478,7 @@
     lang = next;
     store.set('oromia.lang', next);
     applyLang();
+    if (next !== 'en') loadTr(next).then(() => { if (lang === next) { applyBi(document.body); translatePage(); watchTr(); } });
   }
 
   document.addEventListener('click', e => {
@@ -436,6 +533,33 @@
     const w = WEATHER.find(x => x[0] === code) || WEATHER.filter(x => x[0] <= code).pop() || WEATHER[0];
     return { text: w[1], kind: w[2], svg: (size) => '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[w[2]] + '</svg>' };
   }
+  /* Run fn once el comes within ~400px of the screen (or straight away without IntersectionObserver). */
+  function whenNear(node, fn, margin) {
+    if (!node) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: (margin || 400) + 'px 0px' });
+    io.observe(node);
+  }
+
+  /* Weather for several places in one request (Open-Meteo accepts lists of coordinates). Cached 30 minutes. */
+  async function weatherMany(points) {
+    const out = new Array(points.length), need = [];
+    points.forEach((p, i) => {
+      const c = store.get('oromia.wx.' + p.lat + ',' + p.lon, null);
+      if (c && Date.now() - c.at < 30 * 60 * 1000) out[i] = c.data; else need.push(i);
+    });
+    if (need.length) {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + need.map(i => points[i].lat).join(',') + '&longitude=' + need.map(i => points[i].lon).join(',') +
+        '&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Africa%2FAddis_Ababa&forecast_days=5';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('weather ' + res.status);
+      let data = await res.json();
+      if (!Array.isArray(data)) data = [data];
+      need.forEach((i, k) => { out[i] = data[k]; store.set('oromia.wx.' + points[i].lat + ',' + points[i].lon, { at: Date.now(), data: data[k] }); });
+    }
+    return out;
+  }
+
   async function weather(lat, lon) {
     const key = 'oromia.wx.' + lat + ',' + lon;
     const cached = store.get(key, null);
@@ -729,7 +853,9 @@
   window.Oromia = {
     get lang() { return lang; },
     t, setLang, loadJSON, el, pick, store, fmtDate, reduceMotion, watchReveals,
-    getSaved, isSaved, toggleSaved, saveButton, weather, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, googleForm, ESSENTIALS,
+    loadAllTranslations: () => Promise.all(['om', 'am', 'ar', 'zh', 'fr'].map(l => loadJSON('data/i18n/' + l + '.json').then(d => { const c = { ...d }; delete c._howto; return [l, c]; }))).then(list => Object.fromEntries(list)),
+    confirm: confirmDialog, tf,
+    getSaved, isSaved, toggleSaved, saveButton, weather, weatherMany, whenNear, describeWeather, ethiopian, photo, heroPhoto, audioButton, openSearch, appStrip, appTile, getApps, tellUs, tellHref, googleForm, ESSENTIALS,
     onLang(fn) { listeners.push(fn); }
   };
 })();

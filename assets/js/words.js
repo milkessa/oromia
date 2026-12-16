@@ -2,7 +2,7 @@
 (function () {
   const O = window.Oromia;
   const { el, loadJSON } = O;
-  let groups = [], mode = 'list', quiz = null, lesson = null;
+  let groups = [], mode = 'list', quiz = null, lesson = null, focusNext = null;
   const best = () => O.store.get('oromia.quizBest', 0);
 
   function renderModes() {
@@ -53,7 +53,7 @@
           el('button', { class: 'btn ' + (g === next ? 'btn-red' : 'btn-line'), type: 'button', onclick: () => startLesson(g) }, [k === n ? 'Practise again' : k ? 'Continue' : 'Start'])
         ]);
       })),
-      done ? el('button', { class: 'linkish', type: 'button', onclick: () => { O.store.set('oromia.lessons', {}); render(); } }, ['Start all lessons over']) : null
+      done ? el('button', { class: 'linkish', type: 'button', onclick: async () => { if (await O.confirm('Start all lessons over?', 'Start over', 'Your progress in every lesson will be cleared on this device.')) { O.store.set('oromia.lessons', {}); render(); } } }, ['Start all lessons over']) : null
     ]);
   }
 
@@ -62,20 +62,19 @@
     let cards = g.items.filter(p => onlyMissed ? !k.includes(p.om) : true);
     if (!onlyMissed) cards = cards.filter(p => !k.includes(p.om)).concat(cards.filter(p => k.includes(p.om)));
     lesson = { g, cards, i: 0, shown: false, right: 0 };
+    focusNext = '.quiz .q';
     render();
-    const body = document.getElementById('words-body');
-    if (body && body.scrollIntoView) body.scrollIntoView({ block: 'start', behavior: O.reduceMotion ? 'auto' : 'smooth' });
   }
 
   function renderCard() {
     const { g, cards, i } = lesson;
     const p = cards[i];
-    const back = el('button', { class: 'linkish', type: 'button', onclick: () => { lesson = null; render(); } }, ['← All lessons']);
+    const back = el('button', { class: 'linkish', type: 'button', onclick: () => { lesson = null; focusNext = '.lesson.is-next .btn, .lesson .btn'; render(); } }, ['← All lessons']);
     if (!p) {
       const missed = g.items.length - knownIn(g).length;
       return el('div', { class: 'quiz flash-done' }, [back,
         el('p', { class: 'kicker', style: { color: 'var(--red-dark)' }, text: g.name }),
-        el('p', { class: 'q', text: lesson.right + ' of ' + cards.length }),
+        el('p', { class: 'q', tabindex: '-1', text: lesson.right + ' of ' + cards.length + ' known' }),
         el('p', { text: missed ? 'Baay’ee gaarii! ' + missed + ' still to learn in this lesson.' : 'Baay’ee gaarii! You know this whole lesson.' }),
         el('div', { class: 'flash-actions' }, [
           missed ? el('button', { class: 'btn btn-red', type: 'button', onclick: () => startLesson(g, true) }, ['Practise the ones I missed']) : null,
@@ -86,18 +85,18 @@
     const other = O.lang === 'am' ? 'am' : 'en';
     return el('div', { class: 'quiz flash' }, [back,
       el('p', { class: 'note', style: { margin: '8px 0 0' }, text: g.name + ' · card ' + (i + 1) + ' of ' + cards.length }),
-      el('p', { class: 'q' }, [p.om, ' ', O.audioButton(p.audio, p.om)]),
+      el('p', { class: 'q', tabindex: '-1', lang: 'om' }, [p.om, ' ', O.audioButton(p.audio, p.om)]),
       lesson.shown
         ? el('div', {}, [
-            el('p', { class: 'flash-meaning', text: p[other] || p.en }),
+            el('p', { class: 'flash-meaning', tabindex: '-1', text: p[other] || p.en }),
             other === 'en' && p.am ? el('p', { class: 'note', text: p.am }) : null,
             el('p', { style: { margin: '14px 0 10px', fontWeight: 600 }, text: 'Did you know it?' }),
             el('div', { class: 'flash-actions' }, [
-              el('button', { class: 'btn btn-red', type: 'button', onclick: () => { mark(g, p.om, true); lesson.right++; lesson.i++; lesson.shown = false; render(); } }, ['Yes, I knew it']),
-              el('button', { class: 'btn btn-line', type: 'button', onclick: () => { mark(g, p.om, false); lesson.i++; lesson.shown = false; render(); } }, ['Not yet'])
+              el('button', { class: 'btn btn-red', type: 'button', onclick: () => { mark(g, p.om, true); lesson.right++; lesson.i++; lesson.shown = false; focusNext = '.quiz .q'; render(); } }, ['Yes, I knew it']),
+              el('button', { class: 'btn btn-line', type: 'button', onclick: () => { mark(g, p.om, false); lesson.i++; lesson.shown = false; focusNext = '.quiz .q'; render(); } }, ['Not yet'])
             ])
           ].filter(Boolean))
-        : el('button', { class: 'btn btn-red', type: 'button', onclick: () => { lesson.shown = true; render(); } }, ['Show the meaning']),
+        : el('button', { class: 'btn btn-red', type: 'button', onclick: () => { lesson.shown = true; focusNext = '.flash-meaning'; render(); } }, ['Show the meaning']),
       !p.checked ? el('p', { class: 'note', style: { marginTop: '14px' }, text: 'This phrase is still waiting for a native speaker’s check.' }) : null
     ].filter(Boolean));
   }
@@ -114,7 +113,7 @@
       if (quiz.score > best()) O.store.set('oromia.quizBest', quiz.score);
       return el('div', { class: 'quiz' }, [
         el('p', { class: 'kicker', style: { color: 'var(--red-dark)' }, text: 'Done' }),
-        el('p', { class: 'q', text: quiz.score + ' of ' + quiz.qs.length }),
+        el('p', { class: 'q', tabindex: '-1', text: quiz.score + ' of ' + quiz.qs.length }),
         el('p', { text: quiz.score >= 6 ? 'Baay’ee gaarii! Very good.' : 'Keep going: try again and the words will stick.' }),
         el('p', { class: 'score', text: 'Your best: ' + Math.max(best(), quiz.score) }),
         el('button', { class: 'btn btn-red', onclick: () => { newQuiz(); render(); } }, ['Play again'])
@@ -124,22 +123,26 @@
     const opts = quiz.optsFor === quiz.i ? quiz.opts : (quiz.opts = [q, ...others].map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), quiz.optsFor = quiz.i, quiz.opts);
     return el('div', { class: 'quiz' }, [
       el('p', { class: 'note', style: { color: '#6B6A60', margin: 0 }, text: 'Question ' + (quiz.i + 1) + ' of ' + quiz.qs.length + ' · score ' + quiz.score }),
-      el('p', { class: 'q', text: q.om }),
+      el('p', { class: 'q', tabindex: '-1', lang: 'om', text: q.om }),
       el('p', { style: { margin: '0 0 12px', fontWeight: 600 }, text: 'What does it mean?' }),
       el('div', { class: 'opts' }, opts.map(o => {
         const chosen = quiz.picked !== null;
         const cls = 'opt' + (chosen && o === q ? ' right' : '') + (chosen && o === quiz.picked && o !== q ? ' wrong' : '');
         return el('button', { class: cls, disabled: chosen ? true : null, onclick: () => {
-          quiz.picked = o; if (o === q) quiz.score++; render();
-          setTimeout(() => { quiz.i++; quiz.picked = null; render(); }, 1100);
+          quiz.picked = o; if (o === q) quiz.score++; focusNext = '.quiz-feedback'; render();
+          setTimeout(() => { quiz.i++; quiz.picked = null; focusNext = '.quiz .q'; render(); }, 1800);
         } }, [o.en]);
-      }))
-    ]);
+      })),
+      quiz.picked !== null ? el('p', { class: 'quiz-feedback', tabindex: '-1', role: 'status', text: quiz.picked === q ? 'Right: ' + q.om + ' means “' + q.en + '”.' : 'Not quite. ' + q.om + ' means “' + q.en + '”.' }) : null
+    ].filter(Boolean));
   }
 
   function render() {
     renderModes();
-    document.getElementById('words-body').replaceChildren(mode === 'list' ? renderList() : mode === 'lessons' ? (lesson ? renderCard() : renderLessons()) : renderQuiz());
+    const body = document.getElementById('words-body');
+    body.replaceChildren(mode === 'list' ? renderList() : mode === 'lessons' ? (lesson ? renderCard() : renderLessons()) : renderQuiz());
+    // Keep keyboard and screen-reader users in place after each step, instead of dropping focus to the page top.
+    if (focusNext) { const n = body.querySelector(focusNext); focusNext = null; if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', behavior: O.reduceMotion ? 'auto' : 'smooth' }); } }
   }
 
   document.addEventListener('DOMContentLoaded', async () => {

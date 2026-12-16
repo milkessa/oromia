@@ -1,12 +1,17 @@
-/* Offline support: keeps the pages, styles, scripts and data so emergency numbers and the directory work without signal.
- * Bump VERSION whenever you change a file listed below, so visitors get the new copy. */
-const VERSION = 'oromia-v66';
+/* Offline support, kept light for slow connections and small phones.
+ * - Install saves only the essentials: the home page, emergency numbers (tools), the directory and what they need.
+ * - Every other page is saved the first time a visitor opens it, so it works offline next time.
+ * - Visitors can save more on purpose from My Oromiyaa; those copies live in the 'oromia-packs' cache.
+ * - Pages and data: network first, saved copy when offline. Images and libraries: saved copy first.
+ * - A data or script file that cannot be fetched fails as an error, never as the home page.
+ * Bump VERSION whenever you change a file listed in CORE, so visitors get the new copy. */
+const VERSION = 'oromia-v67';
+const PACKS = 'oromia-packs';
 const CORE = [
-  './', 'cities', 'city', 'map', 'plan', 'directory', 'events', 'words', 'tools', 'search', 'place', 'irreecha', 'qubee', 'culture', 'travel', 'ready', 'coming-home', 'music', 'tours', 'apps', 'contribute', 'review', 'about', 'my', 'trust', '404.html',
-  'assets/css/app.css', 'assets/img/favicon.png', 'assets/img/odaa-mark.png', 'manifest.webmanifest',
-  'assets/js/common.js', 'assets/js/palette.js', 'assets/vendor/fuse/fuse.basic.min.js', 'assets/js/art.js', 'assets/js/home.js', 'assets/js/home2.js', 'assets/js/delight.js', 'assets/js/campaign.js', 'assets/js/feedback.js', 'assets/js/player.js', 'assets/js/cities.js', 'assets/js/city.js', 'assets/js/map.js', 'assets/js/plan.js',
-  'assets/js/directory.js', 'assets/js/events.js', 'assets/js/words.js', 'assets/js/tools.js', 'assets/js/search.js', 'assets/js/place.js', 'assets/js/praytimes.js', 'assets/js/irreecha.js', 'assets/js/qubee.js', 'assets/js/culture.js', 'assets/js/travel.js', 'assets/js/ready.js', 'assets/js/coming-home.js', 'assets/js/music.js', 'assets/js/tours.js', 'assets/js/apps.js', 'assets/js/contribute.js', 'assets/js/review.js', 'assets/js/my.js', 'assets/js/trust.js', 'assets/vendor/leaflet/leaflet.css', 'assets/img/share.png',
-  'data/cities.json', 'data/places.json', 'data/zones.json', 'data/directory.json', 'data/circuits.json', 'data/events.json', 'data/phrases.json', 'data/music.json', 'data/songs.json', 'data/contribute.json', 'data/rewards.json', 'data/proverbs.json', 'data/facts.json', 'data/feedback.json', 'data/campaign.json', 'data/translations.json', 'data/operators.json', 'data/apps.json', 'data/videos.json', 'data/oromia-zones.geojson'
+  './', 'tools', 'directory', 'offline.html',
+  'assets/css/app.css', 'assets/js/common.js', 'assets/js/tools.js', 'assets/js/praytimes.js', 'assets/js/directory.js',
+  'assets/img/favicon.png', 'assets/img/odaa-mark.png', 'manifest.webmanifest',
+  'data/directory.json', 'data/cities.json'
 ];
 
 self.addEventListener('install', event => {
@@ -15,21 +20,46 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PACKS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
-/* Network first (so edits show up straight away), falling back to the saved copy when offline. */
+const isStatic = url => /\.(png|jpe?g|webp|gif|svg|mp3|woff2?)$/i.test(url.pathname) || url.pathname.includes('/assets/vendor/');
+
+async function keep(req, res) {
+  if (!res || !res.ok || res.type === 'opaque') return;
+  const copy = res.clone();
+  const cache = await caches.open(VERSION);
+  await cache.put(req, copy);
+  // Keep a saved offline pack fresh when its file is fetched again.
+  const packs = await caches.open(PACKS);
+  if (await packs.match(req, { ignoreSearch: true })) await packs.put(req, res.clone());
+}
+
+async function saved(req) {
+  return (await caches.match(req, { ignoreSearch: true })) ||
+    // Clean URLs: /about and /about.html are the same page.
+    (new URL(req.url).pathname.endsWith('.html') ? null : await caches.match(req.url.split('?')[0].split('#')[0] + '.html'));
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+
+  if (isStatic(url)) {
+    event.respondWith(saved(req).then(hit => hit || fetch(req).then(res => { keep(req, res.clone()); return res; })));
+    return;
+  }
+
   event.respondWith(
     fetch(req)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(VERSION).then(cache => cache.put(req, copy));
-        return res;
+      .then(res => { event.waitUntil(keep(req, res.clone())); return res; })
+      .catch(async () => {
+        const hit = await saved(req);
+        if (hit) return hit;
+        if (req.mode === 'navigate') return (await caches.match('offline.html')) || Response.error();
+        return Response.error();
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./')))
   );
 });

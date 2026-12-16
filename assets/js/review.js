@@ -94,7 +94,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    try { [tr, cfg] = await Promise.all([O.loadJSON('data/translations.json'), O.loadJSON('data/contribute.json')]); } catch (e) { document.getElementById('page').replaceChildren(el('p', { class: 'empty', text: 'Could not load: ' + e.message })); return; }
+    try { [tr, cfg] = await Promise.all([O.loadAllTranslations(), O.loadJSON('data/contribute.json')]); } catch (e) { document.getElementById('page').replaceChildren(el('p', { class: 'empty', text: 'Could not load: ' + e.message })); return; }
     const langPills = el('div', { class: 'pill-group', role: 'group', 'aria-label': 'Language' });
     const filterPills = el('div', { class: 'pill-group', role: 'group', 'aria-label': 'Show' });
     const drawPills = () => {

@@ -1,10 +1,10 @@
 /* Search palette: one box that finds anything on oromiyaa.et (pages, cities, places, addresses, apps, songs,
- * phrases, holidays). Opens with Ctrl/⌘ K, "/" or the search button. Fuzzy matching (Fuse.js, loaded
- * from this site) copes with spellings like Bishoftu / Bishooftuu / Debre Zeyit; without it, plain matching. */
+ * phrases, holidays). Opens with Ctrl/⌘ K, "/" or the search button. Matching is search-core.js, shared with the
+ * search page: Afaan Oromoo, English and Amharic names, sourced aliases, then close spellings. */
 (function () {
   const O = window.Oromia;
   const { el } = O;
-  let dlg, input, list, status, items = null, fuse = null, hits = [], at = -1, loading = null;
+  let dlg, input, list, status, items = null, hits = [], at = -1, loading = null;
   const RECENT = 'oromia.recentSearch';
 
   const KIND = {
@@ -30,35 +30,24 @@
     ['Emergency numbers', 'tools#emergency', 'police 991 ambulance 907'], ['Contribute', 'contribute', 'suggest add fix translate record'],
     ['About and privacy', 'about', 'credits licences privacy']
   ];
-  const POPULAR = ['Bale Mountains National Park', 'Finfinnee', 'Irreecha guide', 'Getting around', 'Emergency numbers', 'Apps to download'];
+  const POPULAR = [
+    { kind: 'place', t: 'Bale Mountains National Park', sub: 'National park', h: 'place?p=bale-mountains' }, { kind: 'city', t: 'Finfinnee', sub: 'Addis Ababa', h: 'city?c=finfinnee' },
+    { kind: 'page', t: 'Irreecha guide', sub: '', h: 'irreecha' }, { kind: 'page', t: 'Getting around', sub: '', h: 'travel' },
+    { kind: 'page', t: 'Emergency numbers', sub: 'Police 991 · Ambulance 907', h: 'tools#emergency' }, { kind: 'page', t: 'Apps to download', sub: '', h: 'apps' }];
 
+  const S = window.OromiaSearch;
+  const KIND_OF = { city: 'city', place: 'place', zone: 'zone', address: 'address', phrase: 'phrase', holiday: 'holiday', app: 'app', song: 'song', guide: 'page' };
+  let groups = [], note = '', opener = null;
   async function build() {
-    const get = u => O.loadJSON(u).catch(() => null);
-    const [cities, places, dir, apps, songs, phrases, events, zones] = await Promise.all(['data/cities.json', 'data/places.json', 'data/directory.json', 'data/apps.json', 'data/songs.json', 'data/phrases.json', 'data/events.json', 'data/zones.json'].map(get));
-    const out = PAGES.map(([t, h, k]) => ({ kind: 'page', t, sub: '', h, k }));
-    (cities ? cities.cities : []).forEach(c => out.push({ kind: 'city', t: c.name, sub: c.role || '', h: 'city?c=' + c.id, k: [c.alt, c.id, c.wiki].join(' ') }));
-    (places ? places.places : []).forEach(p => out.push({ kind: 'place', t: p.name, sub: p.type || '', h: 'place?p=' + p.id, k: [p.id, p.zone, p.wiki].join(' ') }));
-    (dir ? dir.entries : []).forEach(e => out.push({ kind: 'address', t: e.name, sub: e.city + (e.phone ? ' · ' + e.phone : ''), h: 'directory?q=' + encodeURIComponent(e.name), k: [e.cat, e.address].join(' ') }));
-    (apps ? apps.apps : []).forEach(a => out.push({ kind: 'app', t: a.name, sub: a.by, h: 'apps#app-' + a.id, k: a.what }));
-    (songs ? songs.songs : []).forEach(s => out.push({ kind: 'song', t: s.title, sub: s.artist, h: 'music?play=' + s.id + '#player', k: s.artist }));
-    (phrases ? phrases.groups.flatMap(g => g.items) : []).forEach(p => out.push({ kind: 'phrase', t: p.om, sub: p.en, h: 'words', k: [p.en, p.am].join(' ') }));
-    (events ? (events.fixed || []).concat(events.dated || []) : []).forEach(e => out.push({ kind: 'holiday', t: e.name, sub: e.date || '', h: 'events', k: e.id || '' }));
-    (zones ? zones.zones : []).forEach(z => out.push({ kind: 'zone', t: z.name + ' zone', sub: z.capital ? 'Capital: ' + z.capital : '', h: 'map#' + z.id, k: z.id }));
-    items = out;
-    try {
-      await new Promise((res, rej) => { if (window.Fuse) return res(); const s = document.createElement('script'); s.src = 'assets/vendor/fuse/fuse.basic.min.js'; s.onload = res; s.onerror = rej; document.head.append(s); });
-      fuse = new window.Fuse(items, { keys: [{ name: 't', weight: 3 }, { name: 'sub', weight: 1 }, { name: 'k', weight: 1 }], threshold: 0.34, ignoreLocation: true, minMatchCharLength: 2, includeScore: true });
-    } catch (e) { fuse = null; }
+    await S.load();
+    items = true;
   }
-
+  // Results as one list (for arrow keys), with each group's heading kept for display.
   function search(q) {
-    q = q.trim();
-    if (!q) return [];
-    // Fuzzy score, nudged so cities, places and pages come before zones and individual addresses.
-    const BOOST = { city: -0.12, place: -0.08, page: -0.06, app: -0.02, song: 0, phrase: 0.02, holiday: 0, zone: 0.06, address: 0.04 };
-    if (fuse) return fuse.search(q, { limit: 40 }).map(r => ({ x: r.item, s: r.score + (BOOST[r.item.kind] || 0) })).sort((a, b) => a.s - b.s).slice(0, 24).map(r => r.x);
-    const s = q.toLowerCase();
-    return items.filter(x => (x.t + ' ' + x.sub + ' ' + x.k).toLowerCase().includes(s)).slice(0, 24);
+    const r = S.query(q, 24);
+    note = r.note;
+    groups = r.groups.filter(g => g.items.length);
+    return groups.flatMap(g => g.items.map(x => ({ kind: KIND_OF[x.kind] || 'page', t: x.title, sub: x.sub, h: x.href, group: g.label })));
   }
 
   function row(x, i) {
@@ -81,7 +70,7 @@
     if (!items) { list.replaceChildren(...[0, 1, 2, 3].map(() => el('li', { class: 'pal-skel', 'aria-hidden': 'true' }))); status.textContent = 'Loading…'; return; }
     if (!q.trim()) {
       const recent = O.store.get(RECENT, []);
-      const pop = POPULAR.map(t => items.find(x => x.t === t)).filter(Boolean);
+      const pop = POPULAR;
       hits = recent.length ? recent.concat(pop.filter(p => !recent.some(r => r.h === p.h))).slice(0, 8) : pop;
       list.replaceChildren(el('li', { class: 'pal-head', role: 'presentation', text: recent.length ? 'Recent and popular' : 'Popular' }), ...hits.map(row));
       status.textContent = '';
@@ -91,20 +80,22 @@
     if (at >= hits.length) at = hits.length - 1;
     if (!hits.length) {
       list.replaceChildren(el('li', { class: 'pal-empty', role: 'presentation' }, [
-        el('strong', { text: 'Nothing found for “' + q.trim() + '”' }),
+        el('strong', { text: note || 'Nothing found for “' + q.trim() + '”' }),
         el('span', { text: 'Try another spelling, a town, or a word like hospital, bus or coffee.' }),
         el('a', { href: 'contribute?type=place&item=' + encodeURIComponent(q.trim()), text: 'Is something missing? Tell us →' })
       ]));
       status.textContent = 'No results';
       return;
     }
-    list.replaceChildren(...hits.map(row));
-    status.textContent = hits.length + (hits.length === 1 ? ' result' : ' results');
+    const rows = [];
+    hits.forEach((x, i) => { if (x.group && (i === 0 || hits[i - 1].group !== x.group)) rows.push(el('li', { class: 'pal-head', role: 'presentation', text: x.group })); rows.push(row(x, i)); });
+    list.replaceChildren(...rows);
+    status.textContent = O.tf(hits.length === 1 ? '{n} result' : '{n} results', { n: hits.length }) + (note ? '. ' + note : '');
     const cur = list.querySelector('[aria-selected="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest' });
   }
 
   function make() {
-    input = el('input', { type: 'search', class: 'pal-input', placeholder: 'Search places, cities, offices, apps, songs…', 'aria-label': 'Search oromiyaa.et', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'pal-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
+    input = el('input', { type: 'search', dir: 'auto', class: 'pal-input', placeholder: 'Search places, cities, offices, apps, songs…', 'aria-label': 'Search oromiyaa.et', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'pal-list', 'aria-autocomplete': 'list', autocomplete: 'off', spellcheck: 'false' });
     list = el('ul', { class: 'pal-list', id: 'pal-list', role: 'listbox', 'aria-label': 'Results' });
     status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
     dlg = el('dialog', { class: 'palette', 'aria-label': 'Search' }, [
@@ -115,11 +106,11 @@
           el('button', { class: 'pal-close', type: 'button', 'aria-label': 'Close search', onclick: () => dlg.close() }, ['Esc'])
         ]),
         list, status,
-        el('div', { class: 'pal-foot', 'aria-hidden': 'true' }, [el('span', {}, [el('kbd', { text: '↑' }), el('kbd', { text: '↓' }), ' to move']), el('span', {}, [el('kbd', { text: 'Enter' }), ' to open']), el('a', { href: 'search', tabindex: '-1', text: 'Full search page →' })])
+        el('div', { class: 'pal-foot' }, [el('span', { 'aria-hidden': 'true' }, [el('kbd', { text: '↑' }), el('kbd', { text: '↓' }), ' to move']), el('span', { 'aria-hidden': 'true' }, [el('kbd', { text: 'Enter' }), ' to open']), el('a', { href: 'search', text: 'Full search page →', onclick: e => { if (input.value.trim()) { e.preventDefault(); location.href = 'search?q=' + encodeURIComponent(input.value.trim()); } } })])
       ])
     ]);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => document.documentElement.classList.remove('pal-open'));
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('pal-open'); if (opener && opener.isConnected) opener.focus(); });
     input.addEventListener('input', () => { at = input.value.trim() ? 0 : -1; draw(); setActive(); });
     input.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown') { at = Math.min(hits.length - 1, at + 1); draw(); setActive(); e.preventDefault(); }
@@ -138,11 +129,14 @@
   window.OromiaPalette = {
     open(q) {
       if (!dlg) make();
-      if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('pal-open'); }
+      if (!dlg.open) { opener = document.activeElement; dlg.showModal(); document.documentElement.classList.add('pal-open'); }
       input.value = q || ''; at = q ? 0 : -1;
       input.focus();
       draw();
-      if (!items) { loading = loading || build(); loading.then(() => { draw(); setActive(); }); }
+      if (!items) {
+        loading = loading || build();
+        loading.then(() => { draw(); setActive(); }).catch(e => { loading = null; list.replaceChildren(el('li', { class: 'pal-empty', role: 'presentation' }, [el('strong', { text: e.message }), el('a', { href: 'search', text: 'Open the search page →' })])); status.textContent = e.message; });
+      }
     }
   };
 })();

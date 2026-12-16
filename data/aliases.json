@@ -1,0 +1,118 @@
+{
+ "_howto": "Other names people use for a town or place, used by search. Add a name only with a source that shows it (put the link in 'source'). 'town' is the id in cities.json, or a town name used in directory.json. 'place' is an id in places.json.",
+ "towns": [
+  {
+   "town": "finfinnee",
+   "names": [
+    "Finfinnee",
+    "Finfinne",
+    "Addis Ababa",
+    "Addis",
+    "አዲስ አበባ"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Addis_Ababa"
+  },
+  {
+   "town": "adama",
+   "names": [
+    "Adaamaa",
+    "Adama",
+    "Hadama",
+    "Nazreth",
+    "Nazret",
+    "አዳማ",
+    "ናዝሬት"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Adama"
+  },
+  {
+   "town": "bishoftu",
+   "names": [
+    "Bishooftuu",
+    "Bishoftu",
+    "Debre Zeyit",
+    "ቢሾፍቱ",
+    "ደብረ ዘይት"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bishoftu"
+  },
+  {
+   "town": "jimma",
+   "names": [
+    "Jimmaa",
+    "Jimma",
+    "ጅማ"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Jimma; Amharic name: am.dbpedia.org/resource/ጅማ"
+  },
+  {
+   "town": "shashamane",
+   "names": [
+    "Shaashamannee",
+    "Shashamane",
+    "Shashemene",
+    "Shashemane",
+    "ሻሸመኔ"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shashamane"
+  },
+  {
+   "town": "nekemte",
+   "names": [
+    "Naqamtee",
+    "Nekemte",
+    "Neqemte",
+    "ነቀምት"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Nekemte"
+  },
+  {
+   "town": "robe",
+   "names": [
+    "Roobee",
+    "Robe",
+    "Bale Robe"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Robe,_Ethiopia"
+  },
+  {
+   "town": "ambo",
+   "names": [
+    "Amboo",
+    "Ambo",
+    "አምቦ"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ambo,_Ethiopia"
+  },
+  {
+   "town": "wanchi",
+   "names": [
+    "Wanchi",
+    "Wenchi",
+    "Wonchi",
+    "Wancii"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Wonchi_(volcano)"
+  }
+ ],
+ "places": [
+  {
+   "place": "wanchi-dandi",
+   "names": [
+    "Wenchi",
+    "Wonchi",
+    "Wancii",
+    "Wanchi"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Wonchi_(volcano)"
+  },
+  {
+   "place": "bishoftu-lakes",
+   "names": [
+    "Debre Zeyit lakes",
+    "ደብረ ዘይት"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bishoftu"
+  }
+ ]
+}

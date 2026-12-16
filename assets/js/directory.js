@@ -31,6 +31,14 @@
     );
   }
 
+  /* Three statuses, the same as on the "How we check" page. A date alone is not verification. */
+  function statusLine(e) {
+    const src = e.source || e.web;
+    if (e.verified_how && e.checked) return el('p', { class: 'status-line ok' }, [el('span', { class: 'tbadge ok', text: 'Verified' }), ' ' + e.verified_how]);
+    if (src) return el('p', { class: 'status-line' }, [el('span', { class: 'tbadge src', text: 'Source available' }), ' ', el('a', { href: src, target: '_blank', rel: 'noopener', text: 'see source' }), ' · not yet confirmed by our editors · ', el('a', { href: 'trust', text: 'how we check' })]);
+    return el('p', { class: 'status-line' }, [el('span', { class: 'tbadge tbc', text: 'Awaiting verification' }), ' ', el('a', { href: 'trust', text: 'how we check' })]);
+  }
+
   function entryCard(e) {
     const c = data.categories[e.cat];
     const mapsUrl = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent([e.name, e.address, e.city, 'Ethiopia'].filter(Boolean).join(', '));
@@ -41,7 +49,8 @@
         el('p', { class: 'where' }, [e.city + ' · ', e.address || el('span', { class: 'todo', text: 'Address to confirm' })]),
         e.cat !== 'emergency' && (!e.address || !e.phone) ? window.Oromia.tellUs({ type: 'address', item: e.name + ' (' + e.city + ')', missing: [!e.phone && 'phone number', !e.address && 'address'].filter(Boolean).join(', ') }, 'Know the ' + [!e.phone && 'number', !e.address && 'address'].filter(Boolean).join(' or ') + '? Tell us') : null,
         e.web ? el('p', { class: 'where' }, [el('a', { href: e.web, text: e.web.replace(/^https?:\/\//, '').replace(/\/$/, '') })]) : null,
-        el('p', { class: 'checked' + (e.checked ? ' yes' : ''), text: e.checked ? '✓ Checked ' + fmt(e.checked) : (e.phone && e.web ? 'Official website listed · not yet confirmed by phone' : 'Being checked by our editors') }, e.checked ? [] : [' · ', el('a', { href: 'trust', text: 'how we check' })])
+        e.note ? el('p', { class: 'entry-note', text: e.note }) : null,
+        statusLine(e)
       ]),
       el('div', { class: 'actions' }, [
         e.phone

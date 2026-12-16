@@ -313,7 +313,7 @@
   /* ------------------------------------------------------------ page */
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      const [c, dir, pl, ph, tr, rw] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/translations.json', 'data/rewards.json'].map(u => O.loadJSON(u)));
+      const [c, dir, pl, ph, rw, tr] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/rewards.json'].map(u => O.loadJSON(u)).concat([O.loadAllTranslations()]));
       cfg = c; D = { directory: dir, places: pl, phrases: ph, tr }; R = rw;
     } catch (e) { document.getElementById('page').replaceChildren(el('p', { class: 'empty', text: 'This page could not load: ' + e.message })); return; }
     const g = gaps(), pct = completeness(g);
