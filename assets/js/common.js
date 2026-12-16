@@ -145,7 +145,7 @@
     const page = document.body.dataset.page || '';
     const savedCount = getSaved().length;
     // Mark: an odaa (sycamore) tree inside a ring, the emblem of Oromo gathering.
-    const MARK = '<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 31h2l-.4-8 4.6-3.4-.9-1-3.9 2.6-.1-4.2h-1.6l-.2 4.2-3.9-2.6-.9 1 4.7 3.4z" fill="currentColor"/><path d="M8.5 18.5c0-4 4.2-6.6 7.4-6.2 1.3-2.6 6.6-3.3 8.4-.6 3.4-.9 7.4 1.6 7.2 5.4 1 .4 1.6 1.4 1.1 2.4H7.4c-.4-.5.1-1 1.1-1z" fill="currentColor"/></svg>';
+    const MARK = '<img src="assets/img/odaa-mark.png" width="39" height="34" alt="" decoding="async">';
     const SEARCH = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
     const GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);

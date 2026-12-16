@@ -1945,7 +1945,7 @@ textarea.select, textarea { min-height: 120px; }
 .ab-row { display: flex; align-items: center; gap: 16px; min-height: var(--appbar); }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink) !important; text-decoration: none; flex: 0 0 auto; }
 .logo .mark { display: inline-flex; color: var(--green-600); }
-.logo .mark svg { width: 30px; height: 30px; }
+.logo .mark img { width: auto; height: 34px; display: block; }
 .logo-word { font: 800 21px/1 var(--font-display); letter-spacing: -0.01em; }
 .logo-word em { font-style: normal; font-weight: 600; color: var(--green-600); }
 .main-nav { display: flex; align-items: center; justify-content: center; gap: 2px; flex: 1 1 auto; }
@@ -2015,7 +2015,7 @@ textarea.select, textarea { min-height: 120px; }
   :root { --appbar: 58px; }
   .menu-btn, .saved-link, .sos-pill { display: none !important; }
   .logo-word { font-size: 19px; }
-  .logo .mark svg { width: 28px; height: 28px; }
+  .logo .mark img { height: 31px; }
   .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
     padding: 4px max(6px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px));
     background: rgba(255, 255, 255, .96); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-top: 1px solid var(--line); }
