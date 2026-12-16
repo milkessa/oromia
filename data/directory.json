@@ -145,9 +145,9 @@
       "cat": "gov",
       "name": "Ethiopian Immigration and Citizenship Service",
       "city": "Finfinnee",
-      "address": "",
-      "phone": "",
-      "web": "",
+      "address": "Gotera Interchange, Kirkos",
+      "phone": "8133",
+      "web": "https://ics.gov.et/",
       "checked": ""
     },
     {
@@ -191,7 +191,7 @@
       "name": "Jimma University Medical Center",
       "city": "Jimma",
       "address": "",
-      "phone": "",
+      "phone": "+251 471 111 327",
       "web": "",
       "checked": ""
     },
@@ -289,18 +289,18 @@
       "cat": "bank",
       "name": "Oromia Bank, head office",
       "city": "Finfinnee",
-      "address": "",
-      "phone": "",
-      "web": "",
+      "address": "Africa Avenue, Bole Road",
+      "phone": "+251 115 183 880",
+      "web": "https://oromiabank.com/",
       "checked": ""
     },
     {
       "cat": "bank",
       "name": "Cooperative Bank of Oromia, head office",
       "city": "Finfinnee",
-      "address": "",
-      "phone": "",
-      "web": "",
+      "address": "Africa Avenue, Bole, near the Rwanda Embassy",
+      "phone": "+251 115 150 229",
+      "web": "https://coopbankoromia.com.et/",
       "checked": ""
     },
     {
@@ -316,8 +316,8 @@
       "cat": "edu",
       "name": "Adama Science and Technology University",
       "city": "Adama",
-      "address": "",
-      "phone": "",
+      "address": "Kebele 14",
+      "phone": "+251 221 110 400",
       "web": "https://www.astu.edu.et/",
       "checked": ""
     },
@@ -326,7 +326,7 @@
       "name": "Jimma University",
       "city": "Jimma",
       "address": "",
-      "phone": "",
+      "phone": "+251 471 112 202",
       "web": "https://www.ju.edu.et/",
       "checked": ""
     },
@@ -335,7 +335,7 @@
       "name": "Haramaya University",
       "city": "Haramaya",
       "address": "",
-      "phone": "",
+      "phone": "+251 255 530 319",
       "web": "https://www.haramaya.edu.et/",
       "checked": ""
     },
@@ -371,8 +371,8 @@
       "name": "Arsi University",
       "city": "Asella",
       "address": "",
-      "phone": "",
-      "web": "",
+      "phone": "+251 222 380 252",
+      "web": "https://arsiun.edu.et/",
       "checked": ""
     },
     {
@@ -524,7 +524,7 @@
       "name": "Ethiopian Airlines, head office",
       "city": "Finfinnee",
       "address": "Bole",
-      "phone": "",
+      "phone": "+251 116 179 900",
       "web": "https://www.ethiopianairlines.com/",
       "checked": ""
     },
@@ -568,8 +568,8 @@
       "cat": "bank",
       "name": "National Bank of Ethiopia",
       "city": "Finfinnee",
-      "address": "",
-      "phone": "",
+      "address": "Sudan Street",
+      "phone": "+251 115 517 430",
       "web": "https://nbe.gov.et/",
       "checked": ""
     },
@@ -577,9 +577,9 @@
       "cat": "bank",
       "name": "Awash Bank, head office",
       "city": "Finfinnee",
-      "address": "",
-      "phone": "",
-      "web": "",
+      "address": "Awash Towers, Ras Abebe Aregay Street",
+      "phone": "+251 115 571 254",
+      "web": "https://awashbank.com/",
       "checked": ""
     },
     {
