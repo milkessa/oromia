@@ -824,5 +824,6 @@
  "Filter": "አጣራ",
  "{name} is today": "{name} ዛሬ ነው",
  "Next holiday: {name}, tomorrow": "ቀጣዩ በዓል፦ {name}፣ ነገ",
- "Next holiday: {name}, in {n} days": "ቀጣዩ በዓል፦ {name}፣ ከ{n} ቀናት በኋላ"
+ "Next holiday: {name}, in {n} days": "ቀጣዩ በዓል፦ {name}፣ ከ{n} ቀናት በኋላ",
+ "Now": "አሁን"
 }

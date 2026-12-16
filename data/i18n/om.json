@@ -759,5 +759,6 @@
  "Filter": "Calali",
  "{name} is today": "{name} har’a",
  "Next holiday: {name}, tomorrow": "Ayyaana itti aanu: {name}, boru",
- "Next holiday: {name}, in {n} days": "Ayyaana itti aanu: {name}, guyyaa {n} booda"
+ "Next holiday: {name}, in {n} days": "Ayyaana itti aanu: {name}, guyyaa {n} booda",
+ "Now": "Amma"
 }

@@ -853,5 +853,6 @@
  "Filter": "筛选",
  "{name} is today": "今天是{name}",
  "Next holiday: {name}, tomorrow": "下一个节日：{name}，明天",
- "Next holiday: {name}, in {n} days": "下一个节日：{name}，还有 {n} 天"
+ "Next holiday: {name}, in {n} days": "下一个节日：{name}，还有 {n} 天",
+ "Now": "当前"
 }

@@ -32,7 +32,7 @@
   }
 
   function place() {
-    const page = document.getElementById('page');
+    const page = document.getElementById('page-rest') || document.getElementById('page');
     if (!page || !section || page.querySelector('#tasks') || page.querySelector('.count:only-child')) return;
     page.append(section);
     if (location.hash === '#tasks') section.scrollIntoView();
@@ -40,6 +40,6 @@
   document.addEventListener('DOMContentLoaded', async () => {
     try { section = await build(); } catch (e) { return; }
     place();
-    new MutationObserver(place).observe(document.getElementById('page'), { childList: true });
+    new MutationObserver(place).observe(document.getElementById('page-rest') || document.getElementById('page'), { childList: true });
   });
 })();

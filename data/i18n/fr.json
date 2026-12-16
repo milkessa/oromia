@@ -841,5 +841,6 @@
  "Filter": "Filtrer",
  "{name} is today": "{name}, c’est aujourd’hui",
  "Next holiday: {name}, tomorrow": "Prochaine fête : {name}, demain",
- "Next holiday: {name}, in {n} days": "Prochaine fête : {name}, dans {n} jours"
+ "Next holiday: {name}, in {n} days": "Prochaine fête : {name}, dans {n} jours",
+ "Now": "Maintenant"
 }

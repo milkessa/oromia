@@ -69,11 +69,12 @@
     const noPhoto = pl.filter(p => !p.photo && !p.wiki).length;
     const phrases = D.phrases.groups.flatMap(x => x.items);
     const unchecked = phrases.filter(p => !p.checked).length, noAudio = phrases.filter(p => !p.audio).length;
-    const trKeys = Object.entries(D.tr).filter(([k]) => k !== '_howto').reduce((n, [, v]) => n + Object.keys(v || {}).length, 0);
+    // The five translation files are large, so they load after the page is drawn; until then the count shows "…".
+    const trKeys = D.tr ? Object.entries(D.tr).filter(([k]) => k !== '_howto').reduce((n, [, v]) => n + Object.keys(v || {}).length, 0) : 1;
     const reviewed = Object.keys(O.store.get('oromia.review', {})).length;
     g.push({ n: noPhone, total: dir.length, what: 'phone numbers to confirm', reward: 'address', where: 'Directory', href: 'directory', icon: '☎' });
     g.push({ n: noAddr, total: dir.length, what: 'addresses to confirm', reward: 'address', where: 'Directory', href: 'directory', icon: '⌖' });
-    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', reward: 'translation', where: 'Translators', href: 'review', icon: '✎', skipScore: true });
+    g.push({ n: trKeys, total: trKeys, what: 'draft translations to review', reward: 'translation', where: 'Translators', href: 'review', icon: '✎', skipScore: true, id: 'tr-count', pending: !D.tr });
     g.push({ n: unchecked, total: phrases.length, what: 'phrases need a native speaker', reward: 'translation', where: 'Phrasebook', href: 'words', icon: '✓' });
     g.push({ n: noAudio, total: phrases.length, what: 'phrases need a voice', reward: 'voice', where: 'Record below', href: '#voice', icon: '🎙' });
     g.push({ n: noSum, total: pl.length, what: 'places need a description', reward: 'place', where: 'Places', href: 'map', icon: '✍' });
@@ -313,27 +314,24 @@
   /* ------------------------------------------------------------ page */
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      const [c, dir, pl, ph, rw, tr] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/rewards.json'].map(u => O.loadJSON(u)).concat([O.loadAllTranslations()]));
-      cfg = c; D = { directory: dir, places: pl, phrases: ph, tr }; R = rw;
-    } catch (e) { document.getElementById('page').replaceChildren(el('p', { class: 'empty', text: 'This page could not load: ' + e.message })); return; }
+      const [c, dir, pl, ph, rw] = await Promise.all(['data/contribute.json', 'data/directory.json', 'data/places.json', 'data/phrases.json', 'data/rewards.json'].map(u => O.loadJSON(u)));
+      cfg = c; D = { directory: dir, places: pl, phrases: ph, tr: null }; R = rw;
+    } catch (e) { document.getElementById('page-rest').replaceChildren(el('p', { class: 'empty wrap', text: 'This page could not load: ' + e.message })); return; }
     const g = gaps(), pct = completeness(g);
     const people = (cfg.contributors || []);
-    document.getElementById('page').replaceChildren(
-      el('div', { class: 'wrap' }, [el('div', { class: 'page-head contrib-head' }, [
-        el('div', {}, [
-          el('p', { class: 'kicker', text: 'Gumaacha · Contribute' }),
-          el('h1', { text: 'Little Oromia is built by all of us' }),
-          el('p', { text: 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : R.cashout_open ? ', and earn points you can turn into birr.' : ', and earn points. Turning points into birr is not open yet.') }),
-          el('div', { class: 'row' }, [el('a', { class: 'btn btn-red', href: '#wanted', text: 'See what’s missing' }), el('a', { class: 'btn btn-line', href: '#rewards', text: R.coming_soon ? 'Rewards: coming soon' : 'How points work' })])
-        ]),
-        el('div', { class: 'complete', role: 'img', 'aria-label': 'Little Oromia is ' + pct + ' percent complete', style: '--p:' + pct }, [el('strong', { text: pct + '%' }), el('small', { text: 'of the facts filled in' })])
-      ])]),
+    // The heading is already in the page (contribute.html), so it shows at once; only the parts that depend on data change here.
+    const lede = document.getElementById('contrib-lede');
+    if (lede && (R.coming_soon || R.cashout_open)) lede.textContent = 'You know your town, your language and your road home better than any guidebook. Fill a gap, check a translation, lend your voice' + (R.coming_soon ? '. Rewards in birr are coming soon.' : ', and earn points you can turn into birr.');
+    const pb = document.getElementById('contrib-points'); if (pb && R.coming_soon) pb.textContent = 'Rewards: coming soon';
+    const ring = document.getElementById('contrib-ring');
+    if (ring) { ring.setAttribute('aria-label', 'Little Oromia is ' + pct + ' percent complete'); ring.style.setProperty('--p', pct); ring.querySelector('strong').textContent = pct + '%'; }
+    document.getElementById('page-rest').replaceChildren(
       el('section', { class: 'section deep', id: 'wanted' }, [el('div', { class: 'wrap' }, [
         el('p', { class: 'kicker', text: 'Barbaachisaa · Most wanted' }),
         el('h2', { class: 'section-title', text: 'Where your help counts most' }),
         el('div', { class: 'wanted' }, g.map(x => el('a', { class: 'want', href: x.href }, [
           el('span', { class: 'want-ico', 'aria-hidden': 'true', text: x.icon }),
-          el('span', { class: 'want-n', text: String(x.n) }),
+          el('span', { class: 'want-n', id: x.id || null, text: x.pending ? '…' : String(x.n) }),
           el('span', { class: 'want-what', text: x.what }),
           el('span', { class: 'want-bar', 'aria-hidden': 'true' }, [el('i', { style: '--w:' + Math.round((1 - x.n / x.total) * 100) + '%' })]),
           el('span', { class: 'want-where', text: x.where + ' →' }),
@@ -381,6 +379,13 @@
       ])])
     );
     drawBadges(); drawMine();
+    // Now the translation count (about 280 KB of files, so only after everything else is on screen)
+    const later = window.requestIdleCallback || (f => setTimeout(f, 300));
+    later(() => O.loadAllTranslations().then(tr => {
+      D.tr = tr;
+      const n = Object.entries(tr).filter(([k]) => k !== '_howto').reduce((s, [, v]) => s + Object.keys(v || {}).length, 0);
+      const box = document.getElementById('tr-count'); if (box) box.textContent = String(n);
+    }).catch(() => { const box = document.getElementById('tr-count'); if (box) box.textContent = '—'; }));
     if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   });
 })();

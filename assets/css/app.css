@@ -2137,3 +2137,41 @@ html[dir="rtl"] h1[lang="om"], html[dir="rtl"] p[lang="om"], html[dir="rtl"] p[l
   .strip-links .mini-store { justify-content: center; width: 100%; min-height: 40px !important; }
   .route-opt .app-strip { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Holidays: the season wheel (seasons.js); without JavaScript the four cards show as a list ---------- */
+.season-wheel { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--sp-6); align-items: center; }
+.season-ring-wrap { display: flex; justify-content: center; }
+.season-ring { width: 100%; max-width: 340px; height: auto; overflow: visible; }
+.season-ring .arc { cursor: pointer; transition: transform .4s cubic-bezier(.2, .7, .2, 1); outline: none; }
+.season-ring .arc path { fill: var(--c-inverse); transition: fill .2s ease; }
+.season-ring .arc:nth-child(even) path { fill: var(--c-inverse-2); }
+.season-ring .arc:hover path { fill: var(--c-brand-strong); }
+.season-ring .arc.on path { fill: var(--c-accent); }
+.season-ring .arc:focus-visible path { stroke: var(--c-focus); stroke-width: 4; }
+.season-ring .arc-name { fill: var(--c-on-inverse); font: 800 20px var(--font); }
+.season-ring .arc-months { fill: var(--c-on-inverse); opacity: .85; font: 600 11.5px var(--font); }
+.season-ring .arc.on .arc-name, .season-ring .arc.on .arc-months { fill: #fff; opacity: 1; }
+.season-ring .ring-centre { fill: var(--c-surface); stroke: var(--c-line); }
+.season-ring .centre-name { fill: var(--c-text); font: 800 26px var(--font); }
+.season-ring .centre-sub { fill: var(--c-accent-text); font: 700 13px var(--font); }
+.season-ring .now-dot { fill: var(--c-accent); }
+.has-wheel .season-list { display: block; }
+.has-wheel .season-card { padding: var(--sp-5) var(--sp-6); min-height: 200px; }
+.has-wheel .season-card h3 { font-size: var(--fs-2xl); }
+.has-wheel .season-card p { font-size: var(--fs-md); }
+.has-wheel .season-card[hidden] { display: none; }
+@media (prefers-color-scheme: dark) {
+  .season-ring .arc path { fill: #2C3A31; }
+  .season-ring .arc:nth-child(even) path { fill: #24302A; }
+  .season-ring .arc:hover path { fill: #36473C; }
+  .season-ring .arc.on path { fill: var(--c-accent); }
+  .season-ring .arc.on .arc-name, .season-ring .arc.on .arc-months { fill: #1B120D; }
+}
+@media (max-width: 760px) {
+  .season-wheel { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .season-ring { max-width: 300px; }
+  .has-wheel .season-card { padding: var(--sp-4) var(--sp-5); min-height: 0; }
+  .has-wheel .season-card h3 { font-size: var(--fs-xl); }
+  .has-wheel .season-card p { font-size: var(--fs-base); }
+}
+@media (prefers-reduced-motion: reduce) { .season-ring .arc { transition: none; } }

@@ -853,5 +853,6 @@
  "Filter": "تصفية",
  "{name} is today": "{name} اليوم",
  "Next holiday: {name}, tomorrow": "العيد القادم: {name}، غدًا",
- "Next holiday: {name}, in {n} days": "العيد القادم: {name}، بعد {n} أيام"
+ "Next holiday: {name}, in {n} days": "العيد القادم: {name}، بعد {n} أيام",
+ "Now": "الآن"
 }
