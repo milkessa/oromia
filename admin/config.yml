@@ -119,6 +119,7 @@ collections:
               - { label: "Banks", name: bank, widget: object, fields: *catlabel }
               - { label: "Education", name: edu, widget: object, fields: *catlabel }
               - { label: "Culture", name: culture, widget: object, fields: *catlabel }
+              - { label: "Customer support", name: support, widget: object, fields: *catlabel }
 
       - name: places
         label: "Places to visit"
