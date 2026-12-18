@@ -1,0 +1,5 @@
+== no-label (1)
+   my: input.sr-only
+== small-target (1)
+   my: input.sr-only 2x2
+TOTAL 2

@@ -1,0 +1,6 @@
+{"page": "home", "prof": "slow4g", "fcp": 900, "lcp": 900, "cls": 0, "load": 1094, "kb": 124, "req": 20, "types": {"Document": 4, "Script": 38, "Stylesheet": 34, "Fetch": 46, "Image": 3}}
+{"page": "contribute", "prof": "slow4g", "fcp": 856, "lcp": 856, "cls": 0, "load": 1065, "kb": 205, "req": 21, "types": {"Document": 2, "Script": 39, "Stylesheet": 34, "Fetch": 128, "Image": 3}}
+{"page": "events", "prof": "slow4g", "fcp": 788, "lcp": 788, "cls": 0, "load": 1000, "kb": 71, "req": 10, "types": {"Document": 2, "Script": 30, "Stylesheet": 34, "Fetch": 3, "Image": 3}}
+{"page": "home", "prof": "slow3g", "fcp": 2468, "lcp": 2468, "cls": 0, "load": 3115, "kb": 124, "req": 20, "types": {"Document": 4, "Script": 38, "Stylesheet": 34, "Fetch": 46, "Image": 3}}
+{"page": "contribute", "prof": "slow3g", "fcp": 2420, "lcp": 2420, "cls": 0, "load": 3053, "kb": 101, "req": 16, "types": {"Document": 2, "Script": 39, "Stylesheet": 34, "Fetch": 25, "Image": 3}}
+{"page": "events", "prof": "slow3g", "fcp": 2232, "lcp": 2232, "cls": 0, "load": 2848, "kb": 71, "req": 10, "types": {"Document": 2, "Script": 30, "Stylesheet": 34, "Fetch": 3, "Image": 3}}

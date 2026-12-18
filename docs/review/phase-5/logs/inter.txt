@@ -1,0 +1,14 @@
+tabs ['Lessons', 'true', '-1,0,-1', 'tabpanel', True]
+after start focus: q Akkam? 
+tab -> Show the meaning
+after show: flash-meaning Hello, how are you?
+tab2 -> Not yet
+after yes: q Nagaa. 
+quiz: quiz-feedback | Right: Akkam bultan? means “Good morning (how did you spend the night?)”.
+export keys ['oromia.saved', 'oromia.lessons']
+import:  ['5', '"0911"', '[{"type":"city","id":"jimma","name":"Jimmaa"}]']
+dialog open: Cancel
+after esc: [False, 'Clear everything', True]
+pack: {"words":{"date":"2026-12-18","bytes":292175,"partial":false}} 9
+palette: Bishooftuu | Bishooftuu crater lakes and Hora Arsadi | Bishoftu General Hospital :: 4 results
+errors []

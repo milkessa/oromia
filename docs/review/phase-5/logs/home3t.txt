@@ -1,0 +1,4 @@
+offline home after one visit: {'tree': True, 'em': 3, 'phrase': 'Hospitaalli eessa jira? ', 'cities': 9, 'holiday': 'Next holiday: Genna (Ethiopian Christmas), in 20 days', 'h': 4889}
+tab order: ['Skip to content [ring]', 'oromiyaa.et home [ring]', 'Search oromiyaa.et [ring]', 'Language: English [ring]', 'My Oromiyaa: saved places an [ring]', 'Search a town, a place or a  [ring]', 'Map [ring]', 'Cities [ring]', 'Plan a trip [ring]', 'Culture [ring]', 'Learn Afaan Oromoo [ring]', 'Directory [ring]', 'Holidays [ring]', 'Open the map [ring]']
+small targets: []
+errors []

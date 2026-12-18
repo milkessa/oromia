@@ -1,0 +1,8 @@
+caches after first visit [['oromia-v76', 25], ['oromia-packs', 0]]
+words -> Afaan Oromoo phrasebook · oromiyaa.et | h1: Speak a little Afaan Oromoo
+tools -> Tools · oromiyaa.et | h1: Handy for every day in Oromia
+directory -> Directory · oromiyaa.et | h1: Where is it, and who do I call?
+culture -> Offline · oromiyaa.et | h1: You’re offline
+nonexistent-page -> Offline · oromiyaa.et | h1: You’re offline
+uncached json offline: network error (correct)
+visited json offline: json ok 4

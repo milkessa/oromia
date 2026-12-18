@@ -1,0 +1,11 @@
+branch menu ['Culture', 'culture']
+mood tab Bale Mountains National Park
+next idea Awash National Park
+surprise ['Lakes and craters', 'Lake Langano']
+trip 7 days ['7 days', 'Finfinnee1 day | Roobee4 days | Jimmaa2 days', 'plan#d=7&i=lakes%2Cculture%2Cmountains%2Cwildlife%2Ccoffee%2Chiking%2Ccity&s=1']
+gadaa +16 years Years 17–24 of 40 · class 3 of 5 leads
+autoplay ['Pause', 'true']
+season keys ['season-arfaasaa']
+did you know [False, 'The Ethiopian wolf, one of the rarest wi']
+another fact Arabica coffee first grew wild in the fo
+errors []
