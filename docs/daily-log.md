@@ -2,6 +2,22 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-18
+
+**Checked:** all 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no missing local images, 303 internal links working, none ending in .html); home page 2,895 px tall at 360 px; all data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (60 URLs); six languages render, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
+
+**Fixed:** city pages in Afaan Oromoo pushed the page 29 px sideways on phones, because the three emergency buttons in the side card could not fit "Ambulaansii" in a third of the card. The buttons now wrap to two rows when a label does not fit (all languages; in English "Fire and rescue" also no longer breaks onto three lines) (COMMIT). sw.js v75.
+
+**Still open:**
+- Travel advisory in `data/zones.json` is still dated 2026-08-27; travel.state.gov could not be opened from this run, so nothing was changed.
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty, waiting for announcements.
+- In Afaan Oromoo, some labels still show in English: the app categories on /apps (Banks, Messaging, Mobile money, Rides ...), "Apps to download" on /ready and /travel, "City life" and "Wildlife" on /plan, "Oromo festival" on /events, "Voice" on /contribute, and the prayer names (Fajr, Dhuhr ...; these are usually kept as they are).
+
+**Ideas for the owner:**
+- Ask a native speaker to supply Afaan Oromoo for the English labels listed above (about 15 short words); I can add them once given, rather than drafting Oromo myself.
+- Re-check the US and UK travel advice for Ethiopia and update `issued` in `data/zones.json`.
+- `data/feedback.json` is still not in the /admin editor; add it if the team wants to change the beta-feedback dates without GitHub.
+
 ## 2026-12-17
 
 **Checked:** the merged phase 4 site. All 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no horizontal overflow, no missing local images, 264 internal links working, none ending in .html); home page 2,755 px tall at 360 px; all data/*.json parse; every editor-managed field is in admin/config.yml (one gap, fixed below); sitemap.xml matches pages, cities and places (60 URLs); six languages render, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current.
