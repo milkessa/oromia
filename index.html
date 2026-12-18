@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=75">
+<link rel="stylesheet" href="assets/css/app.css?v=76">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="home">
@@ -64,21 +64,21 @@
         </svg>
         <div class="tree-slot" id="tree-slot" role="img" aria-label="An assembly of Oromo elders seated in a circle under a great odaa tree"></div>
         <div class="leaves" id="leaves" aria-hidden="true"></div>
+        <div class="branches" id="branches" role="group" aria-label="Where to go on this site"></div>
+        <div class="branch-card" aria-live="polite">
+          <div class="branch-text"><h2 id="branch-title">Kaartaa · Map</h2><p id="branch-line">Every zone, town and place, with its travel status.</p></div>
+          <a class="round-go" id="branch-go" href="map" aria-label="Open the map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="home-sec" aria-labelledby="go-h">
+  <section class="dyk-sec" aria-label="Did you know?">
     <div class="wrap">
-      <h2 class="home-h" id="go-h" data-bi>Jalqaba · Start here</h2>
-      <ul class="gateway" role="list">
-        <li><a class="gw-tile" href="cities"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M14 11h2M14 15h2"/></svg></span><span class="gw-text"><strong data-bi>Magaalota · Cities and places</strong><span>Towns, lakes, parks and heritage sites</span></span></a></li>
-        <li><a class="gw-tile" href="map"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="gw-text"><strong data-bi>Kaartaa · Map</strong><span>Every zone, with its travel status</span></span></a></li>
-        <li><a class="gw-tile" href="plan"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="gw-text"><strong data-bi>Karoora · Plan a trip</strong><span>A day-by-day plan in seconds</span></span></a></li>
-        <li><a class="gw-tile" href="words#lessons"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg></span><span class="gw-text"><strong data-bi>Barnoota · Learn Afaan Oromoo</strong><span>Short lessons, phrases and a quiz</span></span></a></li>
-        <li><a class="gw-tile" href="directory"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="gw-text"><strong data-bi>Teessoo · Directory</strong><span>Hospitals, offices, banks, transport</span></span></a></li>
-        <li><a class="gw-tile" href="events"><span class="gw-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg></span><span class="gw-text"><strong data-bi>Ayyaanota · Holidays</strong><span>Festivals and dates in both calendars</span></span></a></li>
-      </ul>
+      <div class="dyk" id="dyk" hidden>
+        <span class="dyk-ico" aria-hidden="true">?</span>
+        <div class="dyk-body"><p class="dyk-label">Did you know?</p><p class="dyk-text" id="dyk-text" lang="en" aria-live="polite"></p></div>
+        <div class="dyk-actions"><a class="dyk-more" id="dyk-more" href="culture">Read more</a><button class="dyk-next" type="button" id="dyk-next">Another one</button></div>
+      </div>
     </div>
   </section>
 
@@ -94,6 +94,44 @@
     </div>
   </section>
 
+  <section class="home-sec" id="moods" aria-labelledby="moods-h">
+    <div class="wrap">
+      <div class="home-h-row"><h2 class="home-h" id="moods-h" data-bi>Maal si gammachiisa? · What are you in the mood for?</h2><button class="btn btn-line surprise" id="surprise" type="button"><span aria-hidden="true">✦</span> Surprise me</button></div>
+      <div class="mood-tabs" id="mood-tabs" role="group" aria-label="Moods"></div>
+      <div class="mood-stage" id="mood-stage" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="home-sec" id="trip" aria-labelledby="trip-h">
+    <div class="wrap">
+      <h2 class="home-h" id="trip-h" data-bi>Yeroo hammam qabda? · How long do you have?</h2>
+      <div class="trip-tabs" id="trip-tabs" role="group" aria-label="Trip length"></div>
+      <div class="trip-plan" id="trip-plan" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="home-sec seasons-sec" id="seasons" aria-labelledby="seasons-h">
+    <div class="wrap">
+      <h2 class="home-h" id="seasons-h" data-bi>Waqtiilee · The four Oromo seasons</h2>
+      <ul class="season-list" role="list">
+        <li class="season-card" id="season-birra"><h3>Birra <span class="season-months">Sep – Nov</span></h3><p>The rains end and the hills turn green and gold. Irreecha opens the season at Hora Arsadi. The best time for crater lakes.</p><p class="season-go">Good now: <a href="place?p=bishoftu-lakes">Irreecha at Hora Arsadi</a> · <a href="place?p=wanchi-dandi">Wanchi–Dandi</a> · <a href="place?p=dendi">Dendi crater lake</a></p></li>
+        <li class="season-card" id="season-bona"><h3>Bona <span class="season-months">Dec – Feb</span></h3><p>The dry season: clear skies, cold nights in the highlands and easier roads. The best time to trek and to see wildlife.</p><p class="season-go">Good now: <a href="place?p=bale-mountains">Bale Mountains</a> · <a href="place?p=babile">Babile Elephant Sanctuary</a> · <a href="place?p=awash">Awash National Park</a></p></li>
+        <li class="season-card" id="season-arfaasaa"><h3>Arfaasaa <span class="season-months">Mar – May</span></h3><p>The short rains. Planting begins, the Rift Valley lakes fill with birds and the lowlands come alive.</p><p class="season-go">Good now: <a href="place?p=abijata-shalla">Abijata-Shalla</a> · <a href="place?p=batu">Lake Batu</a> · <a href="place?p=arsi-mountains">Arsi Mountains</a></p></li>
+        <li class="season-card" id="season-ganna"><h3>Ganna <span class="season-months">Jun – Aug</span></h3><p>The long rains. Coffee forests are at their greenest and some roads are hard going. A good time for towns, culture and museums.</p><p class="season-go">Good now: <a href="place?p=abba-jifar">Abba Jifar palace</a> · <a href="place?p=nekemte-museum">Nekemte museum</a> · <a href="place?p=sof-umar">Sof Umar cave</a></p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="home-sec" id="gadaa" aria-labelledby="gadaa-h">
+    <div class="wrap gadaa">
+      <div class="gadaa-text">
+        <h2 class="home-h" id="gadaa-h" data-bi>Sirna Gadaa · Power changes hands every eight years</h2>
+        <p class="gadaa-lead">Under Gadaa, five classes take turns to lead, each for eight years, in a forty-year cycle. UNESCO lists it as intangible cultural heritage of humanity.</p>
+        <div class="row"><button class="btn btn-red" id="pass" type="button">Pass power on: +8 years</button> <button class="btn btn-line" id="autoplay" type="button" aria-pressed="false">Play the cycle</button></div>
+        <div class="years" aria-hidden="true"><div class="years-fill" id="years-fill"></div></div>
+        <p class="gadaa-status" id="gadaa-status" aria-live="polite">Years 1–8 of 40 · class 1 of 5 leads</p>
+        <a class="more-link" href="culture">More about Gadaa</a>
+      </div>
+      <svg class="gadaa-wheel" id="wheel" viewBox="0 0 320 320" role="img" aria-label="The five Gadaa classes in a circle; the one at the top leads"></svg>
+    </div>
+  </section>
   <section class="home-sec" aria-labelledby="disc-h">
     <div class="wrap">
       <div class="home-h-row"><h2 class="home-h" id="disc-h" data-bi>Daawwannaa · Discover Oromia</h2><a class="more-link" href="cities">All cities</a></div>
@@ -130,8 +168,10 @@
 
 <div id="site-footer"></div>
 
-<script src="assets/js/common.js?v=75"></script>
-<script src="assets/js/home.js?v=75"></script>
-<script src="assets/js/delight.js?v=75"></script>
+<script src="assets/js/common.js?v=76"></script>
+<script src="assets/js/home.js?v=76"></script>
+<script src="assets/js/delight.js?v=76"></script>
+<script src="assets/js/home-play.js?v=76"></script>
+<script src="assets/js/seasons.js?v=76"></script>
 </body>
 </html>

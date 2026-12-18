@@ -1,0 +1,25 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def m():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); c=await b.new_context(viewport={'width':390,'height':844},service_workers='block'); pg=await c.new_page()
+        errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:150]))
+        await pg.goto('http://localhost:8767/'); await pg.wait_for_timeout(1200)
+        await pg.click('.branch:has-text("Culture")'); r1=await pg.evaluate("[document.getElementById('branch-title').textContent, document.getElementById('branch-go').getAttribute('href')]")
+        await pg.locator('#moods').scroll_into_view_if_needed(); await pg.wait_for_timeout(1200)
+        await pg.click('.mood-tab:has-text("Wildlife")'); r2=await pg.evaluate("document.querySelector('.mood-hero h3').textContent")
+        await pg.click('.mood-hero .btn-glass'); r3=await pg.evaluate("document.querySelector('.mood-hero h3').textContent")
+        await pg.click('#surprise'); await pg.wait_for_timeout(1500); r4=await pg.evaluate("[document.querySelector('.mood-tab[aria-pressed=true]').textContent, document.querySelector('.mood-hero h3').textContent]")
+        await pg.locator('#trip').scroll_into_view_if_needed(); await pg.wait_for_timeout(1000)
+        await pg.get_by_role('button', name='A week', exact=True).click(); r5=await pg.evaluate("[document.querySelector('.tp-big').textContent, [...document.querySelectorAll('.tp-route li')].map(l=>l.textContent).join(' | '), document.querySelector('#trip-plan a').getAttribute('href')]")
+        await pg.locator('#gadaa').scroll_into_view_if_needed(); await pg.wait_for_timeout(800)
+        await pg.click('#pass'); await pg.click('#pass'); await pg.wait_for_timeout(300); r6=await pg.evaluate("document.getElementById('gadaa-status').textContent")
+        await pg.click('#autoplay'); r7=await pg.evaluate("[document.getElementById('autoplay').textContent, document.getElementById('autoplay').getAttribute('aria-pressed')]"); await pg.click('#autoplay')
+        await pg.locator('#seasons').scroll_into_view_if_needed(); await pg.wait_for_timeout(300)
+        await pg.focus('.arc.on'); await pg.keyboard.press('ArrowRight'); r8=await pg.evaluate("[...document.querySelectorAll('#seasons .season-card')].filter(c=>!c.hidden).map(c=>c.id)")
+        r9=await pg.evaluate("[document.getElementById('dyk').hidden, document.getElementById('dyk-text').textContent.slice(0,40)]")
+        await pg.click('#dyk-next'); r10=await pg.evaluate("document.getElementById('dyk-text').textContent.slice(0,40)")
+        for x in [('branch menu',r1),('mood tab',r2),('next idea',r3),('surprise',r4),('trip 7 days',r5),('gadaa +16 years',r6),('autoplay',r7),('season keys',r8),('did you know',r9),('another fact',r10)]: print(*x)
+        print('errors', errs)
+        await b.close()
+asyncio.run(m())

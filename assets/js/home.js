@@ -1,6 +1,6 @@
-/* Home page: a short gateway. Greeting by time of day, the odaa tree, search, emergency numbers (shared list),
+/* Home page: greeting by time of day, the odaa tree, search, emergency numbers (shared list),
  * a strip of cities, the next holiday, a phrase and the proverb of the day, and a My Oromiyaa summary.
- * The trip planner, seasons, Gadaa, media and the campaign live on their own pages. */
+ * The menu on the tree, moods, the quick trip planner and the Gadaa wheel are home-play.js; seasons are seasons.js. */
 (function () {
   const O = window.Oromia;
   const { el, onLang, store } = O;
