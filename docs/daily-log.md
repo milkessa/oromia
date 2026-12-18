@@ -6,7 +6,7 @@ Newest first. Written by the daily caretaker run.
 
 **Checked:** all 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no missing local images, 303 internal links working, none ending in .html); home page 2,895 px tall at 360 px; all data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (60 URLs); six languages render, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
 
-**Fixed:** city pages in Afaan Oromoo pushed the page 29 px sideways on phones, because the three emergency buttons in the side card could not fit "Ambulaansii" in a third of the card. The buttons now wrap to two rows when a label does not fit (all languages; in English "Fire and rescue" also no longer breaks onto three lines) (COMMIT). sw.js v75.
+**Fixed:** city pages in Afaan Oromoo pushed the page 29 px sideways on phones, because the three emergency buttons in the side card could not fit "Ambulaansii" in a third of the card. The buttons now wrap to two rows when a label does not fit (all languages; in English "Fire and rescue" also no longer breaks onto three lines) (66c4ab4). sw.js v75.
 
 **Still open:**
 - Travel advisory in `data/zones.json` is still dated 2026-08-27; travel.state.gov could not be opened from this run, so nothing was changed.
