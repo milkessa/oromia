@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eessa haa deemnu? Where shall we go? · oromiyaa.et</title>
+<meta name="description" content="Coffee, music, football, hikes and study groups across Oromia: find something to go to, tell your friends, and add your own event.">
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="oromiyaa.et">
+<meta property="og:title" content="Eessa haa deemnu? Where shall we go? · oromiyaa.et">
+<meta property="og:description" content="Coffee, music, football, hikes and study groups across Oromia: find something to go to, tell your friends, and add your own event.">
+<meta property="og:url" content="https://oromiyaa.et/eessa">
+<meta property="og:image" content="https://oromiyaa.et/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oromiyaa.et/eessa">
+<!-- /share -->
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=77">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="eessa">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head eessa-head">
+    <p class="kicker">Walitti dhufeenya · Meet up</p>
+    <h1><span lang="om">Eessa haa deemnu?</span> <span class="eessa-sub">Where shall we go?</span></h1>
+    <p>Coffee, music, football, hikes, study groups and more across Oromia and online. Find something to go to, tell your friends you’re going, and add your own event.</p>
+    <div class="row eessa-cta">
+      <a class="btn btn-red" href="#add">Add your event</a>
+      <a class="btn btn-line" href="#mine" id="mine-link" hidden>My plans</a>
+    </div>
+  </div>
+
+  <section id="mine" class="eessa-mine" aria-labelledby="mine-h" hidden>
+    <h2 class="section-title" id="mine-h">My plans</h2>
+    <div id="mine-list" class="eessa-mine-list"></div>
+  </section>
+
+  <section class="eessa-find" aria-labelledby="find-h">
+    <h2 class="section-title" id="find-h">What’s on</h2>
+    <div class="eessa-filters">
+      <div class="pill-group" role="group" aria-label="When" id="f-when"></div>
+      <div class="eessa-selects">
+        <label class="sr-only" for="f-type">Kind of event</label>
+        <select class="select" id="f-type"></select>
+        <label class="sr-only" for="f-city">Where</label>
+        <select class="select" id="f-city"></select>
+        <label class="check-line" for="f-free"><input type="checkbox" id="f-free"><span>Free only</span></label>
+      </div>
+    </div>
+    <p class="count" id="f-count" aria-live="polite"></p>
+    <div id="list" class="eessa-list"><p class="count">Loading…</p></div>
+  </section>
+
+  <section class="eessa-days" aria-labelledby="days-h">
+    <h2 class="section-title" id="days-h">Big days coming up</h2>
+    <p class="lede-sm">Public holidays and festivals, when the whole region goes out. <a href="events">All holidays</a></p>
+    <ul id="days" class="eessa-days-list" role="list"></ul>
+  </section>
+
+  <section id="add" class="eessa-add" aria-labelledby="add-h">
+    <h2 class="section-title" id="add-h">Add your event</h2>
+    <p class="lede-sm">Tell us about it and the team will check it before it goes up, usually within a few days. It’s free.</p>
+    <div id="add-form"></div>
+  </section>
+
+  <section class="eessa-safe" aria-labelledby="safe-h">
+    <h2 class="section-title" id="safe-h">Meeting new people safely</h2>
+    <ul class="eessa-tips" role="list">
+      <li><strong>Meet in public.</strong> Cafés, parks, stadiums and halls, in daylight when you can.</li>
+      <li><strong>Tell someone.</strong> Share the event with a friend or family member before you go.</li>
+      <li><strong>Never pay in advance to a stranger.</strong> Pay at the door, or only through an organiser you know.</li>
+      <li><strong>Trust your feeling.</strong> You can leave at any time. If a listing looks wrong, use “Report” on it.</li>
+      <li><strong>In an emergency:</strong> <a href="tools#emergency" data-em-summary>Emergency numbers</a></li>
+    </ul>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/common.js?v=77"></script>
+<script src="assets/js/eessa.js?v=77"></script>
+</body>
+</html>

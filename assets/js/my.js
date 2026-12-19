@@ -206,8 +206,19 @@
     return el('p', { class: 'note', text: /iPhone|iPad|iPod/.test(navigator.userAgent) ? O.tf('On iPhone: tap Share in Safari, then “Add to Home Screen”.') : O.tf('To keep it like an app: open your browser menu and choose “Install app” or “Add to Home screen”.') });
   }
 
+  // Events marked "I'm going" on Eessa haa deemnu? (/eessa), still to come.
+  function goingCard() {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const list = Object.entries(store.get('oromia.going', {})).filter(([, v]) => new Date(v.date + 'T00:00:00') >= t0).sort((a, b) => a[1].date.localeCompare(b[1].date));
+    return card('My plans', [
+      list.length ? el('ul', {}, list.map(([id, v]) => el('li', {}, [
+        el('a', { href: 'eessa#e=' + encodeURIComponent(id), class: 'ugc', dir: 'auto', text: v.title }), ' · ' + O.fmtDate(v.date) + (v.start ? ' ' + v.start : '')
+      ]))) : el('p', { class: 'note', text: 'Nothing planned yet. Tap “I’m going” on a meetup and it appears here.' })
+    ], [link('eessa', 'Eessa haa deemnu?')]);
+  }
+
   function draw() {
-    document.getElementById('my-body').replaceChildren(learnCard(), savedCard(), tripCard(), offlineCard(), contribCard(), settingsCard(), dataCard());
+    document.getElementById('my-body').replaceChildren(learnCard(), goingCard(), savedCard(), tripCard(), offlineCard(), contribCard(), settingsCard(), dataCard());
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
