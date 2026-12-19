@@ -194,6 +194,37 @@ collections:
               - { label: "Type", name: type, widget: string }
               - { label: "About", name: about, widget: text, required: false }
 
+      - name: meetups
+        label: "Eessa haa deemnu? (community events)"
+        file: data/meetups.json
+        fields:
+          - *notes
+          - label: "Events (checked by the team)"
+            name: events
+            widget: list
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { label: "ID (from the form's 'id' line)", name: id, widget: string }
+              - { label: "Name of the event", name: title, widget: string }
+              - { label: "Kind", name: type, widget: select, options: [coffee, music, sport, outdoors, culture, faith, learning, volunteer, business, family, diaspora] }
+              - { label: "Date (YYYY-MM-DD)", name: date, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'Use YYYY-MM-DD'] }
+              - { label: "How often", name: repeat, widget: select, options: [once, weekly, monthly], default: once }
+              - { label: "Repeats until (YYYY-MM-DD, optional)", name: until, widget: string, required: false }
+              - { label: "Starts (HH:MM, 24-hour)", name: start, widget: string, required: false }
+              - { label: "Ends (HH:MM, optional)", name: end, widget: string, required: false }
+              - { label: "Online", name: online, widget: boolean, default: false }
+              - { label: "City ID (finfinnee, adama…) or town name", name: city, widget: string, required: false }
+              - { label: "Where exactly", name: venue, widget: string, required: false }
+              - { label: "Map link (https://…)", name: map, widget: string, required: false }
+              - { label: "Free", name: free, widget: boolean, default: true }
+              - { label: "Price (if not free)", name: price, widget: string, required: false }
+              - { label: "Languages spoken", name: languages, widget: string, required: false }
+              - { label: "Who it's for", name: audience, widget: select, options: [Everyone, Women only, Young people, Students, Families], default: Everyone }
+              - { label: "About it", name: about, widget: text }
+              - { label: "Group chat link (https://…)", name: group, widget: string, required: false }
+              - { label: "Organiser", name: organiser, widget: string, required: false }
+              - { label: "Public contact (only if the organiser ticked 'show it')", name: contact, widget: string, required: false }
+
       - name: operators
         label: "Tour operators"
         file: data/operators.json
