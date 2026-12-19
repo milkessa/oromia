@@ -2,6 +2,20 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-19
+
+**Checked:** all 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no horizontal overflow, no missing local images, 252 internal links working, none ending in .html); home page 2,690 px tall at 360 px; all data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places; six languages render on home, city, place, tools, culture, apps and plan, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; unknown place and city ids show their "not yet" messages; quick accessibility pass (one h1 per page, no skipped heading levels, names on buttons and links, labels on inputs, no duplicate ids) found nothing; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current.
+
+**Fixed:** nothing needed fixing; no site change today.
+
+**Still open:**
+- Travel advisory in `data/zones.json` is still dated 2026-08-27; travel.state.gov could not be opened from this run, so nothing was changed.
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty, waiting for announcements.
+- Afaan Oromoo labels still in English (see 2026-12-18).
+
+**Ideas for the owner:**
+- Same as 2026-12-18. The travel advisory re-check is now the oldest open item (almost four months).
+
 ## 2026-12-18
 
 **Checked:** all 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no missing local images, 303 internal links working, none ending in .html); home page 2,895 px tall at 360 px; all data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (60 URLs); six languages render, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
