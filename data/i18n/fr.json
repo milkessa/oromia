@@ -1015,5 +1015,15 @@
  "Nothing planned yet. Tap “I’m going” on a meetup and it appears here.": "Rien de prévu pour l’instant. Touchez « J’y vais » sur une rencontre et elle apparaîtra ici.",
  "Community meetups: coffee, football, hikes, music. Find one or add your own →": "Rencontres locales : café, foot, randonnées, musique. Trouvez-en une ou ajoutez la vôtre →",
  "Community meetups, and add your own": "Rencontres locales, et ajoutez la vôtre",
- "Meet up": "Rencontres"
+ "Meet up": "Rencontres",
+ "Just added by you. Others will see it within a few minutes.": "Vous venez de l’ajouter. Les autres le verront d’ici quelques minutes.",
+ "Added by the community. Not checked by the team.": "Ajouté par la communauté. Non vérifié par l’équipe.",
+ "Added by you": "Ajouté par vous",
+ "Use a Google Maps or OpenStreetMap link that starts with https://": "Utilisez un lien Google Maps ou OpenStreetMap commençant par https://",
+ "Use a Telegram, WhatsApp or Facebook group link that starts with https://": "Utilisez un lien de groupe Telegram, WhatsApp ou Facebook commençant par https://",
+ "Galatoomi! Your event is on the page.": "Galatoomi ! Votre événement est en ligne.",
+ "You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.": "Vous le voyez déjà ; les autres le verront d’ici quelques minutes. Partagez-le avec « Inviter des amis ».",
+ "See your event": "Voir votre événement",
+ "It goes on the page as soon as you send it, for everyone to see. It’s free.": "Il apparaît sur la page dès l’envoi, visible par tous. C’est gratuit.",
+ "Add it to the page": "L’ajouter à la page"
 }

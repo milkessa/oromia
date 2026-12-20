@@ -998,5 +998,15 @@
  "Nothing planned yet. Tap “I’m going” on a meetup and it appears here.": "እስካሁን ዕቅድ የለም። በአንድ ስብሰባ ላይ “እሄዳለሁ” ይንኩ፤ እዚህ ይታያል።",
  "Community meetups: coffee, football, hikes, music. Find one or add your own →": "የማኅበረሰብ ስብሰባዎች፦ ቡና፣ እግር ኳስ፣ የእግር ጉዞ፣ ሙዚቃ። አንዱን ያግኙ ወይም የራስዎን ያክሉ →",
  "Community meetups, and add your own": "የማኅበረሰብ ስብሰባዎች፣ የራስዎንም ያክሉ",
- "Meet up": "ስብሰባ"
+ "Meet up": "ስብሰባ",
+ "Just added by you. Others will see it within a few minutes.": "አሁን እርስዎ አከሉት። ሌሎች በጥቂት ደቂቃዎች ውስጥ ያዩታል።",
+ "Added by the community. Not checked by the team.": "በማኅበረሰቡ የታከለ። ቡድኑ አላረጋገጠውም።",
+ "Added by you": "እርስዎ ያከሉት",
+ "Use a Google Maps or OpenStreetMap link that starts with https://": "በ https:// የሚጀምር የ Google Maps ወይም OpenStreetMap ሊንክ ይጠቀሙ",
+ "Use a Telegram, WhatsApp or Facebook group link that starts with https://": "በ https:// የሚጀምር የቴሌግራም፣ የዋትስአፕ ወይም የፌስቡክ ቡድን ሊንክ ይጠቀሙ",
+ "Galatoomi! Your event is on the page.": "ገለቶሚ! ዝግጅትዎ በገጹ ላይ ወጥቷል።",
+ "You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.": "አሁን ማየት ይችላሉ። ሌሎች በጥቂት ደቂቃዎች ውስጥ ያዩታል። በ“ጓደኞችን ይጋብዙ” ያጋሩት።",
+ "See your event": "ዝግጅትዎን ይመልከቱ",
+ "It goes on the page as soon as you send it, for everyone to see. It’s free.": "እንደላኩት ወዲያውኑ በገጹ ላይ ይወጣል፤ ሁሉም ያየዋል። ነጻ ነው።",
+ "Add it to the page": "ወደ ገጹ ያክሉ"
 }

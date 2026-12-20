@@ -8315,3 +8315,4 @@ input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; flex: n
 }
 .eessa-time { justify-self: start; }
 [dir="rtl"] .eessa-time { justify-self: end; }
+.eessa-unchecked { margin: 0; font-size: var(--fs-sm); color: var(--c-accent-text); }

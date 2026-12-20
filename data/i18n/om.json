@@ -940,5 +940,15 @@
  "Nothing planned yet. Tap “I’m going” on a meetup and it appears here.": "Ammaaf karoorri hin jiru. Walgahii tokko irratti “Nan deema” tuqi, as ni mul’ata.",
  "Community meetups: coffee, football, hikes, music. Find one or add your own →": "Walgahii hawaasaa: buna, kubbaa miillaa, imala lafoo, muuziqaa. Tokko barbaadi ykn kan kee dabali →",
  "Community meetups, and add your own": "Walgahii hawaasaa, kan kees dabali",
- "Meet up": "Walitti dhufeenya"
+ "Meet up": "Walitti dhufeenya",
+ "Just added by you. Others will see it within a few minutes.": "Amma si’n dabalame. Warri kaan daqiiqaa muraasa keessatti ni argu.",
+ "Added by the community. Not checked by the team.": "Hawaasaan kan dabalame. Gareen hin ilaalle.",
+ "Added by you": "Si’n kan dabalame",
+ "Use a Google Maps or OpenStreetMap link that starts with https://": "Liinkii Google Maps ykn OpenStreetMap kan https:// jalqabu fayyadami",
+ "Use a Telegram, WhatsApp or Facebook group link that starts with https://": "Liinkii garee Telegram, WhatsApp ykn Facebook kan https:// jalqabu fayyadami",
+ "Galatoomi! Your event is on the page.": "Galatoomi! Sagantaan kee fuula irra jira.",
+ "You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.": "Amma ni argita. Warri kaan daqiiqaa muraasa keessatti ni argu. “Hiriyoota afeeri” fayyadamii qooddadhu.",
+ "See your event": "Sagantaa kee ilaali",
+ "It goes on the page as soon as you send it, for everyone to see. It’s free.": "Akkuma ergiteen fuula irratti ba’a, namni hundi ni arga. Bilisa.",
+ "Add it to the page": "Fuula irratti dabali"
 }

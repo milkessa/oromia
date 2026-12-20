@@ -1027,5 +1027,15 @@
  "Nothing planned yet. Tap “I’m going” on a meetup and it appears here.": "لا خطط بعد. اضغط «سأذهب» على أي لقاء وسيظهر هنا.",
  "Community meetups: coffee, football, hikes, music. Find one or add your own →": "لقاءات مجتمعية: قهوة، كرة قدم، نزهات، موسيقى. اعثر على واحد أو أضف لقاءك ←",
  "Community meetups, and add your own": "لقاءات مجتمعية، وأضف لقاءك",
- "Meet up": "لقاءات"
+ "Meet up": "لقاءات",
+ "Just added by you. Others will see it within a few minutes.": "أضفتها للتو. سيراها الآخرون خلال دقائق.",
+ "Added by the community. Not checked by the team.": "أضافها أحد أفراد المجتمع. لم يراجعها الفريق.",
+ "Added by you": "أضفتها أنت",
+ "Use a Google Maps or OpenStreetMap link that starts with https://": "استخدم رابط Google Maps أو OpenStreetMap يبدأ بـ https://",
+ "Use a Telegram, WhatsApp or Facebook group link that starts with https://": "استخدم رابط مجموعة Telegram أو WhatsApp أو Facebook يبدأ بـ https://",
+ "Galatoomi! Your event is on the page.": "غالاتومي! فعاليتك على الصفحة الآن.",
+ "You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.": "يمكنك رؤيتها الآن، وسيراها الآخرون خلال دقائق. شاركها عبر «ادعُ أصدقاءك».",
+ "See your event": "شاهد فعاليتك",
+ "It goes on the page as soon as you send it, for everyone to see. It’s free.": "تظهر على الصفحة فور إرسالها ليراها الجميع. الخدمة مجانية.",
+ "Add it to the page": "أضفها إلى الصفحة"
 }

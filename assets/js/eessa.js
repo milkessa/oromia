@@ -26,7 +26,71 @@
   let events = [], cities = [], cfg = {}, holidays = null;
   let when = 'all', kind = '', where = '', freeOnly = false;
   const going = () => store.get('oromia.going', {});
+  // Instant mode: events go to their own Google Form, and the page reads that form's published "Public" tab.
+  // Without those two settings, the page falls back to the reviewed flow through the Contribute form.
+  const instant = () => !!(cfg.events_csv && O.googleForm(cfg.events_form_link));
   const sentEvents = () => store.get('oromia.myEvents', []);
+
+  /* ---------------------------------------------------------- events people added (published sheet) */
+  function csvRows(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  const GROUP_HOSTS = /^(t\.me|telegram\.me|chat\.whatsapp\.com|wa\.me|(www\.|m\.)?facebook\.com|fb\.me)$/i;
+  const MAP_HOSTS = /^(maps\.app\.goo\.gl|goo\.gl|(www\.)?google\.[a-z.]+|maps\.google\.[a-z.]+|(www\.)?openstreetmap\.org|osm\.org)$/i;
+  const hostOk = (u, re) => { try { const x = new URL(u); return x.protocol === 'https:' && re.test(x.hostname); } catch (e) { return false; } };
+  const yes = v => /^(yes|true|1)$/i.test((v || '').trim());
+  const cut = (v, n) => (v || '').trim().slice(0, n);
+  function normDate(v) {
+    v = (v || '').trim(); let m;
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+    if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return m[3] + '-' + pad(m[1]) + '-' + pad(m[2]);
+    return '';
+  }
+  function normTime(v) {
+    const m = (v || '').trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])?$/); if (!m) return '';
+    let h = +m[1]; if (m[3]) h = (h % 12) + (/p/i.test(m[3]) ? 12 : 0);
+    return h < 24 ? pad(h) + ':' + m[2] : '';
+  }
+  const eventId = e => 'c' + hash(e.title + '|' + e.date + '|' + (e.organiser || '').trim());
+  const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  // Columns of the "Public" tab: Sent, Title, Kind, Date, Repeat, Start, End, Online, City, Venue, Map link, Free, Price,
+  // About, Languages, Audience, Group chat link, Organiser, Public contact (the private contact is never in it).
+  function fromRow(r) {
+    const [sent, title, type, date, repeat, start, end, online, city, venue, map, free, price, about, languages, audience, group, organiser, contact] = r;
+    const e = { title: cut(title, 100), type: TYPES.some(t => t[0] === (type || '').trim()) ? type.trim() : '', date: normDate(date),
+      repeat: /^(weekly|monthly)$/.test((repeat || '').trim()) ? repeat.trim() : 'once', start: normTime(start), end: normTime(end),
+      online: yes(online), city: cut(city, 60), venue: cut(venue, 140), free: yes(free), price: cut(price, 60), about: cut(about, 1200),
+      languages: cut(languages, 80), audience: AUDIENCE.includes((audience || '').trim()) ? audience.trim() : 'Everyone',
+      map: hostOk(map, MAP_HOSTS) ? map.trim() : '', group: hostOk(group, GROUP_HOSTS) ? group.trim() : '',
+      organiser: cut(organiser, 80), contact: cut(contact, 80), community: true };
+    if (!e.title || !e.date || (!e.online && !e.venue)) return null;
+    e.id = eventId(e);
+    return e;
+  }
+  async function loadCommunity() {
+    if (!instant()) return [];
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+      const res = await fetch(cfg.events_csv, { cache: 'no-store', signal: ctl.signal }); clearTimeout(t);
+      if (!res.ok) return [];
+      return csvRows(await res.text()).slice(1).filter(r => r.length > 3).map(fromRow).filter(Boolean);
+    } catch (e) { return []; }
+  }
+  // Your own events show on your phone at once; others see them when Google refreshes the published sheet (about 5 minutes).
+  function withMine(list) {
+    const have = new Set(list.map(e => e.title + '|' + e.date));
+    return list.concat(sentEvents().filter(s => s.event && !have.has(s.event.title + '|' + s.event.date)).map(s => ({ ...s.event, justAdded: true })));
+  }
 
   /* ---------------------------------------------------------- dates and times */
   // The next date an event happens on, today or later: once, every week, or every month on the same day.
@@ -142,6 +206,7 @@
       el('div', { class: 'eessa-body' }, [
         el('p', { class: 'eessa-tags' }, tags.map(t => el('span', { text: T(t) }))),
         el('h3', { id: 'e-' + e.id + '-h', class: 'ugc', dir: 'auto', text: e.title }),
+        e.community ? el('p', { class: 'eessa-unchecked', text: e.justAdded ? T('Just added by you. Others will see it within a few minutes.') : T('Added by the community. Not checked by the team.') }) : null,
         el('ul', { class: 'eessa-meta', role: 'list' }, meta.filter(Boolean)),
         e.about ? el('p', { class: 'eessa-about ugc', dir: 'auto', text: e.about }) : null,
         e.organiser ? el('p', { class: 'note' }, [T('Organised by') + ' ', el('span', { class: 'ugc', dir: 'auto', text: e.organiser }),
@@ -204,9 +269,9 @@
       ...plans.map(([id, v]) => el('a', { class: 'eessa-plan', href: '#e=' + encodeURIComponent(id) }, [
         el('span', { class: 'eessa-plan-tag', text: T('Going') }), el('strong', { class: 'ugc', dir: 'auto', text: v.title }),
         el('span', { dir: 'auto', text: dayName(parse(v.date)) + (v.start ? ' · ' + v.start : '') + (live.has(id) ? '' : ' · ' + T('no longer listed')) })])),
-      ...sent.map(s => el('div', { class: 'eessa-plan is-sent' }, [
-        el('span', { class: 'eessa-plan-tag', text: T('Sent for review') }), el('strong', { class: 'ugc', dir: 'auto', text: s.title }),
-        el('span', { text: (parse(s.date) ? dayName(parse(s.date)) : '') + ' · ' + T('The team checks it before it goes up.') })])));
+      ...sent.map(s => el(s.event ? 'a' : 'div', { class: 'eessa-plan is-sent', href: s.event ? '#e=' + encodeURIComponent(s.event.id) : null }, [
+        el('span', { class: 'eessa-plan-tag', text: s.event ? T('Added by you') : T('Sent for review') }), el('strong', { class: 'ugc', dir: 'auto', text: s.title }),
+        el('span', { text: (parse(s.date) ? dayName(parse(s.date)) : '') + (s.event ? '' : ' · ' + T('The team checks it before it goes up.')) })])));
   }
 
   /* ---------------------------------------------------------- big days (from the holidays list) */
@@ -285,8 +350,8 @@
       if (!o.online && !o.venue) return [venue, 'Say where exactly people should go.'];
       if (!o.free && !o.price) return [price, 'Add the price, or tick “Free”.'];
       if (o.about.length < 30) return [about, 'Tell people a little more about it (at least a sentence or two).'];
-      if (o.map && !safeUrl(o.map)) return [map, 'The map link should start with https://'];
-      if (o.group && !safeUrl(o.group)) return [group, 'The group link should start with https://'];
+      if (o.map && !hostOk(o.map, MAP_HOSTS)) return [map, 'Use a Google Maps or OpenStreetMap link that starts with https://'];
+      if (o.group && !hostOk(o.group, GROUP_HOSTS)) return [group, 'Use a Telegram, WhatsApp or Facebook group link that starts with https://'];
       if (!o.organiser) return [org, 'Add the organiser’s name.'];
       if (!o.private_contact) return [priv, 'Add a phone number or Telegram name so the team can check with you.'];
       if (!agree.checked) return [agree, 'Please confirm the event follows the rules.'];
@@ -318,7 +383,7 @@
       el('label', { class: 'check-line', for: 'a-showpub' }, [showPub, el('span', { text: T('Show this contact on the page') })]),
       f('a-priv', 'Your phone or Telegram, for the team only', priv, 'Never shown on the site. The team may call to check the details.'),
       el('label', { class: 'check-line eessa-agree', for: 'a-agree' }, [agree, el('span', { text: T('It’s open to the public, legal and peaceful, and the details are true. It isn’t a political campaign or a request for money.') })]),
-      el('div', { class: 'row' }, [el('button', { class: 'btn btn-red', type: 'submit', text: T('Send for review') })]),
+      el('div', { class: 'row' }, [el('button', { class: 'btn btn-red', type: 'submit', text: instant() ? T('Add it to the page') : T('Send for review') })]),
       msg
     ]);
     // Tall boxes: the browser scrolls only far enough for the first line, which leaves them behind the phone tab bar.
@@ -332,19 +397,30 @@
       const o = collect(), bad = problem(o);
       form.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
       if (bad) { msg.textContent = T(bad[1]); bad[0].setAttribute('aria-invalid', 'true'); if (!bad[0].hidden) bad[0].focus(); return; }
-      const google = O.googleForm(cfg.google_prefilled_link);
-      const remember = () => { store.set('oromia.myEvents', sentEvents().concat([{ title: o.title, date: o.date, sent: iso(new Date()) }]).slice(-20)); drawMine(); };
+      const now = instant();
+      const google = now ? O.googleForm(cfg.events_form_link) : O.googleForm(cfg.google_prefilled_link);
+      const mine = now ? { ...o, private_contact: undefined, community: true, id: eventId(o) } : null;
+      const remember = () => {
+        store.set('oromia.myEvents', sentEvents().concat([{ title: o.title, date: o.date, sent: iso(new Date()), event: mine || undefined }]).slice(-20));
+        if (mine) { events = withMine(events); drawList(); }
+        drawMine();
+      };
       if (!google) {
         (navigator.clipboard ? navigator.clipboard.writeText(details(o)) : Promise.reject()).then(() => { msg.textContent = T('Sending isn’t set up yet. The details are copied: paste them to the team.'); }, () => { msg.textContent = T('Sending isn’t set up yet.'); });
         return;
       }
       // Order matches the Contribute form: Type, Subject, Details, Name, Credit me, Reward, Phone for reward, Page, Language.
-      google(['Event (Eessa haa deemnu)', o.title + ' · ' + o.date, details(o), o.organiser, 'no', 'no', '', 'eessa', O.lang]).then(ok => {
+      // Instant: the order of the questions in scripts/eessa-form.gs. Reviewed: the Contribute form's order.
+      const values = now
+        ? [o.title, o.type, o.date, o.repeat, o.start, o.end, o.online ? 'yes' : 'no', o.city, o.venue, o.map, o.free ? 'yes' : 'no', o.price, o.about, o.languages, o.audience, o.group, o.organiser, o.contact, o.private_contact]
+        : ['Event (Eessa haa deemnu)', o.title + ' · ' + o.date, details(o), o.organiser, 'no', 'no', '', 'eessa', O.lang];
+      google(values).then(ok => {
         if (!ok) { msg.textContent = T('It didn’t send. Check your connection and try again.'); return; }
         remember(); prefill = null;
         form.replaceChildren(el('div', { class: 'eessa-sent' }, [
-          el('p', { class: 'eessa-empty-h', text: T('Galatoomi! Your event was sent.') }),
-          el('p', { text: T('The team checks every event before it goes up, usually within a few days. It will appear under “My plans” on this phone until then.') }),
+          el('p', { class: 'eessa-empty-h', text: now ? T('Galatoomi! Your event is on the page.') : T('Galatoomi! Your event was sent.') }),
+          el('p', { text: now ? T('You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.') : T('The team checks every event before it goes up, usually within a few days. It will appear under “My plans” on this phone until then.') }),
+          now ? el('a', { class: 'btn btn-red', href: '#e=' + encodeURIComponent(mine.id), text: T('See your event') }) : null,
           el('button', { class: 'btn btn-line', type: 'button', onclick: drawForm }, [T('Add another event')])
         ]));
         form.querySelector('.eessa-sent').setAttribute('tabindex', '-1'); form.querySelector('.eessa-sent').focus();
@@ -369,7 +445,13 @@
     document.getElementById('f-free').addEventListener('change', ev => { freeOnly = ev.target.checked; drawList(); });
     const [m, c, h, k] = await Promise.all([loadJSON('data/meetups.json'), loadJSON('data/cities.json'), loadJSON('data/events.json'), loadJSON('data/contribute.json')].map(p => p.catch(() => null)));
     events = (m && m.events || []).filter(e => e && e.id && e.title); cities = c && c.cities || []; holidays = h; cfg = k || {};
+    document.getElementById('add-lede').textContent = instant()
+      ? T('It goes on the page as soon as you send it, for everyone to see. It’s free.')
+      : T('Tell us about it and the team will check it before it goes up, usually within a few days. It’s free.');
     draw(); drawForm();
+    const extra = await loadCommunity();
+    events = withMine(events.concat(extra));
+    if (extra.length || instant()) { drawList(); drawMine(); openFromHash(); }
     if (!m) document.getElementById('list').replaceChildren(el('p', { class: 'note', text: T('The events could not load. Check your connection.') }));
     openFromHash();
   });

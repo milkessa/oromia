@@ -411,6 +411,8 @@ collections:
         fields:
           - *notes
           - { label: "Google Form pre-filled link", name: google_prefilled_link, widget: string, required: false, hint: "Suggestions go here. Change only on the owner's instruction." }
+          - { label: "Events form link (Eessa haa deemnu?)", name: events_form_link, widget: string, required: false, hint: "The pre-filled link printed by scripts/eessa-form.gs. With the sheet link below, events go on the page straight away." }
+          - { label: "Events sheet (published CSV link)", name: events_csv, widget: string, required: false, hint: "File → Share → Publish to web → tab Public → CSV. Leave both empty to go back to the team checking each event first." }
           - { label: "Tally form ID", name: tally_form, widget: string, required: false, hint: "The part after tally.so/r/" }
           - { label: "Telegram link", name: telegram, widget: string, required: false }
           - { label: "Email", name: email, widget: string, required: false }

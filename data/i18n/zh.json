@@ -1027,5 +1027,15 @@
  "Nothing planned yet. Tap “I’m going” on a meetup and it appears here.": "还没有计划。在活动上点“我会去”，它就会出现在这里。",
  "Community meetups: coffee, football, hikes, music. Find one or add your own →": "社区聚会：咖啡、足球、徒步、音乐。找一个或添加你自己的 →",
  "Community meetups, and add your own": "社区聚会，也可以发起你的",
- "Meet up": "聚会"
+ "Meet up": "聚会",
+ "Just added by you. Others will see it within a few minutes.": "刚由你添加，其他人几分钟内就能看到。",
+ "Added by the community. Not checked by the team.": "由社区添加，团队未审核。",
+ "Added by you": "你添加的",
+ "Use a Google Maps or OpenStreetMap link that starts with https://": "请使用以 https:// 开头的 Google 地图或 OpenStreetMap 链接",
+ "Use a Telegram, WhatsApp or Facebook group link that starts with https://": "请使用以 https:// 开头的 Telegram、WhatsApp 或 Facebook 群组链接",
+ "Galatoomi! Your event is on the page.": "Galatoomi！你的活动已发布。",
+ "You can see it now. Others will see it within a few minutes. Share it with “Invite friends”.": "你现在就能看到，其他人几分钟内可见。用“邀请朋友”分享吧。",
+ "See your event": "查看你的活动",
+ "It goes on the page as soon as you send it, for everyone to see. It’s free.": "提交后立即发布，所有人都能看到。免费。",
+ "Add it to the page": "发布到页面"
 }
