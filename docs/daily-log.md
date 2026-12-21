@@ -2,6 +2,22 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-21
+
+**Checked:** the new /eessa page (Phase 6–7, merged 19–20 Dec) and the rest of the site. All 28 pages plus 7 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 274 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml (including the new events form and sheet links); sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events and plan, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page 5,004 px at 360 px (inside the agreed Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
+
+**Fixed / added:** on the /eessa "Add your event" form, the hints under "Where exactly" and "Group chat link" were not linked to their boxes, so screen readers skipped them; every field with a hint now announces it (086bc92). sw.js v79.
+
+**Still open:**
+- Travel advisory in `data/zones.json` still dated 2026-08-27; travel.state.gov could not be opened from this run again.
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
+- `docs/review/phase-6/eessa_t.py` tests the reviewed flow and now stops at "Send for review", because the live events form and sheet are switched on. Expected; `instant_t.py` (live flow) passes.
+- Afaan Oromoo labels still in English (see 2026-12-18).
+
+**Ideas for the owner:**
+- Re-check the US and UK travel advice for Ethiopia yourself and update `issued` in `data/zones.json` (oldest open item, almost four months; this run cannot open those sites).
+- Update the caretaker's instructions for the Phase 5 home page (height and tree menu).
+
 ## 2026-12-20
 
 **Checked:** the new interactive home page (d80d021, merged 19 Dec) and the rest of the site. All 27 pages plus 7 place and 3 city pages at 360 px and 1280 px, light and dark (no JavaScript errors, no horizontal overflow, no missing local images, 288 internal links working, none ending in .html); all data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (60 URLs); six languages render on home, city, place, tools, culture, plan, events and words, Arabic right-to-left; search answers "hospitals in Jimma", "991" and "Bishoftu"; accessibility pass on home, plan, events and culture found nothing; campaign (to 2027-04-08) and feedback (to 2027-02-07) still current.
