@@ -300,7 +300,8 @@
   let prefill = null;
   function drawForm() {
     const p = prefill || {};
-    const f = (id, label, input, hint) => el('div', { class: 'eessa-field' }, [el('label', { for: id, class: 'age-label', text: T(label) }), input, hint ? el('small', { class: 'note', id: id + '-hint', text: T(hint) }) : null]);
+    // A field with a hint also tells screen readers about it (aria-describedby).
+    const f = (id, label, input, hint) => (hint && input.setAttribute('aria-describedby', id + '-hint'), el('div', { class: 'eessa-field' }, [el('label', { for: id, class: 'age-label', text: T(label) }), input, hint ? el('small', { class: 'note', id: id + '-hint', text: T(hint) }) : null]));
     const inp = (id, attrs) => el('input', Object.assign({ id, class: 'select' }, attrs));
     const title = inp('a-title', { maxlength: '100', required: true, value: p.title ? p.title + ' meetup' : '', placeholder: T('e.g. Saturday coffee and Afaan Oromoo practice') });
     const type = el('select', { id: 'a-type', class: 'select', required: true }, [el('option', { value: '', text: T('Choose…') }), ...TYPES.map(([id, l]) => el('option', { value: id, selected: p.type === id ? true : null, text: T(l) }))]);
