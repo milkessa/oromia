@@ -5,7 +5,7 @@
  * - Pages and data: network first, saved copy when offline. Images and libraries: saved copy first.
  * - A data or script file that cannot be fetched fails as an error, never as the home page.
  * Bump VERSION whenever you change a file listed in CORE, so visitors get the new copy. */
-const VERSION = 'oromia-v79';
+const VERSION = 'oromia-v80';
 const PACKS = 'oromia-packs';
 const CORE = [
   './', 'tools', 'directory', 'offline.html',
