@@ -2,6 +2,23 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-22
+
+**Checked:** all 28 pages plus 6 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 253 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page 4,961 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
+
+**Fixed / added:** eight holiday descriptions on /events (Adwa, New Year, Meskel, Timket, the Irreecha entries) showed in English for visitors who chose Amharic, Arabic, Chinese or French; added drafts in those four languages, now in the /review queue (bb7d26e). sw.js v80.
+
+**Still open:**
+- Travel advisory in `data/zones.json` still dated 2026-08-27 (travel sites unreachable from this run).
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
+- Afaan Oromoo: the same eight descriptions plus "Oromo festival" still in English, along with the labels listed on 2026-12-18.
+- On /events a few short labels are still English in every language ("Next up:", "date tbc", "hours", "min").
+
+**Ideas for the owner:**
+- /events lists no Muslim public holidays (Eid al-Fitr, Eid al-Adha, Mawlid), even though `data/events.json` expects Eid. They could go in as "date announced each year" entries like Irreecha Tulluu, with a source. This run couldn't open a source page, so nothing was added. Your call.
+- Re-check the US and UK travel advice for Ethiopia and update `issued` in `data/zones.json` (oldest open item).
+- Update the caretaker's instructions for the Phase 5 home page (height and tree menu).
+
 ## 2026-12-21
 
 **Checked:** the new /eessa page (Phase 6–7, merged 19–20 Dec) and the rest of the site. All 28 pages plus 7 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 274 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml (including the new events form and sheet links); sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events and plan, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page 5,004 px at 360 px (inside the agreed Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
