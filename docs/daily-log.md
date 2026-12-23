@@ -2,6 +2,25 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-23
+
+**Checked:** all 28 pages plus 6 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 270 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page about 5,000 px at 360 px (Phase 5 range). Campaign and feedback still current; no event dates newly passed.
+
+**Travel advisory re-checked:** the US State Department page opened today: still Level 3, "Date issued: August 27, 2026", and its Oromia do-not-travel list names the same 15 zones as `data/zones.json`. Nothing to change; `issued` stays 2026-08-27. (The page also says "the Oromia region, with the exception of Bishoftu and Bale Mountains National Park" in its summary; see ideas.)
+
+**Fixed / added:** on /events, "Next up:", the countdown's "hours" and "min", "date tbc" and the countdown's screen-reader label were English in every language; added drafts in all five languages, plus "Oromo festival" in Afaan Oromoo. The "Next up" line now also changes when the language is switched without reloading (cacc83b). sw.js v81.
+
+**Still open:**
+- On /events the dates themselves ("Thursday, 7 January 2027") and the month abbreviations are still English in every language.
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
+- Afaan Oromoo: the eight holiday descriptions noted on 2026-12-22 still in English.
+- UK FCDO advice not compared this run.
+
+**Ideas for the owner:**
+- The US advisory's summary line covers all of Oromia except Bishoftu and Bale Mountains National Park, while its detailed list names 15 zones (what the site shows). Consider whether /travel should mention the summary wording too. Safety wording is your decision.
+- Muslim public holidays (Eid al-Fitr, Eid al-Adha, Mawlid) on /events, with a source (from 2026-12-22).
+- Update the caretaker's instructions for the Phase 5 home page (height and tree menu).
+
 ## 2026-12-22
 
 **Checked:** all 28 pages plus 6 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 253 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page 4,961 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
