@@ -2,7 +2,10 @@
 (function () {
   const O = window.Oromia;
   const { el, loadJSON, ethiopian } = O;
-  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Dates follow the chosen language, as on /eessa (browsers without that language fall back on their own).
+  // A browser without Afaan Oromoo dates would show US-style English, so it gets the site's English format instead.
+  const hasOm = (() => { try { return Intl.DateTimeFormat.supportedLocalesOf('om').length > 0; } catch (e) { return false; } })();
+  const loc = () => O.lang === 'om' ? (hasOm ? 'om-ET' : 'en-GB') : (O.lang === 'en' ? 'en-GB' : O.lang);
   let list = [], undated = [], filter = 'all', timer = null;
 
   // Ethiopian New Year falls on 12 September in the year before a Gregorian leap year.
@@ -57,7 +60,7 @@
         el('div', {}, [
           el('p', { class: 'kicker', 'data-nobi': '', style: { color: 'rgba(255,255,255,.85)' } }, [el('span', {}, [el('span', { text: 'Next up:' }), ' ', el('span', { text: next.type })])]),
           el('h2', { text: next.name }),
-          el('p', { style: { margin: '10px 0 0', fontSize: '18px', opacity: .95 }, text: next.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + etDate(next.date) })
+          el('p', { style: { margin: '10px 0 0', fontSize: '18px', opacity: .95 }, text: next.date.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + etDate(next.date) })
         ]),
         countdown(next)
       ]));
@@ -69,7 +72,7 @@
     const shown = list.filter(e => filter === 'all' || e.type === filter);
     document.getElementById('events').replaceChildren(
       ...shown.map((e, i) => el('article', { class: 'event', style: { animationDelay: (i * 40) + 'ms' } }, [
-        el('div', { class: 'when' }, [el('b', { text: String(e.date.getDate()) }), el('span', { text: MON[e.date.getMonth()] + ' ' + e.date.getFullYear() })]),
+        el('div', { class: 'when' }, [el('b', { text: String(e.date.getDate()) }), el('span', { text: e.date.toLocaleDateString(loc(), { month: 'short' }) + ' ' + e.date.getFullYear() })]),
         el('div', { class: 'info' }, [
           el('h3', { text: e.name }),
           el('span', { class: 'eth', text: (e.om ? e.om + ' · ' : '') + etDate(e.date) }),
