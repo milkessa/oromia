@@ -124,7 +124,9 @@
     const [y, m, day] = ethiopian.fromGregorian(d.getFullYear(), d.getMonth() + 1, d.getDate());
     return day + ' ' + ethiopian.monthName(m) + ' ' + y;
   }
-  const loc = () => O.lang === 'om' ? 'om-ET' : O.lang;
+  // A browser without Afaan Oromoo dates would show US-style English, so it gets the site's day-month English format instead (as on /events).
+  const hasOm = (() => { try { return Intl.DateTimeFormat.supportedLocalesOf('om').length > 0; } catch (e) { return false; } })();
+  const loc = () => O.lang === 'om' ? (hasOm ? 'om-ET' : 'en-GB') : (O.lang === 'en' ? 'en-GB' : O.lang);
   const dayName = d => d.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' });
 
   /* ---------------------------------------------------------- calendar and sharing */
