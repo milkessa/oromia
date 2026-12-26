@@ -2,6 +2,21 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-26
+
+**Checked:** all 28 pages plus 5 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 271 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page about 5,000 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
+
+**Fixed / added:** Afaan Oromoo drafts for the eight holiday descriptions on /events (Timket, Adwa, New Year, Meskel and the four Irreecha entries), which still showed in English for Oromo visitors (1c2491f). Drafts for native review. sw.js v85.
+
+**Still open:**
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
+- Travel advice sites unreachable from this run; last checked 2026-12-23.
+
+**Ideas for the owner:**
+- Muslim public holidays (Eid al-Fitr, Eid al-Adha, Mawlid) on /events, with a source (from 2026-12-22).
+- The US advisory's summary wording vs. the 15-zone list on /travel (from 2026-12-23). Your decision.
+- Update the caretaker's instructions for the Phase 5 home page (height and tree menu).
+
 ## 2026-12-25
 
 **Checked:** all 28 pages plus 5 place and 4 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 267 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs; /search left out as before). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page about 5,000 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
