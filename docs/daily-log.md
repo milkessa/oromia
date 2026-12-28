@@ -2,6 +2,23 @@
 
 Newest first. Written by the daily caretaker run.
 
+## 2026-12-28
+
+**Checked:** all 28 pages plus 5 place and 3 city pages (and unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 270 internal links working, none ending in .html. All data/*.json parse; editor fields match admin/config.yml (zones, cities, circuits are GitHub-only by design); sitemap.xml matches pages, cities and places (61 URLs; /search and /review left out as before). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page about 4,940 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
+
+**Fixed / added:** /contribute "Pick a mission" cards: the three descriptions and their links ("Start reviewing", "Record a phrase", "Add something") were English in every language; added drafts in all five, plus "Voice" (Sagalee) in Afaan Oromoo (17f216f). Drafts for native review. sw.js v87.
+
+**Still open:**
+- Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
+- Travel advice sites unreachable from this run; last checked 2026-12-23.
+- Prayer names on /city and /tools still English for Oromo visitors (may be intended).
+
+**Ideas for the owner:**
+- Muslim public holidays (Eid al-Fitr, Eid al-Adha, Mawlid) on /events, with a source (from 2026-12-22).
+- The US advisory's summary wording vs. the 15-zone list on /travel (from 2026-12-23). Your decision.
+- Update the caretaker's instructions for the Phase 5 home page (height and tree menu).
+- Add /review to sitemap.xml? It is public and linked from /contribute, but has been left out so far. Your decision.
+
 ## 2026-12-27
 
 **Checked:** all 28 pages plus 5 place and 3 city pages (and unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, 274 internal links working, none ending in .html. All data/*.json parse; every editor-managed field is in admin/config.yml; sitemap.xml matches pages, cities and places (61 URLs). Six languages render on home, city, place, tools, culture, eessa, events, plan and directory, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page 4,937 px at 360 px (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed. Accessibility scan (phase-4 a11y.py): nothing new.
