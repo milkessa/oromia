@@ -6,7 +6,7 @@ Newest first. Written by the daily caretaker run.
 
 **Checked:** all 28 pages plus 4 place and 3 city pages (including unknown ids) at 360 px and 1280 px, light and dark: no JavaScript errors, no horizontal overflow, no missing local images, internal links working, none ending in .html. All data/*.json parse; sitemap.xml matches pages, cities and places (61 URLs; /search and /review left out as before). Six languages render on home, city, place, tools, culture, events, directory, qubee, contribute and travel, Arabic right-to-left. Search answers "hospitals in Jimma", "991" and "Bishoftu". Home page about 5,050 px at 360 px on first load (Phase 5 range). Campaign (to 2027-04-08) and feedback (to 2027-02-07) still current; no event dates newly passed.
 
-**Fixed / added:** /qubee: the notes for the 13 consonants (c, ch, dh, g, j, ny, ph, q, s, sh, x, y, hudhaa) were English in every language; added drafts in all five (Amharic notes compare each sound to its Fidel letter, e.g. q like ቀ) (COMMIT). Drafts for native review. sw.js v90.
+**Fixed / added:** /qubee: the notes for the 13 consonants (c, ch, dh, g, j, ny, ph, q, s, sh, x, y, hudhaa) were English in every language; added drafts in all five (Amharic notes compare each sound to its Fidel letter, e.g. q like ቀ) (61cbbfc). Drafts for native review. sw.js v90.
 
 **Still open:**
 - Irreecha Birraa 2027 and Irreecha Tulluu dates still empty.
