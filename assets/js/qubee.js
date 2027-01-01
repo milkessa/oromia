@@ -71,7 +71,7 @@
     const box = el('div', { class: 'game', id: 'pair-game' });
     const paint = (feedback) => {
       if (pairStep >= PAIRS.length * 2) {
-        box.replaceChildren(el('p', { class: 'q', text: pairScore + ' of ' + PAIRS.length * 2 }), el('p', { text: 'Every doubled letter counts in Qubee.' }),
+        box.replaceChildren(el('p', { class: 'q', text: O.tf('{n} of {t} right', { n: pairScore, t: PAIRS.length * 2 }) }), el('p', { text: 'Every doubled letter counts in Qubee.' }),
           el('button', { class: 'btn btn-red', onclick: () => { pairStep = 0; pairScore = 0; paint(); } }, ['Play again']));
         return;
       }
@@ -81,11 +81,11 @@
       const opts = pairStep % 3 === 0 ? [p.b, p.a] : [p.a, p.b];
       box.replaceChildren(...[
         el('p', { class: 'note', text: 'Which word means…' }),
-        el('p', { class: 'q', text: '“' + meaning + '”' }),
-        el('div', { class: 'row' }, opts.map(o => el('button', { class: 'opt-big', onclick: () => {
+        el('p', { class: 'q' }, ['“', el('span', { text: meaning }), '”']),
+        el('div', { class: 'row' }, opts.map(o => el('button', { class: 'opt-big', lang: 'om', onclick: () => {
           const ok = o === right; if (ok) pairScore++;
           pairStep++;
-          paint((ok ? 'Yes! ' : 'Not quite: it is ' + right + '. ') + p.note);
+          paint((ok ? O.tf('Yes!') : O.tf('Not quite: it is {word}.', { word: right })) + ' ' + O.tf(p.note));
         } }, [o]))),
         feedback ? el('p', { class: 'feedback', text: feedback }) : null
       ].filter(Boolean));

@@ -1010,5 +1010,12 @@
  "As in \"shoe\".": "Akka \"shoe\" Afaan Ingiliffaa keessatti.",
  "A \"t\" with a short catch in the throat (an ejective). Not like English x.": "\"t\" qoonqoo keessatti gabaabaatti qabamee dubbatamu. Akka \"x\" Afaan Ingiliffaa miti.",
  "As in \"yes\".": "Akka \"yes\" Afaan Ingiliffaa keessatti.",
- "Hudhaa: a glottal stop, the catch in the middle of \"uh-oh\".": "Hudhaa: qoonqoo keessatti gabaabaatti dhaabuu, akka gidduu \"uh-oh\" keessaa."
+ "Hudhaa: a glottal stop, the catch in the middle of \"uh-oh\".": "Hudhaa: qoonqoo keessatti gabaabaatti dhaabuu, akka gidduu \"uh-oh\" keessaa.",
+ "{n} of {t} right": "{t} keessaa {n} sirrii",
+ "Every doubled letter counts in Qubee.": "Qubee keessatti qubeen dachaa hundi barbaachisaa dha.",
+ "Play again": "Irra deebi'ii taphadhu",
+ "Yes!": "Eeyyee!",
+ "Not quite: it is {word}.": "Sirrii miti: {word} dha.",
+ "A doubled vowel is held longer, and it changes the word.": "Dubbachiiftuun dachaa dheeressanii dubbatamti, jecha sanas ni jijjiirti.",
+ "A doubled consonant is said with more weight, and it changes the word too.": "Dubbifamaan dachaa cimsanii dubbatama, jecha sanas ni jijjiira."
 }
