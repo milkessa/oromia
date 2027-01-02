@@ -1095,5 +1095,13 @@
  "Yes!": "صحيح!",
  "Not quite: it is {word}.": "ليس تمامًا: الكلمة هي {word}.",
  "A doubled vowel is held longer, and it changes the word.": "حرف العلة المضاعف يُنطق أطول، وهو يغيّر الكلمة.",
- "A doubled consonant is said with more weight, and it changes the word too.": "الحرف الساكن المضاعف يُنطق بشدّة أكبر، وهو أيضًا يغيّر الكلمة."
+ "A doubled consonant is said with more weight, and it changes the word too.": "الحرف الساكن المضاعف يُنطق بشدّة أكبر، وهو أيضًا يغيّر الكلمة.",
+ "{word} means {meaning}.": "{word} تعني «{meaning}».",
+ "Close: the word is {word} ({meaning}).": "قريب: الكلمة هي {word} ({meaning}).",
+ "coffee": "قهوة",
+ "water": "ماء",
+ "peace": "سلام",
+ "the Gadaa system": "نظام الغادا",
+ "the alphabet": "الأبجدية",
+ "sycamore tree": "شجرة الجميز"
 }

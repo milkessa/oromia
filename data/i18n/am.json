@@ -1066,5 +1066,17 @@
  "Yes!": "ትክክል!",
  "Not quite: it is {word}.": "ልክ አይደለም፤ ትክክለኛው {word} ነው።",
  "A doubled vowel is held longer, and it changes the word.": "የተደገመ አናባቢ ረዘም ብሎ ይነገራል፤ ቃሉንም ይለውጣል።",
- "A doubled consonant is said with more weight, and it changes the word too.": "የተደገመ ተነባቢ ጠበቅ ብሎ ይነገራል፤ እሱም ቃሉን ይለውጣል።"
+ "A doubled consonant is said with more weight, and it changes the word too.": "የተደገመ ተነባቢ ጠበቅ ብሎ ይነገራል፤ እሱም ቃሉን ይለውጣል።",
+ "{word} means {meaning}.": "{word} ማለት «{meaning}» ማለት ነው።",
+ "Close: the word is {word} ({meaning}).": "ተቃርበዋል፦ ቃሉ {word} ነው ({meaning})።",
+ "coffee": "ቡና",
+ "water": "ውሃ",
+ "peace": "ሰላም",
+ "five": "አምስት",
+ "seven": "ሰባት",
+ "the Gadaa system": "የገዳ ሥርዓት",
+ "the alphabet": "ፊደሉ",
+ "sycamore tree": "የዋርካ ዛፍ",
+ "two": "ሁለት",
+ "one": "አንድ"
 }

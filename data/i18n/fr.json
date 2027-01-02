@@ -1083,5 +1083,13 @@
  "Yes!": "Oui !",
  "Not quite: it is {word}.": "Pas tout à fait : c’est {word}.",
  "A doubled vowel is held longer, and it changes the word.": "Une voyelle doublée se prononce plus longue, et elle change le mot.",
- "A doubled consonant is said with more weight, and it changes the word too.": "Une consonne doublée se prononce plus appuyée, et elle change aussi le mot."
+ "A doubled consonant is said with more weight, and it changes the word too.": "Une consonne doublée se prononce plus appuyée, et elle change aussi le mot.",
+ "{word} means {meaning}.": "{word} veut dire « {meaning} ».",
+ "Close: the word is {word} ({meaning}).": "Presque : le mot est {word} ({meaning}).",
+ "coffee": "café",
+ "water": "eau",
+ "peace": "paix",
+ "the Gadaa system": "le système Gadaa",
+ "the alphabet": "l’alphabet",
+ "sycamore tree": "sycomore"
 }

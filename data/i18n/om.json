@@ -1017,5 +1017,7 @@
  "Yes!": "Eeyyee!",
  "Not quite: it is {word}.": "Sirrii miti: {word} dha.",
  "A doubled vowel is held longer, and it changes the word.": "Dubbachiiftuun dachaa dheeressanii dubbatamti, jecha sanas ni jijjiirti.",
- "A doubled consonant is said with more weight, and it changes the word too.": "Dubbifamaan dachaa cimsanii dubbatama, jecha sanas ni jijjiira."
+ "A doubled consonant is said with more weight, and it changes the word too.": "Dubbifamaan dachaa cimsanii dubbatama, jecha sanas ni jijjiira.",
+ "{word} means {meaning}.": "{word} jechuun \"{meaning}\" jechuudha.",
+ "Close: the word is {word} ({meaning}).": "Dhihaatte: jechi sun {word} (\"{meaning}\") dha."
 }

@@ -1095,5 +1095,13 @@
  "Yes!": "答对了！",
  "Not quite: it is {word}.": "不太对：答案是 {word}。",
  "A doubled vowel is held longer, and it changes the word.": "双写的元音要读得更长，而且会改变词义。",
- "A doubled consonant is said with more weight, and it changes the word too.": "双写的辅音要读得更重，同样会改变词义。"
+ "A doubled consonant is said with more weight, and it changes the word too.": "双写的辅音要读得更重，同样会改变词义。",
+ "{word} means {meaning}.": "{word} 的意思是“{meaning}”。",
+ "Close: the word is {word} ({meaning}).": "差一点：这个词是 {word}（{meaning}）。",
+ "coffee": "咖啡",
+ "water": "水",
+ "peace": "和平",
+ "the Gadaa system": "加达制度",
+ "the alphabet": "字母表",
+ "sycamore tree": "西克莫无花果树"
 }

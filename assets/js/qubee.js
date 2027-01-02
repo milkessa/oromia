@@ -104,15 +104,16 @@
       const shuffled = letters.map((ch, i) => ({ ch, i, k: (i * 7 + wordIdx * 3) % 11 })).sort((a, b) => a.k - b.k);
       let built = '';
       const used = new Set();
-      const out = el('p', { class: 'built', text: '_'.repeat(letters.length) });
+      const out = el('p', { class: 'built', lang: 'om', text: '_'.repeat(letters.length) });
       const tiles = el('div', { class: 'row' }, shuffled.map(t => {
-        const b = el('button', { class: 'tile', onclick: () => {
+        const b = el('button', { class: 'tile', lang: 'om', onclick: () => {
           if (used.has(t.i)) return;
           used.add(t.i); b.disabled = true; built += t.ch;
           out.textContent = built + '_'.repeat(letters.length - built.length);
           if (built.length === letters.length) {
             const ok = built === word.toLowerCase();
-            msg.textContent = ok ? 'Baay’ee gaarii! ' + word + ' means ' + meaning + '.' : 'Close: the word is ' + word + ' (' + meaning + ').';
+            const m = O.tf(meaning);
+            msg.textContent = ok ? 'Baay’ee gaarii! ' + O.tf('{word} means {meaning}.', { word, meaning: m }) : O.tf('Close: the word is {word} ({meaning}).', { word, meaning: m });
             msg.className = 'feedback ' + (ok ? 'ok' : 'no');
           }
         } }, [t.ch]);
@@ -121,7 +122,7 @@
       const msg = el('p', { class: 'feedback' });
       box.replaceChildren(
         el('p', { class: 'note', text: 'Spell the word for…' }),
-        el('p', { class: 'q', text: '“' + meaning + '”' }),
+        el('p', { class: 'q' }, ['“', el('span', { text: meaning }), '”']),
         out, tiles, msg,
         el('div', { class: 'row' }, [
           el('button', { class: 'btn btn-line', onclick: paint }, ['Start again']),
